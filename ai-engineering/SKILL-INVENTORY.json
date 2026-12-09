@@ -1,0 +1,2410 @@
+{
+  "schema_version": "1.0",
+  "repository": "iwanhe/pandawa",
+  "audited_ref": "main",
+  "audited_commit": "068a6f44b9db795f1864c4bb8de64d36a3b47939",
+  "audited_at": "2026-12-09",
+  "scope": "All tracked paths under skills/; inventory includes every SKILL.md, .skill, .zip, nested license file, and Claude/Codex/MCP/hooks manifest. Binary archives are catalogued by Git blob metadata; archive contents are not all extracted or security-reviewed.",
+  "counts": {
+    "skill_tree_entries": 1796,
+    "tracked_files": 1796,
+    "skill_markdown_total": 243,
+    "active_skill_markdown": 241,
+    "skill_bundles_total": 12,
+    "zip_archives_total": 46,
+    "markdown_files": 1195,
+    "python_files": 345,
+    "json_files": 139,
+    "total_bytes": 27751718,
+    "backup_entries": 90
+  },
+  "entries": [
+    {
+      "path": "skills/_backup_apex_20260331_173517/.claude/skills/apex/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12570,
+      "blob_sha": "e3cee4c8e3a8fa64bed0b5e900223c81852a974a",
+      "backup": true
+    },
+    {
+      "path": "skills/_backup_apex_20260331_173517/.claude/skills/sqlcl/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8219,
+      "blob_sha": "b5e2ac3b0453344e84835439a4256771c3c19339",
+      "backup": true
+    },
+    {
+      "path": "skills/_backup_oracle-db_20260428/oracle-db.skill",
+      "kind": "skill-archive",
+      "bytes": 745845,
+      "blob_sha": "044df1a7441d9669bb569fb1498369606c1bb920",
+      "backup": true
+    },
+    {
+      "path": "skills/_backup_oracle-db_20260428/oracle-db.zip",
+      "kind": "zip-archive",
+      "bytes": 924281,
+      "blob_sha": "a76573c68c2117450c3af2b17b4d635912d9614e",
+      "backup": true
+    },
+    {
+      "path": "skills/adt-setup.skill",
+      "kind": "skill-archive",
+      "bytes": 3078,
+      "blob_sha": "1464704249a64c1db0e2cb7db4091eda3848e9e6",
+      "backup": false
+    },
+    {
+      "path": "skills/adt.skill",
+      "kind": "skill-archive",
+      "bytes": 3726,
+      "blob_sha": "7848da805670719554d726a2d1df255ec261e8cc",
+      "backup": false
+    },
+    {
+      "path": "skills/apex-component-modifier.zip",
+      "kind": "zip-archive",
+      "bytes": 142138,
+      "blob_sha": "3063450d334db7a6f8d547f97679562a74faf97e",
+      "backup": false
+    },
+    {
+      "path": "skills/apex-component-modifier/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12570,
+      "blob_sha": "e3cee4c8e3a8fa64bed0b5e900223c81852a974a",
+      "backup": false
+    },
+    {
+      "path": "skills/apex-qa-pandawa.skill",
+      "kind": "skill-archive",
+      "bytes": 4524,
+      "blob_sha": "9db420be437f0aa69c5c69ec38fd6bac824b3083",
+      "backup": false
+    },
+    {
+      "path": "skills/apex-rest-pandawa.skill",
+      "kind": "skill-archive",
+      "bytes": 4287,
+      "blob_sha": "0a0649f455301f8034b0af58ca30ca8b7739362d",
+      "backup": false
+    },
+    {
+      "path": "skills/apex-sert.skill",
+      "kind": "skill-archive",
+      "bytes": 4861,
+      "blob_sha": "a97a8107695bcb4e370b8aee6254f3d4a9d3cfc8",
+      "backup": false
+    },
+    {
+      "path": "skills/apex.skill",
+      "kind": "skill-archive",
+      "bytes": 7093,
+      "blob_sha": "be5ebd9eea479739adf1a67b9ad9ce84eed0066c",
+      "backup": false
+    },
+    {
+      "path": "skills/apex/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 17325,
+      "blob_sha": "3e28ee30e48981d8504b7b770cac9750df9ed7db",
+      "backup": false
+    },
+    {
+      "path": "skills/apexlang-2026.08.01.zip",
+      "kind": "zip-archive",
+      "bytes": 1520457,
+      "blob_sha": "eed919a30a93c5376962adf6efb9a6a6d3f72c61",
+      "backup": false
+    },
+    {
+      "path": "skills/apexlang-skill-install.zip",
+      "kind": "zip-archive",
+      "bytes": 832732,
+      "blob_sha": "0f635b61c7ea8427097991ccbae863d38babb8fa",
+      "backup": false
+    },
+    {
+      "path": "skills/apexlang-skill-slim-v2.zip",
+      "kind": "zip-archive",
+      "bytes": 540953,
+      "blob_sha": "42c84b365c704edfdf29c248e4dc23a461f8d3a5",
+      "backup": false
+    },
+    {
+      "path": "skills/apexlang-skill-slim.zip",
+      "kind": "zip-archive",
+      "bytes": 488706,
+      "blob_sha": "7b1ad4a222492b77639d6db823c594d359b693e9",
+      "backup": false
+    },
+    {
+      "path": "skills/business-growth/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 1594,
+      "blob_sha": "f9bce66ae8209d839b79ef47bb045950edccabc0",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 838,
+      "blob_sha": "f0e8e956d5d0cf62042c0e27ac4a81cd3ec7fb72",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5953,
+      "blob_sha": "cc05f63103003644175e3b5d2099fbc80b46d907",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/agent-protocol/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 14438,
+      "blob_sha": "35ef75cd0ae8630383a77e169c3111c7e86ee644",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/board-deck-builder/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7444,
+      "blob_sha": "734a68abd8b3a2d12fc0ffe1bfeabeac9d3ba08b",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/board-meeting/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5416,
+      "blob_sha": "1b1702c321563fe1d3179038c8019e9cde545931",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/ceo-advisor.zip",
+      "kind": "zip-archive",
+      "bytes": 30261,
+      "blob_sha": "b3586ccf2745e7712e4f2cc6b704549b561c5276",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/ceo-advisor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8186,
+      "blob_sha": "6396c197da30c928b2d71cb3c8b66991d1b517f5",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/cfo-advisor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7296,
+      "blob_sha": "be2397efbbc48209b2a1bab425c6cd328eb3130a",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/change-management/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11496,
+      "blob_sha": "9cc3de34f1a99e7f8ea38ab374cf851f548188d2",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/chief-of-staff/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5664,
+      "blob_sha": "d4b77e41d68c7ca83e2a579c9a258649c7e1693d",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/chro-advisor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7238,
+      "blob_sha": "a846122d4f2c88077995f3e004c4b6ca51add913",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/ciso-advisor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7272,
+      "blob_sha": "ef7d035cea2a65d509b34fd93c35f506529c0db0",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/cmo-advisor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8520,
+      "blob_sha": "f8fc3298d71d11176e819edf14d70a302f91b636",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/company-os/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10798,
+      "blob_sha": "9b5d7d91c72af8ad38e57a41485619ea8176f60c",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/competitive-intel/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8270,
+      "blob_sha": "ef4223d8f64ad015bb79c322f049a45c939910f4",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/context-engine/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4344,
+      "blob_sha": "4d99a5100247cc8065c36f9152f460cdb21e44a6",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/coo-advisor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 6449,
+      "blob_sha": "26d76131da3acf929c2ff8a34510a55a3d1ee6ad",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/cpo-advisor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9087,
+      "blob_sha": "d7456a4f792d552cb8957488d6b6178a8f8b1cbf",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/cro-advisor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8873,
+      "blob_sha": "e52a3786104975ed26e4799dd47a1be96c07cf80",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/cs-onboard/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4639,
+      "blob_sha": "3ad0c7faab1990f38adfefd4426a574e9ee94de4",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/cto-advisor.zip",
+      "kind": "zip-archive",
+      "bytes": 25742,
+      "blob_sha": "b813a72b5fc113b5d9b6ee9b33f6a66fe0fb860d",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/cto-advisor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11979,
+      "blob_sha": "e53d04f8edcb82654c2134d9b341d5cbc99376c1",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/culture-architect/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8619,
+      "blob_sha": "c1f808471578859789fc43fa1c39eb19defb7b00",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/decision-logger/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4954,
+      "blob_sha": "b29c2694748e160e254a471f47bc316d9de1122b",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/executive-mentor/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 542,
+      "blob_sha": "00ba81f6cda9773c23c39aabb2b3a5a17b19ce33",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/executive-mentor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7199,
+      "blob_sha": "8c54885b26323c2035d9c1b97530ea358b44c2bf",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/executive-mentor/skills/board-prep/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 6313,
+      "blob_sha": "2745056328e5846d395f252c81dd66f7f64c275b",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/executive-mentor/skills/challenge/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 6499,
+      "blob_sha": "08ca7c58e653ce74e730b22f88ee47be76ac8b79",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/executive-mentor/skills/hard-call/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7133,
+      "blob_sha": "3e827e7f57dbdd25f7792229fb06d7c11fa8c1af",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/executive-mentor/skills/postmortem/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7829,
+      "blob_sha": "20112c6cd047362ae6d153dfce084eade19bcfcc",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/executive-mentor/skills/stress-test/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7716,
+      "blob_sha": "c39e0b650113314ac0486165fe1f0d6646af8978",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/founder-coach/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 14192,
+      "blob_sha": "7fbca73391566195f83023059021ca403d84c7e9",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/internal-narrative/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10629,
+      "blob_sha": "4ef4b25aff80b930ad2ce49da162afa647b4e154",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/intl-expansion/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4548,
+      "blob_sha": "34793d4c7158c1ca41f6c5327fac895eae16be0f",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/ma-playbook/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4058,
+      "blob_sha": "4abdeafe8334ee7b96fc82bb8a954fc521ea2a96",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/org-health-diagnostic/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8532,
+      "blob_sha": "a1c36d9bb660acb89b48968edc80c37881c6d45e",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/scenario-war-room/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8038,
+      "blob_sha": "ad6c5428ac55bd3bda061cddef3597466ee450a1",
+      "backup": false
+    },
+    {
+      "path": "skills/c-level-advisor/strategic-alignment/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9462,
+      "blob_sha": "165f6132af1cf21530efb759b89fc246260200f9",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 833,
+      "blob_sha": "53a67b428779164166b21420edf42e2d8168c097",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 3390,
+      "blob_sha": "504d8a3aa17503129fcddf129026bfde85998eb2",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/a11y-audit/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 601,
+      "blob_sha": "48623ca79857d51d6044eea007466e9d47f5d21f",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/a11y-audit/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9780,
+      "blob_sha": "fea8b43e16dae9dfe7de7bf9e36fd2be846b507c",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/adversarial-reviewer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11900,
+      "blob_sha": "e8317fd0173f8d01eb9665f18d56f2c57dda2292",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/ai-security/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 17955,
+      "blob_sha": "d79838db8daf4249fec07f0a00c1e7230612a7d7",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/aws-solution-architect.zip",
+      "kind": "zip-archive",
+      "bytes": 54706,
+      "blob_sha": "9071f14ac00983b7b6008501c5d90095ff899faa",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/aws-solution-architect/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10079,
+      "blob_sha": "b78e2f1a97d5f9561fc2b2dc6ee501391b5cb025",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/azure-cloud-architect/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 13702,
+      "blob_sha": "cf981d115a487a583b50153e51dab4178b0a1c51",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/cloud-security/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 16626,
+      "blob_sha": "7242376bb069db7e9e4743ce8a56983f3235b45e",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/code-reviewer.zip",
+      "kind": "zip-archive",
+      "bytes": 9095,
+      "blob_sha": "4f60105eb8be2646c218ef076bd7acf927df39fb",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/code-reviewer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4707,
+      "blob_sha": "d5f8824fee0aad32b53debb6f474951a5c99ef5a",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/email-template-builder/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 15171,
+      "blob_sha": "dbbd2098e3ee1c329e58e972e10d3036f01bf83c",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/epic-design/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 16427,
+      "blob_sha": "a604ddb037164d46594176c82b7b03ad7e267619",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/gcp-cloud-architect/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12905,
+      "blob_sha": "78fc78078f8d69cd1dd98e520974c4bac251a2a5",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/google-workspace-cli/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 604,
+      "blob_sha": "5ec6004ead2212f24129c492e26cdb23386972a4",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/google-workspace-cli/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10362,
+      "blob_sha": "3db811dbf985b1c0f6cf4e756c702dcc775b713b",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/incident-commander/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 15473,
+      "blob_sha": "ee986a21fe4f0f4f0bafd62ff6ffd72250233004",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/incident-response/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 15390,
+      "blob_sha": "9b944cd3cdeccfc7432a1cb178a6444c2817f29e",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/ms365-tenant-manager.zip",
+      "kind": "zip-archive",
+      "bytes": 40604,
+      "blob_sha": "f3eed7cc0184305810e4a7470692b96a1d0927b9",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/ms365-tenant-manager/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9256,
+      "blob_sha": "e24ebc33737345f66f79d00c5a77fa4e16568def",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 633,
+      "blob_sha": "4a8b82c7b12e0abeebb219e0c65cf5172bf40505",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/.mcp.json",
+      "kind": "integration-manifest",
+      "bytes": 668,
+      "blob_sha": "1c435e8e334b60dfc8e15aea545301228da1e199",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/LICENSE",
+      "kind": "license-file",
+      "bytes": 1069,
+      "blob_sha": "d06c94336db22ab3dd790f135b64c73becc41aaf",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5164,
+      "blob_sha": "7b7711077783df3073df89ba9631035ca830f859",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/hooks/hooks.json",
+      "kind": "integration-manifest",
+      "bytes": 464,
+      "blob_sha": "aede756d83ce4208efd7844d3192815aae3760bf",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/skills/browserstack/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4516,
+      "blob_sha": "17def4f412d4a1ef899dbc7c025e5638f9045b87",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/skills/coverage/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2715,
+      "blob_sha": "687f9855fb4389219c26bce4fdeaaf3f6d04241a",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/skills/fix/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 3057,
+      "blob_sha": "bad3c582c34e13a43f1e5e33ef4c781469419d13",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/skills/generate/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4543,
+      "blob_sha": "f418a2a161f2c52681f0c5fa81b2b6b00d12a422",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/skills/init/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4694,
+      "blob_sha": "606aef9b3fb702c7b64d6ddfffafbcc3180589ad",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/skills/migrate/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4222,
+      "blob_sha": "f704570bc09deee7e9ea84ad00c71590b3ae8c68",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/skills/report/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2931,
+      "blob_sha": "afd80732b6c505270cdad562e2b8a5204406b919",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/skills/review/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 3091,
+      "blob_sha": "f5dab9bf46064f3c2bfc04dc405f355c4596686c",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/skills/testrail/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 3308,
+      "blob_sha": "60183bce1f2e7695c98243c07591a920bcae6ee8",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/red-team/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 15879,
+      "blob_sha": "290681092aa8de3bbae4f89c6157d8c3ab54eaab",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/security-pen-testing/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 13923,
+      "blob_sha": "458e1c01bdc568f7f9706fc8c6714315235ef36e",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/self-improving-agent/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 598,
+      "blob_sha": "40043bc7d5ac41cadb47cdf2da0d1bddc052296a",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/self-improving-agent/LICENSE",
+      "kind": "license-file",
+      "bytes": 1069,
+      "blob_sha": "d06c94336db22ab3dd790f135b64c73becc41aaf",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/self-improving-agent/hooks/hooks.json",
+      "kind": "integration-manifest",
+      "bytes": 245,
+      "blob_sha": "d9195c5bf4c23113f766a1f5b87a816a78981065",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/self-improving-agent/skills/extract/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4888,
+      "blob_sha": "9a05daa7a919c5d182c8437935ce2207a18a2c42",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/self-improving-agent/skills/promote/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4510,
+      "blob_sha": "cbade7aba2c486a4b9ccd0c66b6cc72ae3956be7",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/self-improving-agent/skills/remember/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 3147,
+      "blob_sha": "1efe28e584d2392d88b255a36cef2809a8da6ce1",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/self-improving-agent/skills/review/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4099,
+      "blob_sha": "c4c9566fb7307d0144012a6929afc635c49244f6",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/self-improving-agent/skills/self-improving-agent/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7025,
+      "blob_sha": "4e4e171f1d38c910d7c4dcc4a4e278505822aaf8",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/self-improving-agent/skills/status/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2742,
+      "blob_sha": "359a6de69d398820e9686eb900bd167f606c94d2",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-architect.zip",
+      "kind": "zip-archive",
+      "bytes": 9503,
+      "blob_sha": "618105b855f940fa79a18fe15a8a5b3efa0d1f30",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-architect/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10972,
+      "blob_sha": "e57e6bb03b8c93181bb90d01539b4f8e31310be1",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-backend.zip",
+      "kind": "zip-archive",
+      "bytes": 9208,
+      "blob_sha": "859419a05ae4224aae01220254b15a1b52bed6d6",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-backend/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10156,
+      "blob_sha": "7c39e73e7f7ecdb91111f4b1d0cfc46ea2b9f6f6",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-computer-vision.zip",
+      "kind": "zip-archive",
+      "bytes": 10010,
+      "blob_sha": "77d0d0676b3612711a75302640bf3e27b0968e06",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-computer-vision/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12944,
+      "blob_sha": "e70ad5a17fa3eb8b66cc7ba2302182aceb755623",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-data-engineer.zip",
+      "kind": "zip-archive",
+      "bytes": 9862,
+      "blob_sha": "348eb55a403095554331a96482b6bb66ac36ef3b",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-data-engineer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 6046,
+      "blob_sha": "80dc99ad99dfc747e154156b0d77ee67f8f28fe0",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-data-scientist.zip",
+      "kind": "zip-archive",
+      "bytes": 10005,
+      "blob_sha": "007014f2598fd4b3f0ce419c409b386f4336fb39",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-data-scientist/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9124,
+      "blob_sha": "72c3b157c91088506cb591acab71a3e23042aac8",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-devops.zip",
+      "kind": "zip-archive",
+      "bytes": 9165,
+      "blob_sha": "d22e5d6d755eb75c82803c03c0a6d013897d53ae",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-devops/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10547,
+      "blob_sha": "3a3887acb31677fa620ea6a640afc213949edda4",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-frontend.zip",
+      "kind": "zip-archive",
+      "bytes": 9181,
+      "blob_sha": "58b6dae60f0a71e7b60e01ac2a1ce6f70933ef73",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-frontend/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10999,
+      "blob_sha": "4a1214e6e1d5dd6c1dc38bb1b7d97a4716cea86a",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-fullstack.zip",
+      "kind": "zip-archive",
+      "bytes": 9202,
+      "blob_sha": "36801ec4b0d2adc7107cf55b38ca54fbe4dcea02",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-fullstack/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8189,
+      "blob_sha": "825ca89277594b8678d2d55acf9163f162fd3d92",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-ml-engineer.zip",
+      "kind": "zip-archive",
+      "bytes": 9847,
+      "blob_sha": "f4eacc07d5dfa6a736ce77236cec3aae5fa98560",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-ml-engineer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9119,
+      "blob_sha": "59943690d0eccb61ccbf466c8cc36a5076f3383a",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-prompt-engineer.zip",
+      "kind": "zip-archive",
+      "bytes": 9883,
+      "blob_sha": "235e925f240cc180f653957281cc6671f448d008",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-prompt-engineer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12155,
+      "blob_sha": "fa4a4a111898327be5fcad95544392ca86b58fc2",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-qa.zip",
+      "kind": "zip-archive",
+      "bytes": 9055,
+      "blob_sha": "69504fd0db1ba10dbd529004fa81107a095fd7e2",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-qa/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8578,
+      "blob_sha": "15ba9122b8651f323777466540f3612df444657d",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-secops.zip",
+      "kind": "zip-archive",
+      "bytes": 9160,
+      "blob_sha": "f1d5ca844bcd4f479ca2477ef155bd153048321c",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-secops/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 16062,
+      "blob_sha": "5e48e382f6eadbbcff6406eab42838c3ad8a24cc",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-security.zip",
+      "kind": "zip-archive",
+      "bytes": 9207,
+      "blob_sha": "39ccc4da18262efe426dc6df68c251f8df3f5695",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/senior-security/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 15390,
+      "blob_sha": "f2649b4f7a4016d40b8f5fc60683216460a4ab16",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/snowflake-development/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 582,
+      "blob_sha": "97d4c611211c60aa4faa4244b19265e24a5a1246",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/snowflake-development/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12795,
+      "blob_sha": "9ff1694f4455233605a7602fc687844e03c6886e",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/stripe-integration-expert/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 14531,
+      "blob_sha": "a436b232c9b4a28eebdbf633f1e8f6d2fe8d4b9e",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/tdd-guide.zip",
+      "kind": "zip-archive",
+      "bytes": 45889,
+      "blob_sha": "7c81c4313e02170176de718ec3a4e9cba5abbb00",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/tdd-guide/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 13707,
+      "blob_sha": "ae28ee0230f7c608377ba5722e479c6ad1f46e86",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/tech-stack-evaluator.zip",
+      "kind": "zip-archive",
+      "bytes": 47357,
+      "blob_sha": "b7cbdc621793f5a031086fa948a1a5895f7b99b0",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/tech-stack-evaluator/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4348,
+      "blob_sha": "4366db26b0d862ca4f6d417ab79f12c5ea87d0f2",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/threat-detection/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 14163,
+      "blob_sha": "6a341b523f75db9ed0996ac76791e2504ea25963",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 1088,
+      "blob_sha": "0866ef3b3d00af5a5d1cd0b6067dcffb82154156",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2893,
+      "blob_sha": "b73d409ef671c0e31c80d8a33da17b4e324bfe1a",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/agent-designer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12145,
+      "blob_sha": "6172cd0224bbc37300ac4fe5944ea62f906b506f",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/agent-workflow-designer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2379,
+      "blob_sha": "aa4b1c8b43eb17cc4c1713c537f398b3dd2d2d44",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/agenthub/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 697,
+      "blob_sha": "92534e10f2bd8f36b1bdbbba78bdbc47ef821211",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/agenthub/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7902,
+      "blob_sha": "b8613a9927ed27a66b91b81284ed2192149984ac",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/agenthub/skills/board/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2324,
+      "blob_sha": "1ee54adfb3cf308736522fba5e03ec1914337f7b",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/agenthub/skills/eval/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2369,
+      "blob_sha": "f1dc8c0239a329b304921217f96352d273cbd88a",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/agenthub/skills/init/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2723,
+      "blob_sha": "93a7505b15cb8d8051fa42f147492c77f9555be1",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/agenthub/skills/merge/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2256,
+      "blob_sha": "a4a3e6b60786beac86bd847e9bcf1a7ac91f05af",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/agenthub/skills/run/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 3687,
+      "blob_sha": "f6235a861aa6343bc9e957b9a433be46b8b3ee38",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/agenthub/skills/spawn/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 3224,
+      "blob_sha": "a95061a254b726f1a8bcd4eaaeca9d2da1b7a282",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/agenthub/skills/status/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2396,
+      "blob_sha": "ec5abf07bfaf026f539cf8fb5c3b10e00005a11c",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/api-design-reviewer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11964,
+      "blob_sha": "4fafc63aa41372844c67f9b26fd59498995f0689",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/api-test-suite-builder/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 6309,
+      "blob_sha": "e95da10d8db25bc7e90d917c8e026963d5d2409a",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/autoresearch-agent/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 533,
+      "blob_sha": "29b812442139bfbda5b7dd9eadd904d4d9c774dc",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/autoresearch-agent/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12315,
+      "blob_sha": "e9efaa1a6da986f41d29bd037cda666ec69ba69d",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/autoresearch-agent/skills/loop/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4117,
+      "blob_sha": "cd07d8b8c0453ff31a4ca3b65cd790db76dbdfbf",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/autoresearch-agent/skills/resume/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2009,
+      "blob_sha": "48bc7f79b8dd5187e45d8e814e8344a68e66e912",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/autoresearch-agent/skills/run/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2435,
+      "blob_sha": "4a9caff162020d41e15302db9b6c4aa1c172ebb3",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/autoresearch-agent/skills/setup/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2867,
+      "blob_sha": "15d42d28659ce211539ce23604135da798694f79",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/autoresearch-agent/skills/status/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 1835,
+      "blob_sha": "56b3ed4caa12a047cd1afc7beb41f893808c7f46",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/behuman/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 569,
+      "blob_sha": "bd1c3c94fe164cf3cba70420ff1751112149c909",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/behuman/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8115,
+      "blob_sha": "42a939166adb13bb4e4ab302dee3b8d7b87b72fc",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/browser-automation/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 13816,
+      "blob_sha": "cf566f4ca8efba9d86c51592ad56789b7e8cc8fa",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/changelog-generator/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4963,
+      "blob_sha": "28d6116efca7049d61b4b8624321eca820293b70",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/ci-cd-pipeline-builder/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4756,
+      "blob_sha": "e6090f1e1927f5e69ddf79d4786a4b0b8ad09155",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/code-tour/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 625,
+      "blob_sha": "9d62d7dc859bc9372df88c3cc2e74c8cbd84c07e",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/code-tour/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 6332,
+      "blob_sha": "b9aa98c40d34e982f066cf96c3118531990a812b",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/codebase-onboarding/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2325,
+      "blob_sha": "4d94c58d871acbad2ccd676d1a292c745fabb3f9",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/command-guide/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11199,
+      "blob_sha": "d1d739106202a57431e30352092b48f82b19bdf7",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/data-quality-auditor/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 605,
+      "blob_sha": "3a32c5560607b218c88fbf2dfebc99394aef97d1",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/data-quality-auditor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8980,
+      "blob_sha": "6d487ec9b1304fc66702aa1f5d0764173f005e63",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/database-designer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12010,
+      "blob_sha": "9fa36ca8a5d9dfafa1ee9093afde1a26ee2a9ba3",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/database-schema-designer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7502,
+      "blob_sha": "73a5452117011861b995639376d18ecddbe24175",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/demo-video/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 618,
+      "blob_sha": "1989615b1a5cfd2875f38eedb99cb9df57143854",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/demo-video/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5173,
+      "blob_sha": "70abbd04a2b921d10c4d43e0b0298fd495847550",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/dependency-auditor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12384,
+      "blob_sha": "8b32e11338526388cae096bf4b8b22c6b66115d2",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/docker-development/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 628,
+      "blob_sha": "8e92d7c79d2bd046b57d0928facaa105bcf0b5a6",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/docker-development/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11876,
+      "blob_sha": "bd65d708c722b4a5878deab6d8e239861cf7e899",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/env-secrets-manager/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10385,
+      "blob_sha": "21217a4e714aa71711337a54ed06c2fb5c9a5b48",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/focused-fix/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 13778,
+      "blob_sha": "b936b5abab7cdad43c2e1d558c71e6d013f7d0a8",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/full-page-screenshot/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5508,
+      "blob_sha": "3f1d02f5f1bde29f6685d5b0685c5f5ecd60e0cb",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/git-worktree-manager/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 6681,
+      "blob_sha": "01ec0e753858e03852ceb0d08f3613a2d7ee9f40",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/helm-chart-builder/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 598,
+      "blob_sha": "be04c5c78375386786e9cf8e3c0ffa76934d6cb5",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/helm-chart-builder/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 15439,
+      "blob_sha": "ab90e82617491b31d1ebfde4f57fdf2f3c35b4d3",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/interview-system-designer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2270,
+      "blob_sha": "32f1c6640eeec3138ef294788f069167dc9c8cfb",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/karpathy-coder/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 707,
+      "blob_sha": "856a4cb75e20d17a2324c6ff788b9494cf0ec67e",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/karpathy-coder/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5746,
+      "blob_sha": "334460b191cfd12bbf28515ba7de8cbd7c5deda8",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/llm-cost-optimizer/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 579,
+      "blob_sha": "ae6c52d2186712342a56048e05bfb11fcba9a89d",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/llm-cost-optimizer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11294,
+      "blob_sha": "3dd225074759f1ac0a5814a3d08372434a2470db",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/llm-wiki/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 891,
+      "blob_sha": "22c0a291ba9b9c6d06908353a4f7bf7656ed0db5",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/llm-wiki/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10346,
+      "blob_sha": "b1080ef2c5d21b3e5fe63339dfc86fe0341c7fbf",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/mcp-server-builder/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5734,
+      "blob_sha": "3f7aad370de58587ccd3cc5832b27e070ab6f15e",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/migration-architect/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 17016,
+      "blob_sha": "3a547d8e23da76732e66d0e9a69f991f5641f057",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/monorepo-navigator/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4545,
+      "blob_sha": "d8f1b96fefc6e71d3d54cff987c0f978bad39a49",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/observability-designer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 13179,
+      "blob_sha": "76b3753d30a08b7b2e27155b84203096cf2b3805",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/performance-profiler/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5078,
+      "blob_sha": "47970c17d6a88618d50150c68f69f685577957e1",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/pr-review-expert/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11862,
+      "blob_sha": "deb39fd005b187795ae99053c6539d6487ef8c95",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/prompt-governance/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 577,
+      "blob_sha": "652b27e69fa3e4f639b1bf0321064018362de0a3",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/prompt-governance/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11215,
+      "blob_sha": "c517fe62d6e43c8f1079dbcdc008e366c4fa0a03",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/rag-architect/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 15690,
+      "blob_sha": "b097fd774dd9dbd84261a58fabee643ee4e9fb3e",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/release-manager/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 16122,
+      "blob_sha": "b48cd5090d8352c7929ee1329ac3cc4108183c6b",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/runbook-generator/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 1826,
+      "blob_sha": "cd331c1bfea87113c683a75f4ea1d955daec0bb5",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/secrets-vault-manager/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 14586,
+      "blob_sha": "857ca313ece2c7a7f6fedad70515058e32dea0c5",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/self-eval/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8457,
+      "blob_sha": "d08ecba51468ee7777805cbe2681a246aefc8a20",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/skill-security-auditor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7870,
+      "blob_sha": "0f11a276f5144e77d3566a3092041b58aea9d9b6",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/skill-tester/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 16475,
+      "blob_sha": "67f5deabc1205b310614d73aa838063e8815f86d",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/skill-tester/assets/sample-skill/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5423,
+      "blob_sha": "c717dba3b9eb26a555a3fd4f8fe82616fef63c03",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/spec-driven-workflow/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 15646,
+      "blob_sha": "a6d11fe7f4d463cbb44696feb4cc8afb0110886d",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/sql-database-assistant/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 16077,
+      "blob_sha": "26b17b489fbeb637693001f3b6318815b47f3d2f",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/statistical-analyst/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 594,
+      "blob_sha": "d8adeb1f6c92087e3e809326cc9fe1592846344c",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/statistical-analyst/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10115,
+      "blob_sha": "1437deb6d9fc6369c8c419896919d12823fda6b5",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/tc-tracker/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10325,
+      "blob_sha": "5c5bfcc5f9b4ff66998b5f73aa6f134998b5405b",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/tech-debt-tracker/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4408,
+      "blob_sha": "2253031dcb97b45aaf1aa54517d49d6c8540d805",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/terraform-patterns/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 648,
+      "blob_sha": "5bc06d4cfd63bf6940efc827bca08f787ff38a2f",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering/terraform-patterns/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 22318,
+      "blob_sha": "4aa2d259e480c86fa04de4da37243ce3c9a4b26c",
+      "backup": false
+    },
+    {
+      "path": "skills/finance/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 668,
+      "blob_sha": "76208a9289a1c9b1464c367daefc71f680ab5f0b",
+      "backup": false
+    },
+    {
+      "path": "skills/finance/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 1277,
+      "blob_sha": "73307c768faaacc646282c9278ff3e7a6d86ebf9",
+      "backup": false
+    },
+    {
+      "path": "skills/finance/business-investment-advisor/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 593,
+      "blob_sha": "d5e3cfc17cf016b799ae0b2cdc1eaba233fc16db",
+      "backup": false
+    },
+    {
+      "path": "skills/finance/business-investment-advisor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10008,
+      "blob_sha": "0b51dd81f5c076ee6ae02234b38998c93ed6dbd9",
+      "backup": false
+    },
+    {
+      "path": "skills/finance/financial-analyst/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 6404,
+      "blob_sha": "c0502d656822d745b72060ae9b45ec2af0b1ac47",
+      "backup": false
+    },
+    {
+      "path": "skills/finance/saas-metrics-coach/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5748,
+      "blob_sha": "d9c64af1d54d71bacc4668d9e05c2dcce56a8073",
+      "backup": false
+    },
+    {
+      "path": "skills/impeccable-skill.zip",
+      "kind": "zip-archive",
+      "bytes": 275950,
+      "blob_sha": "72d1b2a029d51347318e73dcae4c6ffcc1e65547",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 924,
+      "blob_sha": "a642d06172c6b6150069986e46411d2119bf724b",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4039,
+      "blob_sha": "6eb08e81602e45569650db674556cea9f6a7f4a3",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/ab-test-setup/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9471,
+      "blob_sha": "7fd11737a59652d73ba763da407f1d0ec6d8d088",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/ad-creative/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11258,
+      "blob_sha": "35c672ac9937c8bed9ccd7c7a69729a23f311a32",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/ai-seo/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 16056,
+      "blob_sha": "0dd96e9f9aa4196ead814f92dcfd89b4275b16d1",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/analytics-tracking/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 14552,
+      "blob_sha": "2047e2482825ad70f90c2e5a2b131f00899c7981",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/app-store-optimization.zip",
+      "kind": "zip-archive",
+      "bytes": 60807,
+      "blob_sha": "6a076c5808d340aff9b9978937f86be5eecf7c39",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/app-store-optimization/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 16917,
+      "blob_sha": "2b07daf53fc765fac4074231d9da1412765edb08",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/brand-guidelines/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5362,
+      "blob_sha": "bac4cbb6932758c28bd58826a5be43ecb02148b8",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/campaign-analytics/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8406,
+      "blob_sha": "d8376b29117ef15469581faadeb982a34584acbc",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/churn-prevention/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11088,
+      "blob_sha": "3b2622cd2a012b15379f3c26ab4da1e6beea7872",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/cold-email/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 14101,
+      "blob_sha": "51735f1a4ffac55804300bf2a4a40fab4481e881",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/competitor-alternatives/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10653,
+      "blob_sha": "6490e5573fd3d482bf8f64c7bedf847873230be1",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/content-creator.zip",
+      "kind": "zip-archive",
+      "bytes": 21839,
+      "blob_sha": "a8786e1af51787916760bb72ea547e73344566ce",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/content-creator/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2871,
+      "blob_sha": "91ebe0916f7525c593a788854d62f173e9eeeb87",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/content-humanizer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 14058,
+      "blob_sha": "2be46ee2b3d4fd33bc924f668c511be0c21440ca",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/content-production/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10434,
+      "blob_sha": "858c9a09b8ea2a95c66934d0377305313a03ab9e",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/content-strategy/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5707,
+      "blob_sha": "c3400c50574e799079a8b5aebfde5da724d17fcd",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/copy-editing/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 15948,
+      "blob_sha": "2e2f206cf5d831bbafe0d6fe9b1b976afa41e0a0",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/copywriting/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9783,
+      "blob_sha": "fa044eb6722bce7ab2158847d94e21ac6a72089e",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/email-sequence/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5779,
+      "blob_sha": "96a91a8c2a894718ac02571091398b662775356b",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/form-cro/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8144,
+      "blob_sha": "cd62386f12f2575a49383197669502db1a49b4fb",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/free-tool-strategy/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12260,
+      "blob_sha": "5466871e26eff92e19d0752d42768ed508c5d91f",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/launch-strategy/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4338,
+      "blob_sha": "239512736ea9a8f8a74e8e087c5476354d4f8b8e",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/marketing-context/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7019,
+      "blob_sha": "9cc9ee3af80b48ee347ea1c2b8e5b0c807bfc4a0",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/marketing-demand-acquisition.zip",
+      "kind": "zip-archive",
+      "bytes": 14821,
+      "blob_sha": "b6d61bf1e9585875cc4d03bfcaf9684b83065627",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/marketing-demand-acquisition/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9777,
+      "blob_sha": "07ab9db671ae4fbad9a4c112936b3a18d924b210",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/marketing-ideas/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7932,
+      "blob_sha": "de2d67957cc98e770806b335d2c4e1b8211ce22a",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/marketing-ops/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9305,
+      "blob_sha": "7e9aa06d4c6355a3fb0bae986a22118d8c2adab2",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/marketing-psychology/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 6844,
+      "blob_sha": "92af2dda9897b422ce19b3cedd0e34f46ebf9b07",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/marketing-strategy-pmm.zip",
+      "kind": "zip-archive",
+      "bytes": 14754,
+      "blob_sha": "925e8efc64f44611dce863af547796464f4535e6",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/marketing-strategy-pmm/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12376,
+      "blob_sha": "c44eb9dbdd4ed17d1f9c42a78ac0d5c76415c4c0",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/onboarding-cro/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8776,
+      "blob_sha": "6b3be853a9badff8a2f09feef28d39a72c561ac9",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/page-cro/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9283,
+      "blob_sha": "b8437b235c7faa52363062e7fc263548b3e091b4",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/paid-ads/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12619,
+      "blob_sha": "d44b76c6efff6d87df44d62c479a1b8b239a4e19",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/paywall-upgrade-cro/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8042,
+      "blob_sha": "2fb4c3a483bb061c8ea3f713daad804f043fe722",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/popup-cro/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7796,
+      "blob_sha": "1cb4be73a53fdb561e96e52622a6984384c759ef",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/pricing-strategy/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 14430,
+      "blob_sha": "21d644bb5bbfabab328e2b72f7c9d5a57c8766e6",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/programmatic-seo/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10254,
+      "blob_sha": "f9acda92fe5edd210d65d273ef6cdf500a9e6209",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/prompt-engineer-toolkit/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5088,
+      "blob_sha": "037d0b5d2632b67b7e58d1701bf6a48e956a38af",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/referral-program/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 13852,
+      "blob_sha": "b5ca0d80ba721331fdbfe9991f59bb7e8c76ebb7",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/schema-markup/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11645,
+      "blob_sha": "e3bc009fd0357c03b4bfd1a27bec10d1eb1b14ea",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/seo-audit/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 6148,
+      "blob_sha": "e33529ead31393e1556f7e033f825d595cfdfc22",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/signup-flow-cro/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9163,
+      "blob_sha": "f08560879bada4e6e08dd8c0a6309a25d2dfa330",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/site-architecture/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 14008,
+      "blob_sha": "ef070b258d8fd5f12bab07320d680c18b4710663",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/social-content/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11257,
+      "blob_sha": "9f6e43c08c21249fa1ed153cb3bdd6f61d09a791",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/social-media-analyzer.zip",
+      "kind": "zip-archive",
+      "bytes": 8055,
+      "blob_sha": "7c6308caaffca74b1a8796e76d74c47f3254af40",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/social-media-analyzer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8500,
+      "blob_sha": "f3f1fae31d0ec28675c8f8636605a44014c90dda",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/social-media-manager/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9139,
+      "blob_sha": "9ee9afa903b234f2ce87d3f97a636e30c73258cb",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/video-content-strategist/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 595,
+      "blob_sha": "d8350a899d172424a896eb625a1d8fbcab3227c3",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/video-content-strategist/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11412,
+      "blob_sha": "a94a6f92479050c765280af6a70ff2e8a747016e",
+      "backup": false
+    },
+    {
+      "path": "skills/marketing-skill/x-twitter-growth/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8674,
+      "blob_sha": "0e99d9928886f1f0c07027b632bd3b96ba508e71",
+      "backup": false
+    },
+    {
+      "path": "skills/oracle-db-skills-main.zip",
+      "kind": "zip-archive",
+      "bytes": 1772891,
+      "blob_sha": "63fba4ea6c7f159a8be4b82bf8312d85e0e82eca",
+      "backup": false
+    },
+    {
+      "path": "skills/oracle-db-skills.skill",
+      "kind": "skill-archive",
+      "bytes": 911282,
+      "blob_sha": "5a49954562f3bc692c5e4e4f124d4f22bd5322d3",
+      "backup": false
+    },
+    {
+      "path": "skills/oracle-db/LICENSE.txt",
+      "kind": "license-file",
+      "bytes": 1839,
+      "blob_sha": "46c0c79d9927710e5dd88cad7b31eddb33bd39dd",
+      "backup": false
+    },
+    {
+      "path": "skills/oracle-db/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 3712,
+      "blob_sha": "31ce0f4c8c779fc72e5a78ebad25f97dadfd1f67",
+      "backup": false
+    },
+    {
+      "path": "skills/oracle-dev-standards.skill",
+      "kind": "skill-archive",
+      "bytes": 13352,
+      "blob_sha": "b7a4cc3e24596496b3c59e170d43e1511273d4bb",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 825,
+      "blob_sha": "6b86b0cdd6a81ffd02270f6e969a3447d4510d17",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 1923,
+      "blob_sha": "0b99338b2da967ed28cc6676d753a51d53135ff6",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/agile-product-owner/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 734,
+      "blob_sha": "a8f26a090e734f03150ae9a7ed9ee0b020dbbc57",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/agile-product-owner/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12688,
+      "blob_sha": "f38f44d82a8cf6f9745a1d6493b91ae7fcbbbd09",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/apple-hig-expert/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 753,
+      "blob_sha": "598fb91faa8287327edfbe1d161e16a26f68d709",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/apple-hig-expert/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 3805,
+      "blob_sha": "e50fe4cf2392dbc9c0f0cff945c2274bf9236c9c",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/code-to-prd/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 625,
+      "blob_sha": "9c9461abaab05ba665c32e1b76519e2c658a8793",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/code-to-prd/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 19739,
+      "blob_sha": "3014a0a4237dcfe5d26e55b256a0426e1312ee56",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/competitive-teardown/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8424,
+      "blob_sha": "7de7ec01958aee98b6bb8bafad0a4d252843dfff",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/experiment-designer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 3129,
+      "blob_sha": "b74e59bf3b0e77dacb788f10dbc43eca16e9b4f9",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/landing-page-generator/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10632,
+      "blob_sha": "dc6e0ea6a331190e3e036710ca0f5050083a9f66",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/product-analytics/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5501,
+      "blob_sha": "23e8e11ff4f9b19fd930e2a4fa73856c6ee2348a",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/product-discovery/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 3312,
+      "blob_sha": "17265eec8bcc4c5e2b8554bfb8c7483c4fc3ab56",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/product-manager-toolkit/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10083,
+      "blob_sha": "47747df0ea4070d171edb03d169e669511ac2e27",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/product-strategist/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7325,
+      "blob_sha": "9afe4640826357f80f87426f00bf73a3519f116f",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/research-summarizer/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 585,
+      "blob_sha": "fd14be788d4275de8790b7834b8d9508334ca771",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/research-summarizer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9489,
+      "blob_sha": "158fa53ebb2a657d18433dd7990a314ae62363dc",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/roadmap-communicator/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2590,
+      "blob_sha": "f4501874b60b0712a209197b48cfad02812756fe",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/saas-scaffolder/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10805,
+      "blob_sha": "2162d60d6cb65e1031116d0b0eff51a4f6f3dc76",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/spec-to-repo/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11296,
+      "blob_sha": "7febf697eaf3e9d69fae54454ccc4fa0b73a373b",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/ui-design-system/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10741,
+      "blob_sha": "17612d6fecaa8e2c25f417d22227fe175b2f3fe5",
+      "backup": false
+    },
+    {
+      "path": "skills/product-team/ux-researcher-designer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11962,
+      "blob_sha": "51fa525f7b718c473e64c25e107585bc8fd5e2a4",
+      "backup": false
+    },
+    {
+      "path": "skills/project-management/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 578,
+      "blob_sha": "0a7fb264c1957c8fc5e99213f98c7cdd595887ab",
+      "backup": false
+    },
+    {
+      "path": "skills/project-management/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 1679,
+      "blob_sha": "e12f0b2aba43f49ca048aeabfdd73f71f825bfdd",
+      "backup": false
+    },
+    {
+      "path": "skills/project-management/atlassian-admin/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12161,
+      "blob_sha": "5f05f2857412b46e6ab0a9bc29f14316e0003797",
+      "backup": false
+    },
+    {
+      "path": "skills/project-management/atlassian-templates/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9870,
+      "blob_sha": "7f8455b79778f8f7e8e1b882755c8151f5ad15e8",
+      "backup": false
+    },
+    {
+      "path": "skills/project-management/confluence-expert/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9304,
+      "blob_sha": "006370aed1d3dfba12470bf51af6bafb49baa91e",
+      "backup": false
+    },
+    {
+      "path": "skills/project-management/jira-expert/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8972,
+      "blob_sha": "f5d63359970af7456cf5c427c02784be1bcdc2fd",
+      "backup": false
+    },
+    {
+      "path": "skills/project-management/meeting-analyzer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 12245,
+      "blob_sha": "e4470295699362445559a7fc83e982c950c2fd6d",
+      "backup": false
+    },
+    {
+      "path": "skills/project-management/scrum-master/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9699,
+      "blob_sha": "a747d303556e43c0e855769c8c47a7884b3f0ada",
+      "backup": false
+    },
+    {
+      "path": "skills/project-management/senior-pm/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 16595,
+      "blob_sha": "dbc025dc0e5e2d1bd7aaaacc3c5316b56b42993b",
+      "backup": false
+    },
+    {
+      "path": "skills/project-management/team-communications/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4422,
+      "blob_sha": "47891482d0aca8bf66176dfe8e50fd7e663b1349",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/.claude-plugin/plugin.json",
+      "kind": "integration-manifest",
+      "bytes": 640,
+      "blob_sha": "6d62a8229519e4b445500a39315afcff3cd1d5e7",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2249,
+      "blob_sha": "78198c25e285b3725d34b35f3b486db294243c4f",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/capa-officer.zip",
+      "kind": "zip-archive",
+      "bytes": 4835,
+      "blob_sha": "c49397ae9614bbec8ef3678127b018cf0bde91fe",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/capa-officer/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 14850,
+      "blob_sha": "be868100fa2f14c5a6d895d4535a7a7ff2610522",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/fda-consultant-specialist.zip",
+      "kind": "zip-archive",
+      "bytes": 5597,
+      "blob_sha": "cd01e419d8ece8afa15df783839fda8a7a959531",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/fda-consultant-specialist/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 10283,
+      "blob_sha": "6fc4f6c4effb143da4fee63e2091a0243d263430",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/gdpr-dsgvo-expert.zip",
+      "kind": "zip-archive",
+      "bytes": 5941,
+      "blob_sha": "502dfe7d19bea610b8786b70d1687dd5aeea676f",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/gdpr-dsgvo-expert/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7927,
+      "blob_sha": "8b6f989f24936fa353b65493c6ec05d97f07e6f5",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/information-security-manager-iso27001.zip",
+      "kind": "zip-archive",
+      "bytes": 5851,
+      "blob_sha": "67ac146904db4bbec47a51a11b267a8b064a5fff",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/information-security-manager-iso27001/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 11648,
+      "blob_sha": "77723e96ea4e6f2a27a3d7c24337a6589fc51b13",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/isms-audit-expert.zip",
+      "kind": "zip-archive",
+      "bytes": 5604,
+      "blob_sha": "3a2c6976fd208d3fe918628021d68be26ec96925",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/isms-audit-expert/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 7687,
+      "blob_sha": "7658c4e66eeb40382a612490d422eca1459c45c2",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/mdr-745-specialist.zip",
+      "kind": "zip-archive",
+      "bytes": 5040,
+      "blob_sha": "f70440e9bde70beecfb7c17f7295adc2c9ef9f68",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/mdr-745-specialist/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9890,
+      "blob_sha": "bc938801c67d029d230a6f155a1c613dac984a43",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/qms-audit-expert.zip",
+      "kind": "zip-archive",
+      "bytes": 5483,
+      "blob_sha": "14dc861c5bb78bfd2e654cbfdadc177d04226e8a",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/qms-audit-expert/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 9687,
+      "blob_sha": "65941251d8969cebe1c96bea09bce82edf8a9eb2",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/quality-documentation-manager.zip",
+      "kind": "zip-archive",
+      "bytes": 5927,
+      "blob_sha": "cffd09af643230704a85ad51a4a99ab2a42ee627",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/quality-documentation-manager/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 14055,
+      "blob_sha": "c461077f8eab1d14044cb2be98cd701cc056a9b4",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/quality-manager-qmr.zip",
+      "kind": "zip-archive",
+      "bytes": 5067,
+      "blob_sha": "c4292685f6bb4da5f33a1ba63e7d758d9992f173",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/quality-manager-qmr/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 18053,
+      "blob_sha": "5758133d08f0a1c8135ba601dfabcfe4a2926f19",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/quality-manager-qms-iso13485.zip",
+      "kind": "zip-archive",
+      "bytes": 4751,
+      "blob_sha": "508b712938d02b1a9c371a7e05ad39de8d842ee6",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/quality-manager-qms-iso13485/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 16411,
+      "blob_sha": "4bc06b8841b01124044f283f3dd6b9cef9402ec1",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/regulatory-affairs-head.zip",
+      "kind": "zip-archive",
+      "bytes": 8357,
+      "blob_sha": "56c08de6149e30a21e95e4618ca7ba3fc32d5264",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/regulatory-affairs-head/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 20196,
+      "blob_sha": "dd0c3113338e09afbc15ed8cb789bf183ff33252",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/risk-management-specialist.zip",
+      "kind": "zip-archive",
+      "bytes": 5286,
+      "blob_sha": "303bb66862b85abe8105163c5a561f1d2319cf00",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/risk-management-specialist/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 15493,
+      "blob_sha": "4e78b9b451f371f02f8c579a4a114a23e6b2e624",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/soc2-compliance/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 18896,
+      "blob_sha": "8f41686236b45524066c4d78e6fad4553f5141dc",
+      "backup": false
+    },
+    {
+      "path": "skills/redwood-apex.skill",
+      "kind": "skill-archive",
+      "bytes": 5762,
+      "blob_sha": "0efdde93fcedc6d5dc6e0c106bb4d1f079d17e5d",
+      "backup": false
+    },
+    {
+      "path": "skills/sqlcl.skill",
+      "kind": "skill-archive",
+      "bytes": 3405,
+      "blob_sha": "0e0dd32e0addbb1de04fdfc467022abb9b060252",
+      "backup": false
+    },
+    {
+      "path": "skills/sqlcl.zip",
+      "kind": "zip-archive",
+      "bytes": 31218,
+      "blob_sha": "4f592f4f1186ae78a0e4cf63a237377753fa0b5d",
+      "backup": false
+    },
+    {
+      "path": "skills/sqlcl/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 8219,
+      "blob_sha": "b5e2ac3b0453344e84835439a4256771c3c19339",
+      "backup": false
+    },
+    {
+      "path": "skills/upstream-change-management.skill",
+      "kind": "skill-archive",
+      "bytes": 11405,
+      "blob_sha": "7e11939020afae4ba72a26b4c8900c9e0142a92b",
+      "backup": false
+    }
+  ]
+}
