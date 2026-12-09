@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "generated_at": "2026-12-09",
+  "scope": {
+    "active_skill_markdown": 241,
+    "reviewed_focused": 15,
+    "semantic_review_pending": 226,
+    "skill_bundles": 12,
+    "zip_archives": 46,
+    "python_scripts": 345,
+    "backup_entries": 90
+  },
+  "evidence": {
+    "baseline_inventory": "ai-engineering/SKILL-INVENTORY.json",
+    "baseline_commit": "068a6f44b9db795f1864c4bb8de64d36a3b47939",
+    "branch_head": "42685b9b391cb9e7319d2fcd3305bf2c4e5637c8"
+  },
+  "verified": [
+    "Git tree is complete and includes 241 active SKILL.md paths and 2 backup SKILL.md paths.",
+    "APEX root and component-modifier entry points are separate files with different Git blob SHAs.",
+    "skills/apex-component-modifier-SKILL.md and skills/apex-component-modifier/SKILL.md share exact blob SHA.",
+    "APEX Component Modifier documents SQLcl export/patch/import and real DB/APEX side effects.",
+    "SQLcl skill exposes MCP operations including INSERT/UPDATE/DELETE/DDL and APEX/Liquibase/Data Pump commands.",
+    "Oracle DB root skill identifies krisrice/oracle-db-skills; the local pack includes LICENSE.txt.",
+    "Product, project-management, marketing and RA/QM root manifests state author Alireza Rezvani and MIT; this is recorded provenance metadata, not legal verification.",
+    "Playwright Pro contains MCP and hooks manifests and credential variable references."
+  ],
+  "not_verified": [
+    "Full semantic review of all 241 active SKILL.md files.",
+    "Extraction and content review of all 46 ZIP and 12 .skill archives.",
+    "Exact upstream commit SHAs and license/NOTICE compliance for every imported pack.",
+    "Static security analysis of all 345 Python scripts and all non-Python executable files.",
+    "Dynamic behavior of scripts, hooks, MCP servers, and external integrations."
+  ],
+  "status": "in_progress"
+}
