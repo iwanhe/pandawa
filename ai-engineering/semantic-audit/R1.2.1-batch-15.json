@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0.0",
+  "batch": 15,
+  "generated_at": "2026-12-09",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review_method": "Full SKILL.md content review. Exact source blob SHA checked against canonical registry. No referenced scripts executed; script implementations, provenance, licenses and runtime behavior remain separate review gates.",
+  "summary": {
+    "documents_reviewed": 6,
+    "remaining_semantic_pending": 108,
+    "promotion_eligible": 0,
+    "original_files_modified": 0,
+    "skills_executed": 0
+  },
+  "entries": [
+    {
+      "path": "skills/engineering/docker-development/SKILL.md",
+      "sha": "bd65d708c722b4a5878deab6d8e239861cf7e899",
+      "name": "docker-development",
+      "domain": "engineering",
+      "risk": "R3-external-integration-or-execution",
+      "purpose": "Container build optimization, Compose orchestration, multi-stage builds and Dockerfile/runtime security review.",
+      "capabilities": [
+        "Dockerfile analysis and optimization",
+        "Compose generation and validation",
+        "Container runtime security checklist",
+        "Invokes Python analyzers and Docker/Compose CLI workflows"
+      ],
+      "dependencies": [
+        "scripts/dockerfile_analyzer.py",
+        "scripts/compose_validator.py",
+        "Docker/Compose CLI",
+        "Chrome? no"
+      ],
+      "overlap": [
+        "helm-chart-builder: adjacent deployment lifecycle and container security; keep separate",
+        "senior-devops: broad DevOps; docker skill remains container-specialist",
+        "ci-cd-pipeline-builder: complementary pipeline integration"
+      ],
+      "findings": [
+        "Operational instructions include reading/writing project files and invoking local analyzers; security workflow may inspect running containers.",
+        "Several recommendations are opinionated absolutes (e.g. image >1GB mandates multi-stage); treat as heuristics, not policy.",
+        "Runtime audit requires explicit target/container scope and read-only inspection by default; never execute privileged actions or modify running workloads without approval."
+      ],
+      "decision": "SPECIALIZED; retain as a container engineering skill; R3 execution boundary; no automatic install or Docker daemon access."
+    },
+    {
+      "path": "skills/engineering/env-secrets-manager/SKILL.md",
+      "sha": "21217a4e714aa71711337a54ed06c2fb5c9a5b48",
+      "name": "env-secrets-manager",
+      "domain": "security-devops",
+      "risk": "R3-external-integration-or-execution",
+      "purpose": "Repository secret hygiene, CI secret handling, rotation readiness, audit logging and cloud secret-store selection.",
+      "capabilities": [
+        "Secret pattern scanning guidance",
+        "gitleaks and detect-secrets integration",
+        "CI/CD secret injection guidance",
+        "Credential rotation and incident containment runbooks",
+        "Cloud secret-store selection and audit strategy"
+      ],
+      "dependencies": [
+        "scripts/env_auditor.py",
+        "gitleaks",
+        "detect-secrets",
+        "GitHub Actions/GitLab CI",
+        "Vault/AWS/Azure/GCP secret APIs"
+      ],
+      "overlap": [
+        "secrets-vault-manager: infrastructure and lifecycle; env-secrets skill is repo/CI hygiene",
+        "senior-secops: incident response and operations",
+        "ci-cd-pipeline-builder: CI integration"
+      ],
+      "findings": [
+        "The quick-start invokes a local auditor and rotation procedures can revoke/replace credentials; these are privileged operational actions.",
+        "No credential values should enter prompts, logs, fixtures or generated reports.",
+        "Some guidance suggests immediate revocation; use incident-specific containment and coordinated rotation to avoid outage."
+      ],
+      "decision": "SPECIALIZED; retain with R3 controls; scans read-only by default; credential rotation/revocation requires explicit human approval and provider-specific runbook."
+    },
+    {
+      "path": "skills/engineering/focused-fix/SKILL.md",
+      "sha": "b936b5abab7cdad43c2e1d558c71e6d013f7d0a8",
+      "name": "focused-fix",
+      "domain": "engineering-quality",
+      "risk": "R3-external-integration-or-execution",
+      "purpose": "Structured, multi-file feature/module repair across scope, dependency tracing, diagnosis, fixes and verification.",
+      "capabilities": [
+        "Feature boundary and file manifest",
+        "Inbound/outbound dependency mapping",
+        "Root-cause diagnosis and risk classification",
+        "Sequenced code/test/integration fixes",
+        "Regression and consumer verification"
+      ],
+      "dependencies": [
+        "systematic-debugging",
+        "verification-before-completion",
+        "scope",
+        "shell/git/test runner and repository write access"
+      ],
+      "overlap": [
+        "systematic-debugging: single-bug root cause; invoke as subskill for complex issues",
+        "scope: blast-radius discovery; can precede focused-fix",
+        "feature-specific coding agents: implementation overlaps but not its orchestration role"
+      ],
+      "findings": [
+        "Strict phases improve discipline but the 'cannot propose fixes before Phase 3' rule can be too rigid for trivial or explicitly bounded changes; scope should be proportional and user-approved.",
+        "Instructions to inspect .env and verify credentials must not expose secrets or probe production credentials.",
+        "Fix phase writes repository code and executes tests; require user-authorized scope, branch isolation and diff review."
+      ],
+      "decision": "SPECIALIZED; retain as repair orchestration skill; R3 due code mutation and command execution; human approval before out-of-scope changes."
+    },
+    {
+      "path": "skills/engineering/full-page-screenshot/SKILL.md",
+      "sha": "3f1d02f5f1bde29f6685d5b0685c5f5ecd60e0cb",
+      "name": "full-page-screenshot",
+      "domain": "browser-automation",
+      "risk": "R3-external-integration-or-execution",
+      "purpose": "Capture complete web pages through Chrome DevTools Protocol, including SPA scroll containers and lazy-loaded content.",
+      "capabilities": [
+        "Attach to existing Chrome tabs",
+        "Open background URL tab",
+        "Trigger lazy-loading and expand scroll containers",
+        "Capture and stitch tall page screenshots"
+      ],
+      "dependencies": [
+        "Node.js 22+ WebSocket",
+        "Chrome/Chromium remote debugging",
+        "scripts/full-page-screenshot.mjs",
+        "Optional Python PIL",
+        "CDP proxy fallback"
+      ],
+      "overlap": [
+        "browser-automation: general browser control; screenshot is a narrow capture workflow"
+      ],
+      "findings": [
+        "Attaching to an existing authenticated tab can access sensitive user/session content; capture only the user-designated tab and URL.",
+        "CDP remote debugging grants broad browser control, not screenshot-only access; never expose debugging ports to untrusted networks.",
+        "Injected CSS and DOM expansion alter the live page temporarily; ensure restoration and avoid interactions beyond capture."
+      ],
+      "decision": "SPECIALIZED; retain under R3 browser-control policy; authenticated capture requires explicit target consent and local-only CDP."
+    },
+    {
+      "path": "skills/engineering/git-worktree-manager/SKILL.md",
+      "sha": "01ec0e753858e03852ceb0d08f3613a2d7ee9f40",
+      "name": "git-worktree-manager",
+      "domain": "engineering-devtools",
+      "risk": "R3-external-integration-or-execution",
+      "purpose": "Manage parallel Git worktrees, per-worktree ports, environment sync, optional dependency installation and stale-worktree cleanup.",
+      "capabilities": [
+        "Create/list worktrees and branches",
+        "Allocate and persist ports",
+        "Copy .env* files",
+        "Optional dependency installation",
+        "Detect dirty/stale/merged worktrees",
+        "Optional removal of merged worktrees"
+      ],
+      "dependencies": [
+        "scripts/worktree_manager.py",
+        "scripts/worktree_cleanup.py",
+        "Git CLI",
+        "package manager/build tooling"
+      ],
+      "overlap": [
+        "git workflow skills: complementary branch orchestration",
+        "Docker development: Compose port mapping integration"
+      ],
+      "findings": [
+        "Copies .env* files, which may propagate credentials into additional working directories; prefer explicit allowlist and never copy secret files by default.",
+        "Cleanup supports removal and must never force-remove dirty worktrees without explicit approval.",
+        "Dependency installation executes package lifecycle scripts; disable by default in untrusted repositories."
+      ],
+      "decision": "SPECIALIZED; retain under R3; environment copy and removal are opt-in with preflight, dirty-tree check and confirmation."
+    },
+    {
+      "path": "skills/engineering/helm-chart-builder/SKILL.md",
+      "sha": "ab90e82617491b31d1ebfde4f57fdf2f3c35b4d3",
+      "name": "helm-chart-builder",
+      "domain": "engineering-devops",
+      "risk": "R3-external-integration-or-execution",
+      "purpose": "Scaffold, review, validate and harden Helm charts for Kubernetes workloads.",
+      "capabilities": [
+        "Chart structure and values design",
+        "Template and dependency management",
+        "helm lint/template/test guidance",
+        "Pod security, RBAC, network policy and secrets review",
+        "Python chart/values analyzers"
+      ],
+      "dependencies": [
+        "scripts/chart_analyzer.py",
+        "scripts/values_validator.py",
+        "Helm CLI",
+        "Kubernetes cluster only if install/upgrade operations are invoked"
+      ],
+      "overlap": [
+        "docker-development: adjacent container packaging/security",
+        "senior-devops: broader infra lifecycle",
+        "ci-cd-pipeline-builder: deploy automation"
+      ],
+      "findings": [
+        "The documented validation commands are local, but Helm install/upgrade would mutate cluster resources and are not authorized by this skill review.",
+        "Security recommendations are useful baselines but require workload and cluster context; e.g. network policy and service-account settings are not universally applicable.",
+        "Dependency update and template rendering can access remote chart repositories depending on configuration; use pinned dependencies and trusted registries."
+      ],
+      "decision": "SPECIALIZED; retain under R3; local lint/template checks allowed in sandbox; cluster mutation requires explicit target, preflight and approval."
+    }
+  ],
+  "cross_skill_findings": [
+    "Docker Development and Helm Chart Builder are complementary container-build versus Kubernetes-packaging skills; both remain separate specialized candidates.",
+    "Env & Secrets Manager overlaps Secrets Vault Manager and Senior SecOps at lifecycle/incident boundaries; retain repository/CI secret hygiene as its distinct responsibility.",
+    "Focused Fix is a feature-repair orchestrator, not a replacement for systematic-debugging or scope; use them as subordinate/supplementary workflows.",
+    "Full Page Screenshot is a narrow CDP capture capability within the broader Browser Automation domain.",
+    "Git Worktree Manager is a unique developer-isolation utility with sensitive filesystem and package-install side effects."
+  ],
+  "global_controls": [
+    "All six remain non-promotable; provenance/license and target compatibility gates remain open.",
+    "No script, hook, MCP server, browser session, Docker daemon, Helm cluster operation, or package installation was executed.",
+    "Treat commands as untrusted until script-level static review and sandbox validation.",
+    "Credential copying/rotation, browser session access, worktree deletion, code mutation, container operations and cluster mutation require explicit approval."
+  ]
+}
