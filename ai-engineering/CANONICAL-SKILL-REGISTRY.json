@@ -39,8 +39,8 @@
     "inventory_active_skill_markdown": 241,
     "records": 241,
     "focused_semantic_reviews": 15,
-    "semantic_review_pending": 102,
-    "initial_content_reviewed": 124
+    "semantic_review_pending": 96,
+    "initial_content_reviewed": 130
   },
   "entries": [
     {
@@ -2508,13 +2508,15 @@
       "bytes": 4545,
       "domain": "engineering",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-17.json",
+        "semantic_review_depth": "Complete SKILL.md content read; workflow, commands, references, data flows, side effects and risk controls assessed; runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -2525,13 +2527,15 @@
       "bytes": 13179,
       "domain": "engineering",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-17.json",
+        "semantic_review_depth": "Complete SKILL.md content read; workflow, commands, references, data flows, side effects and risk controls assessed; runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -2542,13 +2546,15 @@
       "bytes": 5078,
       "domain": "engineering",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-17.json",
+        "semantic_review_depth": "Complete SKILL.md content read; workflow, commands, references, data flows, side effects and risk controls assessed; runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -2559,13 +2565,15 @@
       "bytes": 11862,
       "domain": "engineering",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-17.json",
+        "semantic_review_depth": "Complete SKILL.md content read; workflow, commands, references, data flows, side effects and risk controls assessed; runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -2576,13 +2584,15 @@
       "bytes": 11215,
       "domain": "engineering",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-17.json",
+        "semantic_review_depth": "Complete SKILL.md content read; workflow, commands, references, data flows, side effects and risk controls assessed; runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -2593,13 +2603,15 @@
       "bytes": 15690,
       "domain": "engineering",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-17.json",
+        "semantic_review_depth": "Complete SKILL.md content read; workflow, commands, references, data flows, side effects and risk controls assessed; runtime not tested"
       },
       "promotion_eligible": false
     },
