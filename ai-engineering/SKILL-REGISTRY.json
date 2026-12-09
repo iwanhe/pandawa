@@ -47,7 +47,7 @@
       "id": "apex-component-modifier",
       "path": "skills/apex-component-modifier/SKILL.md",
       "area": "oracle/apex",
-      "status": "existing-pilot-candidate",
+      "status": "pilot-candidate-needs-full-review",
       "license_status": "verify",
       "eval_status": "evals-directory-exists-review-needed"
     },
@@ -131,5 +131,20 @@
       "license_status": "verify-per-source",
       "eval_status": "not-yet-standardized"
     }
-  ]
+  ],
+  "inventory": {
+    "path": "ai-engineering/SKILL-INVENTORY.json",
+    "audit_report": "ai-engineering/R1.1-AUDIT.md",
+    "audited_ref": "main",
+    "audited_commit": "068a6f44b9db795f1864c4bb8de64d36a3b47939",
+    "audited_at": "2026-12-09",
+    "tracked_files": 1796,
+    "skill_markdown_total": 243,
+    "active_skill_markdown": 241,
+    "skill_bundles": 12,
+    "zip_archives": 46,
+    "python_files": 345,
+    "status": "inventory-complete-content-review-partial"
+  },
+  "entries_scope": "The entries below are curated initial pilot candidates, not the complete library. See inventory_path for all tracked skill documents and distribution archives."
 }
