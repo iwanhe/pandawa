@@ -3,7 +3,7 @@
   "repository": "iwanhe/pandawa",
   "source_ref": "ai-native/pandawa-engineering-foundation",
   "source_commit": "42685b9b391cb9e7319d2fcd3305bf2c4e5637c8",
-  "generated_at": "2026-12-09",
+  "generated_at": "2026-12-10",
   "purpose": "Non-destructive canonical inventory and review-control registry. It does not rename, move, delete, or enable any skill.",
   "policy": {
     "canonical_source_of_truth": "skills/ original paths remain authoritative",
@@ -39,8 +39,8 @@
     "inventory_active_skill_markdown": 241,
     "records": 241,
     "focused_semantic_reviews": 15,
-    "semantic_review_pending": 84,
-    "initial_content_reviewed": 142
+    "semantic_review_pending": 78,
+    "initial_content_reviewed": 148
   },
   "entries": [
     {
@@ -2904,10 +2904,12 @@
       "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-20.json",
+        "semantic_review_depth": "complete SKILL.md content, workflow, examples, claims, referenced artifacts and capability/risk controls; referenced code/runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -2921,10 +2923,12 @@
       "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-20.json",
+        "semantic_review_depth": "complete SKILL.md content, workflow, examples, claims, referenced artifacts and capability/risk controls; referenced code/runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -2938,10 +2942,12 @@
       "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-20.json",
+        "semantic_review_depth": "complete SKILL.md content, workflow, examples, claims, referenced artifacts and capability/risk controls; referenced code/runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -2952,13 +2958,15 @@
       "bytes": 9471,
       "domain": "domain-optional",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-20.json",
+        "semantic_review_depth": "complete SKILL.md content, workflow, examples, claims, referenced artifacts and capability/risk controls; referenced code/runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -2972,10 +2980,12 @@
       "risk_tier": "R1-advisory-or-local",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-20.json",
+        "semantic_review_depth": "complete SKILL.md content, workflow, examples, claims, referenced artifacts and capability/risk controls; referenced code/runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -2989,10 +2999,12 @@
       "risk_tier": "R1-advisory-or-local",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-20.json",
+        "semantic_review_depth": "complete SKILL.md content, workflow, examples, claims, referenced artifacts and capability/risk controls; referenced code/runtime not tested"
       },
       "promotion_eligible": false
     },
