@@ -16,7 +16,8 @@
     "python_files": 345,
     "json_files": 139,
     "total_bytes": 27751718,
-    "backup_entries": 90
+    "backup_entries": 90,
+    "skill_markdown_aliases": 1
   },
   "entries": [
     {
@@ -59,6 +60,13 @@
       "kind": "skill-archive",
       "bytes": 3726,
       "blob_sha": "7848da805670719554d726a2d1df255ec261e8cc",
+      "backup": false
+    },
+    {
+      "path": "skills/apex-component-modifier-SKILL.md",
+      "kind": "skill-markdown-alias",
+      "bytes": 12570,
+      "blob_sha": "e3cee4c8e3a8fa64bed0b5e900223c81852a974a",
       "backup": false
     },
     {
@@ -150,13 +158,6 @@
       "kind": "integration-manifest",
       "bytes": 838,
       "blob_sha": "f0e8e956d5d0cf62042c0e27ac4a81cd3ec7fb72",
-      "backup": false
-    },
-    {
-      "path": "skills/c-level-advisor/SKILL.md",
-      "kind": "skill-markdown",
-      "bytes": 5953,
-      "blob_sha": "cc05f63103003644175e3b5d2099fbc80b46d907",
       "backup": false
     },
     {
@@ -405,6 +406,13 @@
       "backup": false
     },
     {
+      "path": "skills/c-level-advisor/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5953,
+      "blob_sha": "cc05f63103003644175e3b5d2099fbc80b46d907",
+      "backup": false
+    },
+    {
       "path": "skills/c-level-advisor/strategic-alignment/SKILL.md",
       "kind": "skill-markdown",
       "bytes": 9462,
@@ -416,13 +424,6 @@
       "kind": "integration-manifest",
       "bytes": 833,
       "blob_sha": "53a67b428779164166b21420edf42e2d8168c097",
-      "backup": false
-    },
-    {
-      "path": "skills/engineering-team/SKILL.md",
-      "kind": "skill-markdown",
-      "bytes": 3390,
-      "blob_sha": "504d8a3aa17503129fcddf129026bfde85998eb2",
       "backup": false
     },
     {
@@ -573,6 +574,13 @@
       "backup": false
     },
     {
+      "path": "skills/engineering-team/playwright-pro/hooks/hooks.json",
+      "kind": "integration-manifest",
+      "bytes": 464,
+      "blob_sha": "aede756d83ce4208efd7844d3192815aae3760bf",
+      "backup": false
+    },
+    {
       "path": "skills/engineering-team/playwright-pro/LICENSE",
       "kind": "license-file",
       "bytes": 1069,
@@ -584,13 +592,6 @@
       "kind": "skill-markdown",
       "bytes": 5164,
       "blob_sha": "7b7711077783df3073df89ba9631035ca830f859",
-      "backup": false
-    },
-    {
-      "path": "skills/engineering-team/playwright-pro/hooks/hooks.json",
-      "kind": "integration-manifest",
-      "bytes": 464,
-      "blob_sha": "aede756d83ce4208efd7844d3192815aae3760bf",
       "backup": false
     },
     {
@@ -678,17 +679,17 @@
       "backup": false
     },
     {
-      "path": "skills/engineering-team/self-improving-agent/LICENSE",
-      "kind": "license-file",
-      "bytes": 1069,
-      "blob_sha": "d06c94336db22ab3dd790f135b64c73becc41aaf",
-      "backup": false
-    },
-    {
       "path": "skills/engineering-team/self-improving-agent/hooks/hooks.json",
       "kind": "integration-manifest",
       "bytes": 245,
       "blob_sha": "d9195c5bf4c23113f766a1f5b87a816a78981065",
+      "backup": false
+    },
+    {
+      "path": "skills/engineering-team/self-improving-agent/LICENSE",
+      "kind": "license-file",
+      "bytes": 1069,
+      "blob_sha": "d06c94336db22ab3dd790f135b64c73becc41aaf",
       "backup": false
     },
     {
@@ -916,6 +917,13 @@
       "backup": false
     },
     {
+      "path": "skills/engineering-team/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 3390,
+      "blob_sha": "504d8a3aa17503129fcddf129026bfde85998eb2",
+      "backup": false
+    },
+    {
       "path": "skills/engineering-team/snowflake-development/.claude-plugin/plugin.json",
       "kind": "integration-manifest",
       "bytes": 582,
@@ -976,13 +984,6 @@
       "kind": "integration-manifest",
       "bytes": 1088,
       "blob_sha": "0866ef3b3d00af5a5d1cd0b6067dcffb82154156",
-      "backup": false
-    },
-    {
-      "path": "skills/engineering/SKILL.md",
-      "kind": "skill-markdown",
-      "bytes": 2893,
-      "blob_sha": "b73d409ef671c0e31c80d8a33da17b4e324bfe1a",
       "backup": false
     },
     {
@@ -1441,6 +1442,13 @@
       "backup": false
     },
     {
+      "path": "skills/engineering/skill-tester/assets/sample-skill/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 5423,
+      "blob_sha": "c717dba3b9eb26a555a3fd4f8fe82616fef63c03",
+      "backup": false
+    },
+    {
       "path": "skills/engineering/skill-tester/SKILL.md",
       "kind": "skill-markdown",
       "bytes": 16475,
@@ -1448,10 +1456,10 @@
       "backup": false
     },
     {
-      "path": "skills/engineering/skill-tester/assets/sample-skill/SKILL.md",
+      "path": "skills/engineering/SKILL.md",
       "kind": "skill-markdown",
-      "bytes": 5423,
-      "blob_sha": "c717dba3b9eb26a555a3fd4f8fe82616fef63c03",
+      "bytes": 2893,
+      "blob_sha": "b73d409ef671c0e31c80d8a33da17b4e324bfe1a",
       "backup": false
     },
     {
@@ -1518,13 +1526,6 @@
       "backup": false
     },
     {
-      "path": "skills/finance/SKILL.md",
-      "kind": "skill-markdown",
-      "bytes": 1277,
-      "blob_sha": "73307c768faaacc646282c9278ff3e7a6d86ebf9",
-      "backup": false
-    },
-    {
       "path": "skills/finance/business-investment-advisor/.claude-plugin/plugin.json",
       "kind": "integration-manifest",
       "bytes": 593,
@@ -1553,6 +1554,13 @@
       "backup": false
     },
     {
+      "path": "skills/finance/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 1277,
+      "blob_sha": "73307c768faaacc646282c9278ff3e7a6d86ebf9",
+      "backup": false
+    },
+    {
       "path": "skills/impeccable-skill.zip",
       "kind": "zip-archive",
       "bytes": 275950,
@@ -1564,13 +1572,6 @@
       "kind": "integration-manifest",
       "bytes": 924,
       "blob_sha": "a642d06172c6b6150069986e46411d2119bf724b",
-      "backup": false
-    },
-    {
-      "path": "skills/marketing-skill/SKILL.md",
-      "kind": "skill-markdown",
-      "bytes": 4039,
-      "blob_sha": "6eb08e81602e45569650db674556cea9f6a7f4a3",
       "backup": false
     },
     {
@@ -1875,6 +1876,13 @@
       "backup": false
     },
     {
+      "path": "skills/marketing-skill/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 4039,
+      "blob_sha": "6eb08e81602e45569650db674556cea9f6a7f4a3",
+      "backup": false
+    },
+    {
       "path": "skills/marketing-skill/social-content/SKILL.md",
       "kind": "skill-markdown",
       "bytes": 11257,
@@ -1963,13 +1971,6 @@
       "kind": "integration-manifest",
       "bytes": 825,
       "blob_sha": "6b86b0cdd6a81ffd02270f6e969a3447d4510d17",
-      "backup": false
-    },
-    {
-      "path": "skills/product-team/SKILL.md",
-      "kind": "skill-markdown",
-      "bytes": 1923,
-      "blob_sha": "0b99338b2da967ed28cc6676d753a51d53135ff6",
       "backup": false
     },
     {
@@ -2092,6 +2093,13 @@
       "backup": false
     },
     {
+      "path": "skills/product-team/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 1923,
+      "blob_sha": "0b99338b2da967ed28cc6676d753a51d53135ff6",
+      "backup": false
+    },
+    {
       "path": "skills/product-team/spec-to-repo/SKILL.md",
       "kind": "skill-markdown",
       "bytes": 11296,
@@ -2117,13 +2125,6 @@
       "kind": "integration-manifest",
       "bytes": 578,
       "blob_sha": "0a7fb264c1957c8fc5e99213f98c7cdd595887ab",
-      "backup": false
-    },
-    {
-      "path": "skills/project-management/SKILL.md",
-      "kind": "skill-markdown",
-      "bytes": 1679,
-      "blob_sha": "e12f0b2aba43f49ca048aeabfdd73f71f825bfdd",
       "backup": false
     },
     {
@@ -2176,6 +2177,13 @@
       "backup": false
     },
     {
+      "path": "skills/project-management/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 1679,
+      "blob_sha": "e12f0b2aba43f49ca048aeabfdd73f71f825bfdd",
+      "backup": false
+    },
+    {
       "path": "skills/project-management/team-communications/SKILL.md",
       "kind": "skill-markdown",
       "bytes": 4422,
@@ -2187,13 +2195,6 @@
       "kind": "integration-manifest",
       "bytes": 640,
       "blob_sha": "6d62a8229519e4b445500a39315afcff3cd1d5e7",
-      "backup": false
-    },
-    {
-      "path": "skills/ra-qm-team/SKILL.md",
-      "kind": "skill-markdown",
-      "bytes": 2249,
-      "blob_sha": "78198c25e285b3725d34b35f3b486db294243c4f",
       "backup": false
     },
     {
@@ -2362,6 +2363,13 @@
       "kind": "skill-markdown",
       "bytes": 15493,
       "blob_sha": "4e78b9b451f371f02f8c579a4a114a23e6b2e624",
+      "backup": false
+    },
+    {
+      "path": "skills/ra-qm-team/SKILL.md",
+      "kind": "skill-markdown",
+      "bytes": 2249,
+      "blob_sha": "78198c25e285b3725d34b35f3b486db294243c4f",
       "backup": false
     },
     {
