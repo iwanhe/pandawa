@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 20,
+  "date": "2026-12-10",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 84,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 148,
+  "remaining_pending_after": 78,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched each complete SKILL.md from the target branch and matched returned Git blob SHA to the canonical registry. Reviewed frontmatter, purpose, complete workflow and examples, quantitative/platform claims, operational side effects, referenced artifacts, data handling and risk controls. No referenced scripts, calculators, ad platforms, websites or external systems were executed or accessed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.finance-financial-analyst",
+      "path": "skills/finance/financial-analyst/SKILL.md",
+      "sha": "c0502d656822d745b72060ae9b45ec2af0b1ac47",
+      "domain": "domain-optional",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Financial analysis support covering financial ratios, DCF valuation, budget variance, driver-based forecasts, rolling cash-flow projections and management reporting.",
+      "findings": [
+        "Five-phase workflow is coherent and emphasizes input completeness, scenario analysis, sensitivity checks and validation against source data; the 'production-ready' label is not supported by the document-only review.",
+        "Forecast accuracy targets of +/-5% revenue and +/-3% expenses and 100% on-time reporting are generic KPIs, not universal benchmarks. Establish baseline, forecast horizon, materiality and business context before adopting them.",
+        "DCF outputs depend materially on WACC/CAPM inputs, terminal growth or exit multiple, cash-flow definition, taxes, working capital, capital expenditure, currency and forecast horizon. Sanity bounds and comparable multiples are checks, not proof of valuation accuracy.",
+        "Ratio interpretation and industry benchmarks are context-sensitive; accounting policies, seasonality, capital structure and sector-specific definitions can make naive comparisons misleading.",
+        "Budget variance defaults (10% or $50K) and favorable/unfavorable classifications require entity-specific materiality and sign conventions; validate revenue/expense logic, one-offs and FX effects.",
+        "Referenced ratio_calculator.py, dcf_valuation.py, budget_variance_analyzer.py, forecast_builder.py, sample data and reference methodologies were not inspected or executed."
+      ],
+      "required_controls": [
+        "Use as analytical support only; finance controller/CFO or accountable finance owner validates inputs, assumptions, formulas and conclusions before decisions.",
+        "Document source, period, currency, accounting basis, data completeness, materiality and model assumptions; show scenarios and sensitivity rather than point estimates alone.",
+        "Calibrate forecast-accuracy and reporting KPIs to historical baselines; do not treat generic targets as service commitments.",
+        "Do not make investment or capital-allocation recommendations from incomplete or unverified financial data."
+      ],
+      "limitations": [
+        "Referenced scripts, sample JSON, templates and reference files were not independently inspected or executed.",
+        "No numerical, accounting, tax, security or runtime validation was performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "source_blob_sha": "c0502d656822d745b72060ae9b45ec2af0b1ac47",
+      "verified_blob_sha": "c0502d656822d745b72060ae9b45ec2af0b1ac47",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched canonical registry SHA; complete body, commands/examples, references, data handling and side effects reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.finance-saas-metrics-coach",
+      "path": "skills/finance/saas-metrics-coach/SKILL.md",
+      "sha": "d9c64af1d54d71bacc4668d9e05c2dcce56a8073",
+      "domain": "domain-optional",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "SaaS financial-health coaching from ARR/MRR, churn, CAC, LTV, NRR, quick ratio, segment/stage benchmarks and forward-looking unit-economics scenarios.",
+      "findings": [
+        "Metric selection is useful but definitions must be explicit: logo vs revenue churn, gross vs net revenue retention, CAC payback gross-margin adjustment, cohort period, annualization and treatment of expansion/contraction can materially change results.",
+        "LTV estimates are highly assumption-sensitive; simple ARPA/gross-margin/churn formulas can mislead when churn is unstable, cohorts differ, customer lifetime is capped, or acquisition and support costs are omitted.",
+        "Benchmark ranges and HEALTHY/WATCH/CRITICAL labels depend on segment, stage, ACV, growth, gross margin, geography and business model. The skill correctly requests context but does not provide source dates or citations for benchmarks.",
+        "Example 2's LTV:CAC critical threshold and the Quick Ratio cutoffs (<1, 1–2, 2–4, >4) are heuristics, not universal decision thresholds. Avoid treating them as automatic spend/stop rules.",
+        "The simulator's 12-month growth/churn assumptions are scenario inputs, not forecasts; label outputs as scenarios and include sensitivity, cash runway, retention cohorts and confidence.",
+        "Referenced metrics_calculator.py, quick_ratio_calculator.py, unit_economics_simulator.py, benchmarks.md, formulas.md and templates were not inspected or executed."
+      ],
+      "required_controls": [
+        "Require finance-owner review of metric definitions, source data, cohort windows and assumptions before management or investor reporting.",
+        "Cite dated and segment-matched benchmark sources; label unavailable or weak benchmark evidence and avoid unsupported universal health labels.",
+        "Show formulas, missing inputs, sensitivity ranges and scenario assumptions; do not infer CAC/LTV/NRR from insufficient data.",
+        "Do not use metric labels as autonomous hiring, firing, budget or investment decisions."
+      ],
+      "limitations": [
+        "Referenced scripts, formulas, benchmark datasets and templates were not independently inspected or executed.",
+        "No numerical validation or current benchmark research was performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "source_blob_sha": "d9c64af1d54d71bacc4668d9e05c2dcce56a8073",
+      "verified_blob_sha": "d9c64af1d54d71bacc4668d9e05c2dcce56a8073",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched canonical registry SHA; complete body, commands/examples, references, data handling and side effects reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.finance",
+      "path": "skills/finance/SKILL.md",
+      "sha": "73307c768faaacc646282c9278ff3e7a6d86ebf9",
+      "domain": "domain-optional",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Root manifest and routing entry point for the finance skill pack, advertising financial analyst workflows and four Python tools for ratios, DCF, budget variance and forecasting.",
+      "findings": [
+        "This file is a thin package-level manifest rather than a standalone workflow; it routes users to the nested financial-analyst skill and names its four scripts.",
+        "Metadata declares author Alireza Rezvani and MIT license, but this is an in-file declaration only; upstream repository, exact source commit, license text and NOTICE obligations have not been independently verified.",
+        "The CLI examples assume a specific relative working directory and installed package layout; validate path resolution and packaging before use.",
+        "The root instruction to validate financial outputs against source data is appropriate but insufficient by itself; apply the nested skill's finance-owner review and assumption controls.",
+        "Nested scripts and all package references were not inspected or executed."
+      ],
+      "required_controls": [
+        "Keep the root skill as a routing manifest; invoke only the relevant nested skill and validate its exact path/version.",
+        "Verify upstream provenance, MIT license text, attribution and third-party notices before redistribution or promotion.",
+        "Apply R2 finance validation to all outputs and inspect scripts before execution."
+      ],
+      "limitations": [
+        "Nested scripts, assets and references were not inspected or executed.",
+        "No packaging, CLI or runtime tests were performed.",
+        "Declared author/license remain unverified."
+      ],
+      "source_blob_sha": "73307c768faaacc646282c9278ff3e7a6d86ebf9",
+      "verified_blob_sha": "73307c768faaacc646282c9278ff3e7a6d86ebf9",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched canonical registry SHA; complete body, commands/examples, references, data handling and side effects reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-ab-test-setup",
+      "path": "skills/marketing-skill/ab-test-setup/SKILL.md",
+      "sha": "7fd11737a59652d73ba763da407f1d0ec6d8d088",
+      "domain": "domain-optional",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Experiment-design guidance for A/B, A/B/n, multivariate and split-URL tests, covering hypotheses, metrics, sample sizing, traffic allocation, implementation, monitoring and result interpretation.",
+      "findings": [
+        "Core advice to predefine hypotheses, primary/secondary/guardrail metrics, sample size and stopping rules is sound and helps reduce post-hoc decisions.",
+        "The quick-reference sample-size table omits key assumptions (alpha, power, one- vs two-sided test, allocation, baseline stability, variance and test statistic); its numbers must not be reused as general-purpose sample sizes without validating those assumptions.",
+        "The statement 'p-value <0.05 means <5% chance result is random' is incorrect. A p-value is the probability, under the null and model assumptions, of data at least as extreme; it is not the probability the result is random or the null is true.",
+        "The significance/interpretation table and suggestion to extend tests when underpowered can invite optional stopping or post-hoc sample extension. Any sequential monitoring or extension must be planned with a valid method before launch.",
+        "Segment analysis, multiple metrics, A/B/n and multivariate tests increase multiplicity and false-positive risk; pre-specify correction/FDR approach and distinguish exploratory from confirmatory analysis.",
+        "Traffic splits, duration and platform implementation need randomization, assignment persistence, sample-ratio mismatch checks, instrumentation validation, interference/seasonality checks and privacy/consent review.",
+        "Platform tools and reference calculators are external dependencies; no experiment platform, analytics system, calculator or script was accessed or executed."
+      ],
+      "required_controls": [
+        "Require experiment/statistics owner review; pre-register primary metric, MDE, alpha, power, sample-size assumptions, allocation, stopping rule and multiplicity treatment.",
+        "Correctly explain p-values and confidence intervals; never present p<0.05 as a probability that the result is random or true.",
+        "Do not extend or stop based on unplanned interim results; use a pre-specified sequential design if continuous monitoring is required.",
+        "Validate randomization, exposure logging, sample-ratio mismatch, guardrails, privacy/consent and practical business impact before decisions."
+      ],
+      "limitations": [
+        "Referenced sample-size guide, templates, external calculators and tracking implementations were not independently inspected or run.",
+        "No statistical computations, experiment execution or platform verification were performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "source_blob_sha": "7fd11737a59652d73ba763da407f1d0ec6d8d088",
+      "verified_blob_sha": "7fd11737a59652d73ba763da407f1d0ec6d8d088",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched canonical registry SHA; complete body, commands/examples, references, data handling and side effects reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-ad-creative",
+      "path": "skills/marketing-skill/ad-creative/SKILL.md",
+      "sha": "35c672ac9937c8bed9ccd7c7a69729a23f311a32",
+      "domain": "domain-optional",
+      "risk_tier": "R1-advisory-or-local",
+      "purpose_and_scope": "Creative production for paid ads: generation, iteration and scaling of platform-specific headlines, body copy, creative matrices and quality/compliance checks.",
+      "findings": [
+        "The skill has clear separation from paid-ads strategy and copywriting, with useful context gathering, funnel-stage framing, iteration and claim-verification checks.",
+        "Platform character limits and policy summaries are mutable and sometimes oversimplified; the table's limits should be treated as a quick reference, not authoritative or current platform policy. Verify current placement-specific specifications before publishing.",
+        "Claims about rejection triggers (ALL CAPS, punctuation, platform mentions, image-text ratios) are not universal across placements and policies; distinguish creative quality guidance from enforceable platform rules.",
+        "Examples containing quantified outcomes, customer counts or performance claims must be substantiated by advertiser evidence and approved legal/compliance review; do not invent testimonials, scarcity, endorsements or comparative claims.",
+        "Creative testing recommendations should connect to a pre-registered experiment plan; generating many variants without controlled measurement can cause false conclusions.",
+        "Referenced ad_copy_validator.py, platform-specs.md and creative-frameworks.md were not inspected or executed."
+      ],
+      "required_controls": [
+        "Verify current official ad-platform policy/specification for each platform, format, placement and jurisdiction before publishing.",
+        "Require evidence and approval for quantified claims, testimonials, guarantees, comparative statements, scarcity and regulated-product advertising.",
+        "Do not publish, upload, spend budget or change live campaigns without explicit authorization; keep creative generation separate from campaign execution.",
+        "Validate character counts and rendering using tested tooling; do not claim automated compliance from a checklist alone."
+      ],
+      "limitations": [
+        "Referenced validator script and platform reference files were not inspected or executed.",
+        "No ad account, campaign, creative upload or policy review was performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "source_blob_sha": "35c672ac9937c8bed9ccd7c7a69729a23f311a32",
+      "verified_blob_sha": "35c672ac9937c8bed9ccd7c7a69729a23f311a32",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched canonical registry SHA; complete body, commands/examples, references, data handling and side effects reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-ai-seo",
+      "path": "skills/marketing-skill/ai-seo/SKILL.md",
+      "sha": "0dd96e9f9aa4196ead814f92dcfd89b4275b16d1",
+      "domain": "domain-optional",
+      "risk_tier": "R1-advisory-or-local",
+      "purpose_and_scope": "Generative-engine-optimization guidance for auditing AI-search visibility, structuring content for extractability, improving crawlability and monitoring citations across AI answer platforms.",
+      "findings": [
+        "The distinction between traditional SEO and generative-search visibility is useful, and the skill encourages explicit source attribution, clear content structure and confidence labeling.",
+        "Several categorical claims are unsupported or overstated: AI systems do not universally extract fixed content blocks, comparison tables or numbered lists; citation behavior varies by platform, query, retrieval/indexing path and time.",
+        "Domain-authority and author-credential assertions are broad heuristics, not transparent universal ranking/citation factors; avoid implying a known causal ranking formula.",
+        "Allowing GPTBot, PerplexityBot, ClaudeBot, Google-Extended or other crawlers does not guarantee indexing or citations. Bot access has distinct implications for search retrieval, model training and content licensing; do not recommend blanket allow rules without the site's policy and legal intent.",
+        "The claim that Google Search Console has an 'AI Overviews' search-type filter and the stated 50–70% CTR reduction are time-sensitive and require current official evidence; treat as unverified until checked.",
+        "Advice that missing schema or a definition block is an immediate visibility killer, or that a five-minute robots.txt fix trumps other work, overstates impact and may encourage unnecessary site changes.",
+        "Weekly manual monitoring is a reasonable process suggestion, but citation observations are noisy and need stable query sets, geography, locale, logged-in state and reproducible evidence.",
+        "Referenced AI search landscape, content patterns and monitoring guides were not inspected; no website, robots.txt, analytics console or crawler was accessed."
+      ],
+      "required_controls": [
+        "Treat recommendations as hypotheses and validate against current platform documentation and repeatable query-level evidence; do not promise AI citations or visibility gains.",
+        "Before changing robots.txt, schema, canonical tags or crawler access, confirm site ownership, business intent, training/search distinctions, privacy, licensing and change approval.",
+        "Use official, dated sources for platform capabilities and metrics; clearly label platform-specific uncertainty and avoid unsupported numeric claims.",
+        "Do not infer search performance from schema presence or crawler allowlists alone; measure technical crawl access and actual citation outcomes separately."
+      ],
+      "limitations": [
+        "Referenced guides were not inspected and no live platform/web properties were tested.",
+        "No current web research was performed to verify platform claims or Search Console capabilities.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "source_blob_sha": "0dd96e9f9aa4196ead814f92dcfd89b4275b16d1",
+      "verified_blob_sha": "0dd96e9f9aa4196ead814f92dcfd89b4275b16d1",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched canonical registry SHA; complete body, commands/examples, references, data handling and side effects reviewed.",
+      "promotion_eligible": false
+    }
+  ]
+}
