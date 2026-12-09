@@ -1,0 +1,4174 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "source_ref": "ai-native/pandawa-engineering-foundation",
+  "source_commit": "42685b9b391cb9e7319d2fcd3305bf2c4e5637c8",
+  "generated_at": "2026-12-09",
+  "purpose": "Non-destructive canonical inventory and review-control registry. It does not rename, move, delete, or enable any skill.",
+  "policy": {
+    "canonical_source_of_truth": "skills/ original paths remain authoritative",
+    "preserve_originals": true,
+    "automatic_installation": false,
+    "automatic_execution": false,
+    "promotion_gate": [
+      "semantic_review_passed",
+      "provenance_verified",
+      "license_verified",
+      "risk_controls_approved",
+      "target_compatibility_verified",
+      "evals_passed",
+      "human_review"
+    ],
+    "risk_tiers": {
+      "R1-advisory-or-local": "No direct external side effects expected; still treat instructions and outputs as untrusted until reviewed.",
+      "R2-domain-expert-validation": "Legal, finance, regulatory, privacy, or other specialist output requires qualified human validation.",
+      "R3-external-integration-or-execution": "MCP, hooks, browser, shell, external credentials, or security tooling requires sandboxing and least privilege.",
+      "R4-privileged-data-or-deployment": "Database, SQLcl, APEX import/export, DDL/DML, grants, or deployment operations; deny production write by default."
+    },
+    "lifecycle_values": [
+      "CORE",
+      "SPECIALIZED",
+      "OPTIONAL",
+      "RESTRICTED",
+      "ARCHIVED",
+      "EXTERNAL",
+      "retain-pending-review"
+    ]
+  },
+  "counts": {
+    "inventory_active_skill_markdown": 241,
+    "records": 241,
+    "focused_semantic_reviews": 15,
+    "semantic_review_pending": 226
+  },
+  "entries": [
+    {
+      "canonical_id": "pandawa.apex-component-modifier",
+      "path": "skills/apex-component-modifier/SKILL.md",
+      "blob_sha": "e3cee4c8e3a8fa64bed0b5e900223c81852a974a",
+      "bytes": 12570,
+      "domain": "oracle-core",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R4-privileged-data-or-deployment",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.apex",
+      "path": "skills/apex/SKILL.md",
+      "blob_sha": "3e28ee30e48981d8504b7b770cac9750df9ed7db",
+      "bytes": 17325,
+      "domain": "oracle-core",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R4-privileged-data-or-deployment",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.business-growth",
+      "path": "skills/business-growth/SKILL.md",
+      "blob_sha": "f9bce66ae8209d839b79ef47bb045950edccabc0",
+      "bytes": 1594,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-agent-protocol",
+      "path": "skills/c-level-advisor/agent-protocol/SKILL.md",
+      "blob_sha": "35ef75cd0ae8630383a77e169c3111c7e86ee644",
+      "bytes": 14438,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-board-deck-builder",
+      "path": "skills/c-level-advisor/board-deck-builder/SKILL.md",
+      "blob_sha": "734a68abd8b3a2d12fc0ffe1bfeabeac9d3ba08b",
+      "bytes": 7444,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-board-meeting",
+      "path": "skills/c-level-advisor/board-meeting/SKILL.md",
+      "blob_sha": "1b1702c321563fe1d3179038c8019e9cde545931",
+      "bytes": 5416,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-ceo-advisor",
+      "path": "skills/c-level-advisor/ceo-advisor/SKILL.md",
+      "blob_sha": "6396c197da30c928b2d71cb3c8b66991d1b517f5",
+      "bytes": 8186,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-cfo-advisor",
+      "path": "skills/c-level-advisor/cfo-advisor/SKILL.md",
+      "blob_sha": "be2397efbbc48209b2a1bab425c6cd328eb3130a",
+      "bytes": 7296,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-change-management",
+      "path": "skills/c-level-advisor/change-management/SKILL.md",
+      "blob_sha": "9cc3de34f1a99e7f8ea38ab374cf851f548188d2",
+      "bytes": 11496,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-chief-of-staff",
+      "path": "skills/c-level-advisor/chief-of-staff/SKILL.md",
+      "blob_sha": "d4b77e41d68c7ca83e2a579c9a258649c7e1693d",
+      "bytes": 5664,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-chro-advisor",
+      "path": "skills/c-level-advisor/chro-advisor/SKILL.md",
+      "blob_sha": "a846122d4f2c88077995f3e004c4b6ca51add913",
+      "bytes": 7238,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-ciso-advisor",
+      "path": "skills/c-level-advisor/ciso-advisor/SKILL.md",
+      "blob_sha": "ef7d035cea2a65d509b34fd93c35f506529c0db0",
+      "bytes": 7272,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-cmo-advisor",
+      "path": "skills/c-level-advisor/cmo-advisor/SKILL.md",
+      "blob_sha": "f8fc3298d71d11176e819edf14d70a302f91b636",
+      "bytes": 8520,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-company-os",
+      "path": "skills/c-level-advisor/company-os/SKILL.md",
+      "blob_sha": "9b5d7d91c72af8ad38e57a41485619ea8176f60c",
+      "bytes": 10798,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-competitive-intel",
+      "path": "skills/c-level-advisor/competitive-intel/SKILL.md",
+      "blob_sha": "ef4223d8f64ad015bb79c322f049a45c939910f4",
+      "bytes": 8270,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-context-engine",
+      "path": "skills/c-level-advisor/context-engine/SKILL.md",
+      "blob_sha": "4d99a5100247cc8065c36f9152f460cdb21e44a6",
+      "bytes": 4344,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-coo-advisor",
+      "path": "skills/c-level-advisor/coo-advisor/SKILL.md",
+      "blob_sha": "26d76131da3acf929c2ff8a34510a55a3d1ee6ad",
+      "bytes": 6449,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-cpo-advisor",
+      "path": "skills/c-level-advisor/cpo-advisor/SKILL.md",
+      "blob_sha": "d7456a4f792d552cb8957488d6b6178a8f8b1cbf",
+      "bytes": 9087,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-cro-advisor",
+      "path": "skills/c-level-advisor/cro-advisor/SKILL.md",
+      "blob_sha": "e52a3786104975ed26e4799dd47a1be96c07cf80",
+      "bytes": 8873,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-cs-onboard",
+      "path": "skills/c-level-advisor/cs-onboard/SKILL.md",
+      "blob_sha": "3ad0c7faab1990f38adfefd4426a574e9ee94de4",
+      "bytes": 4639,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-cto-advisor",
+      "path": "skills/c-level-advisor/cto-advisor/SKILL.md",
+      "blob_sha": "e53d04f8edcb82654c2134d9b341d5cbc99376c1",
+      "bytes": 11979,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-culture-architect",
+      "path": "skills/c-level-advisor/culture-architect/SKILL.md",
+      "blob_sha": "c1f808471578859789fc43fa1c39eb19defb7b00",
+      "bytes": 8619,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-decision-logger",
+      "path": "skills/c-level-advisor/decision-logger/SKILL.md",
+      "blob_sha": "b29c2694748e160e254a471f47bc316d9de1122b",
+      "bytes": 4954,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-executive-mentor",
+      "path": "skills/c-level-advisor/executive-mentor/SKILL.md",
+      "blob_sha": "8c54885b26323c2035d9c1b97530ea358b44c2bf",
+      "bytes": 7199,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-executive-mentor-skills-board-prep",
+      "path": "skills/c-level-advisor/executive-mentor/skills/board-prep/SKILL.md",
+      "blob_sha": "2745056328e5846d395f252c81dd66f7f64c275b",
+      "bytes": 6313,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-executive-mentor-skills-challenge",
+      "path": "skills/c-level-advisor/executive-mentor/skills/challenge/SKILL.md",
+      "blob_sha": "08ca7c58e653ce74e730b22f88ee47be76ac8b79",
+      "bytes": 6499,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-executive-mentor-skills-hard-call",
+      "path": "skills/c-level-advisor/executive-mentor/skills/hard-call/SKILL.md",
+      "blob_sha": "3e827e7f57dbdd25f7792229fb06d7c11fa8c1af",
+      "bytes": 7133,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-executive-mentor-skills-postmortem",
+      "path": "skills/c-level-advisor/executive-mentor/skills/postmortem/SKILL.md",
+      "blob_sha": "20112c6cd047362ae6d153dfce084eade19bcfcc",
+      "bytes": 7829,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-executive-mentor-skills-stress-test",
+      "path": "skills/c-level-advisor/executive-mentor/skills/stress-test/SKILL.md",
+      "blob_sha": "c39e0b650113314ac0486165fe1f0d6646af8978",
+      "bytes": 7716,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-founder-coach",
+      "path": "skills/c-level-advisor/founder-coach/SKILL.md",
+      "blob_sha": "7fbca73391566195f83023059021ca403d84c7e9",
+      "bytes": 14192,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-internal-narrative",
+      "path": "skills/c-level-advisor/internal-narrative/SKILL.md",
+      "blob_sha": "4ef4b25aff80b930ad2ce49da162afa647b4e154",
+      "bytes": 10629,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-intl-expansion",
+      "path": "skills/c-level-advisor/intl-expansion/SKILL.md",
+      "blob_sha": "34793d4c7158c1ca41f6c5327fac895eae16be0f",
+      "bytes": 4548,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-ma-playbook",
+      "path": "skills/c-level-advisor/ma-playbook/SKILL.md",
+      "blob_sha": "4abdeafe8334ee7b96fc82bb8a954fc521ea2a96",
+      "bytes": 4058,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-org-health-diagnostic",
+      "path": "skills/c-level-advisor/org-health-diagnostic/SKILL.md",
+      "blob_sha": "a1c36d9bb660acb89b48968edc80c37881c6d45e",
+      "bytes": 8532,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-scenario-war-room",
+      "path": "skills/c-level-advisor/scenario-war-room/SKILL.md",
+      "blob_sha": "ad6c5428ac55bd3bda061cddef3597466ee450a1",
+      "bytes": 8038,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor",
+      "path": "skills/c-level-advisor/SKILL.md",
+      "blob_sha": "cc05f63103003644175e3b5d2099fbc80b46d907",
+      "bytes": 5953,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.c-level-advisor-strategic-alignment",
+      "path": "skills/c-level-advisor/strategic-alignment/SKILL.md",
+      "blob_sha": "165f6132af1cf21530efb759b89fc246260200f9",
+      "bytes": 9462,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-a11y-audit",
+      "path": "skills/engineering-team/a11y-audit/SKILL.md",
+      "blob_sha": "fea8b43e16dae9dfe7de7bf9e36fd2be846b507c",
+      "bytes": 9780,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-adversarial-reviewer",
+      "path": "skills/engineering-team/adversarial-reviewer/SKILL.md",
+      "blob_sha": "e8317fd0173f8d01eb9665f18d56f2c57dda2292",
+      "bytes": 11900,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-ai-security",
+      "path": "skills/engineering-team/ai-security/SKILL.md",
+      "blob_sha": "d79838db8daf4249fec07f0a00c1e7230612a7d7",
+      "bytes": 17955,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-security-sensitive",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-aws-solution-architect",
+      "path": "skills/engineering-team/aws-solution-architect/SKILL.md",
+      "blob_sha": "b78e2f1a97d5f9561fc2b2dc6ee501391b5cb025",
+      "bytes": 10079,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-azure-cloud-architect",
+      "path": "skills/engineering-team/azure-cloud-architect/SKILL.md",
+      "blob_sha": "cf981d115a487a583b50153e51dab4178b0a1c51",
+      "bytes": 13702,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-cloud-security",
+      "path": "skills/engineering-team/cloud-security/SKILL.md",
+      "blob_sha": "7242376bb069db7e9e4743ce8a56983f3235b45e",
+      "bytes": 16626,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-security-sensitive",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-code-reviewer",
+      "path": "skills/engineering-team/code-reviewer/SKILL.md",
+      "blob_sha": "d5f8824fee0aad32b53debb6f474951a5c99ef5a",
+      "bytes": 4707,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-email-template-builder",
+      "path": "skills/engineering-team/email-template-builder/SKILL.md",
+      "blob_sha": "dbbd2098e3ee1c329e58e972e10d3036f01bf83c",
+      "bytes": 15171,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-epic-design",
+      "path": "skills/engineering-team/epic-design/SKILL.md",
+      "blob_sha": "a604ddb037164d46594176c82b7b03ad7e267619",
+      "bytes": 16427,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-gcp-cloud-architect",
+      "path": "skills/engineering-team/gcp-cloud-architect/SKILL.md",
+      "blob_sha": "78fc78078f8d69cd1dd98e520974c4bac251a2a5",
+      "bytes": 12905,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-google-workspace-cli",
+      "path": "skills/engineering-team/google-workspace-cli/SKILL.md",
+      "blob_sha": "3db811dbf985b1c0f6cf4e756c702dcc775b713b",
+      "bytes": 10362,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-incident-commander",
+      "path": "skills/engineering-team/incident-commander/SKILL.md",
+      "blob_sha": "ee986a21fe4f0f4f0bafd62ff6ffd72250233004",
+      "bytes": 15473,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-incident-response",
+      "path": "skills/engineering-team/incident-response/SKILL.md",
+      "blob_sha": "9b944cd3cdeccfc7432a1cb178a6444c2817f29e",
+      "bytes": 15390,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-security-sensitive",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-ms365-tenant-manager",
+      "path": "skills/engineering-team/ms365-tenant-manager/SKILL.md",
+      "blob_sha": "e24ebc33737345f66f79d00c5a77fa4e16568def",
+      "bytes": 9256,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-playwright-pro",
+      "path": "skills/engineering-team/playwright-pro/SKILL.md",
+      "blob_sha": "7b7711077783df3073df89ba9631035ca830f859",
+      "bytes": 5164,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-external-integration-or-execution",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-playwright-pro-skills-browserstack",
+      "path": "skills/engineering-team/playwright-pro/skills/browserstack/SKILL.md",
+      "blob_sha": "17def4f412d4a1ef899dbc7c025e5638f9045b87",
+      "bytes": 4516,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-external-integration-or-execution",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-playwright-pro-skills-coverage",
+      "path": "skills/engineering-team/playwright-pro/skills/coverage/SKILL.md",
+      "blob_sha": "687f9855fb4389219c26bce4fdeaaf3f6d04241a",
+      "bytes": 2715,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-external-integration-or-execution",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-playwright-pro-skills-fix",
+      "path": "skills/engineering-team/playwright-pro/skills/fix/SKILL.md",
+      "blob_sha": "bad3c582c34e13a43f1e5e33ef4c781469419d13",
+      "bytes": 3057,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-external-integration-or-execution",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-playwright-pro-skills-generate",
+      "path": "skills/engineering-team/playwright-pro/skills/generate/SKILL.md",
+      "blob_sha": "f418a2a161f2c52681f0c5fa81b2b6b00d12a422",
+      "bytes": 4543,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-external-integration-or-execution",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-playwright-pro-skills-init",
+      "path": "skills/engineering-team/playwright-pro/skills/init/SKILL.md",
+      "blob_sha": "606aef9b3fb702c7b64d6ddfffafbcc3180589ad",
+      "bytes": 4694,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-external-integration-or-execution",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-playwright-pro-skills-migrate",
+      "path": "skills/engineering-team/playwright-pro/skills/migrate/SKILL.md",
+      "blob_sha": "f704570bc09deee7e9ea84ad00c71590b3ae8c68",
+      "bytes": 4222,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-external-integration-or-execution",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-playwright-pro-skills-report",
+      "path": "skills/engineering-team/playwright-pro/skills/report/SKILL.md",
+      "blob_sha": "afd80732b6c505270cdad562e2b8a5204406b919",
+      "bytes": 2931,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-external-integration-or-execution",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-playwright-pro-skills-review",
+      "path": "skills/engineering-team/playwright-pro/skills/review/SKILL.md",
+      "blob_sha": "f5dab9bf46064f3c2bfc04dc405f355c4596686c",
+      "bytes": 3091,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-external-integration-or-execution",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-playwright-pro-skills-testrail",
+      "path": "skills/engineering-team/playwright-pro/skills/testrail/SKILL.md",
+      "blob_sha": "60183bce1f2e7695c98243c07591a920bcae6ee8",
+      "bytes": 3308,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-external-integration-or-execution",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-red-team",
+      "path": "skills/engineering-team/red-team/SKILL.md",
+      "blob_sha": "290681092aa8de3bbae4f89c6157d8c3ab54eaab",
+      "bytes": 15879,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-security-sensitive",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-security-pen-testing",
+      "path": "skills/engineering-team/security-pen-testing/SKILL.md",
+      "blob_sha": "458e1c01bdc568f7f9706fc8c6714315235ef36e",
+      "bytes": 13923,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-security-sensitive",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-self-improving-agent-skills-extract",
+      "path": "skills/engineering-team/self-improving-agent/skills/extract/SKILL.md",
+      "blob_sha": "9a05daa7a919c5d182c8437935ce2207a18a2c42",
+      "bytes": 4888,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-self-improving-agent-skills-promote",
+      "path": "skills/engineering-team/self-improving-agent/skills/promote/SKILL.md",
+      "blob_sha": "cbade7aba2c486a4b9ccd0c66b6cc72ae3956be7",
+      "bytes": 4510,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-self-improving-agent-skills-remember",
+      "path": "skills/engineering-team/self-improving-agent/skills/remember/SKILL.md",
+      "blob_sha": "1efe28e584d2392d88b255a36cef2809a8da6ce1",
+      "bytes": 3147,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-self-improving-agent-skills-review",
+      "path": "skills/engineering-team/self-improving-agent/skills/review/SKILL.md",
+      "blob_sha": "c4c9566fb7307d0144012a6929afc635c49244f6",
+      "bytes": 4099,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-self-improving-agent-skills-self-improving-agent",
+      "path": "skills/engineering-team/self-improving-agent/skills/self-improving-agent/SKILL.md",
+      "blob_sha": "4e4e171f1d38c910d7c4dcc4a4e278505822aaf8",
+      "bytes": 7025,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-self-improving-agent-skills-status",
+      "path": "skills/engineering-team/self-improving-agent/skills/status/SKILL.md",
+      "blob_sha": "359a6de69d398820e9686eb900bd167f606c94d2",
+      "bytes": 2742,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-senior-architect",
+      "path": "skills/engineering-team/senior-architect/SKILL.md",
+      "blob_sha": "e57e6bb03b8c93181bb90d01539b4f8e31310be1",
+      "bytes": 10972,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-senior-backend",
+      "path": "skills/engineering-team/senior-backend/SKILL.md",
+      "blob_sha": "7c39e73e7f7ecdb91111f4b1d0cfc46ea2b9f6f6",
+      "bytes": 10156,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-senior-computer-vision",
+      "path": "skills/engineering-team/senior-computer-vision/SKILL.md",
+      "blob_sha": "e70ad5a17fa3eb8b66cc7ba2302182aceb755623",
+      "bytes": 12944,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-senior-data-engineer",
+      "path": "skills/engineering-team/senior-data-engineer/SKILL.md",
+      "blob_sha": "80dc99ad99dfc747e154156b0d77ee67f8f28fe0",
+      "bytes": 6046,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-senior-data-scientist",
+      "path": "skills/engineering-team/senior-data-scientist/SKILL.md",
+      "blob_sha": "72c3b157c91088506cb591acab71a3e23042aac8",
+      "bytes": 9124,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-senior-devops",
+      "path": "skills/engineering-team/senior-devops/SKILL.md",
+      "blob_sha": "3a3887acb31677fa620ea6a640afc213949edda4",
+      "bytes": 10547,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-senior-frontend",
+      "path": "skills/engineering-team/senior-frontend/SKILL.md",
+      "blob_sha": "4a1214e6e1d5dd6c1dc38bb1b7d97a4716cea86a",
+      "bytes": 10999,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-senior-fullstack",
+      "path": "skills/engineering-team/senior-fullstack/SKILL.md",
+      "blob_sha": "825ca89277594b8678d2d55acf9163f162fd3d92",
+      "bytes": 8189,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-senior-ml-engineer",
+      "path": "skills/engineering-team/senior-ml-engineer/SKILL.md",
+      "blob_sha": "59943690d0eccb61ccbf466c8cc36a5076f3383a",
+      "bytes": 9119,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-senior-prompt-engineer",
+      "path": "skills/engineering-team/senior-prompt-engineer/SKILL.md",
+      "blob_sha": "fa4a4a111898327be5fcad95544392ca86b58fc2",
+      "bytes": 12155,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-senior-qa",
+      "path": "skills/engineering-team/senior-qa/SKILL.md",
+      "blob_sha": "15ba9122b8651f323777466540f3612df444657d",
+      "bytes": 8578,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-senior-secops",
+      "path": "skills/engineering-team/senior-secops/SKILL.md",
+      "blob_sha": "5e48e382f6eadbbcff6406eab42838c3ad8a24cc",
+      "bytes": 16062,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-senior-security",
+      "path": "skills/engineering-team/senior-security/SKILL.md",
+      "blob_sha": "f2649b4f7a4016d40b8f5fc60683216460a4ab16",
+      "bytes": 15390,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-security-sensitive",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team",
+      "path": "skills/engineering-team/SKILL.md",
+      "blob_sha": "504d8a3aa17503129fcddf129026bfde85998eb2",
+      "bytes": 3390,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-snowflake-development",
+      "path": "skills/engineering-team/snowflake-development/SKILL.md",
+      "blob_sha": "9ff1694f4455233605a7602fc687844e03c6886e",
+      "bytes": 12795,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-stripe-integration-expert",
+      "path": "skills/engineering-team/stripe-integration-expert/SKILL.md",
+      "blob_sha": "a436b232c9b4a28eebdbf633f1e8f6d2fe8d4b9e",
+      "bytes": 14531,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-tdd-guide",
+      "path": "skills/engineering-team/tdd-guide/SKILL.md",
+      "blob_sha": "ae28ee0230f7c608377ba5722e479c6ad1f46e86",
+      "bytes": 13707,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-tech-stack-evaluator",
+      "path": "skills/engineering-team/tech-stack-evaluator/SKILL.md",
+      "blob_sha": "4366db26b0d862ca4f6d417ab79f12c5ea87d0f2",
+      "bytes": 4348,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-team-threat-detection",
+      "path": "skills/engineering-team/threat-detection/SKILL.md",
+      "blob_sha": "6a341b523f75db9ed0996ac76791e2504ea25963",
+      "bytes": 14163,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-agent-designer",
+      "path": "skills/engineering/agent-designer/SKILL.md",
+      "blob_sha": "6172cd0224bbc37300ac4fe5944ea62f906b506f",
+      "bytes": 12145,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-agent-workflow-designer",
+      "path": "skills/engineering/agent-workflow-designer/SKILL.md",
+      "blob_sha": "aa4b1c8b43eb17cc4c1713c537f398b3dd2d2d44",
+      "bytes": 2379,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-agenthub",
+      "path": "skills/engineering/agenthub/SKILL.md",
+      "blob_sha": "b8613a9927ed27a66b91b81284ed2192149984ac",
+      "bytes": 7902,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-agenthub-skills-board",
+      "path": "skills/engineering/agenthub/skills/board/SKILL.md",
+      "blob_sha": "1ee54adfb3cf308736522fba5e03ec1914337f7b",
+      "bytes": 2324,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-agenthub-skills-eval",
+      "path": "skills/engineering/agenthub/skills/eval/SKILL.md",
+      "blob_sha": "f1dc8c0239a329b304921217f96352d273cbd88a",
+      "bytes": 2369,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-agenthub-skills-init",
+      "path": "skills/engineering/agenthub/skills/init/SKILL.md",
+      "blob_sha": "93a7505b15cb8d8051fa42f147492c77f9555be1",
+      "bytes": 2723,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-agenthub-skills-merge",
+      "path": "skills/engineering/agenthub/skills/merge/SKILL.md",
+      "blob_sha": "a4a3e6b60786beac86bd847e9bcf1a7ac91f05af",
+      "bytes": 2256,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-agenthub-skills-run",
+      "path": "skills/engineering/agenthub/skills/run/SKILL.md",
+      "blob_sha": "f6235a861aa6343bc9e957b9a433be46b8b3ee38",
+      "bytes": 3687,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-agenthub-skills-spawn",
+      "path": "skills/engineering/agenthub/skills/spawn/SKILL.md",
+      "blob_sha": "a95061a254b726f1a8bcd4eaaeca9d2da1b7a282",
+      "bytes": 3224,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-agenthub-skills-status",
+      "path": "skills/engineering/agenthub/skills/status/SKILL.md",
+      "blob_sha": "ec5abf07bfaf026f539cf8fb5c3b10e00005a11c",
+      "bytes": 2396,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-api-design-reviewer",
+      "path": "skills/engineering/api-design-reviewer/SKILL.md",
+      "blob_sha": "4fafc63aa41372844c67f9b26fd59498995f0689",
+      "bytes": 11964,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-api-test-suite-builder",
+      "path": "skills/engineering/api-test-suite-builder/SKILL.md",
+      "blob_sha": "e95da10d8db25bc7e90d917c8e026963d5d2409a",
+      "bytes": 6309,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-autoresearch-agent",
+      "path": "skills/engineering/autoresearch-agent/SKILL.md",
+      "blob_sha": "e9efaa1a6da986f41d29bd037cda666ec69ba69d",
+      "bytes": 12315,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-autoresearch-agent-skills-loop",
+      "path": "skills/engineering/autoresearch-agent/skills/loop/SKILL.md",
+      "blob_sha": "cd07d8b8c0453ff31a4ca3b65cd790db76dbdfbf",
+      "bytes": 4117,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-autoresearch-agent-skills-resume",
+      "path": "skills/engineering/autoresearch-agent/skills/resume/SKILL.md",
+      "blob_sha": "48bc7f79b8dd5187e45d8e814e8344a68e66e912",
+      "bytes": 2009,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-autoresearch-agent-skills-run",
+      "path": "skills/engineering/autoresearch-agent/skills/run/SKILL.md",
+      "blob_sha": "4a9caff162020d41e15302db9b6c4aa1c172ebb3",
+      "bytes": 2435,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-autoresearch-agent-skills-setup",
+      "path": "skills/engineering/autoresearch-agent/skills/setup/SKILL.md",
+      "blob_sha": "15d42d28659ce211539ce23604135da798694f79",
+      "bytes": 2867,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-autoresearch-agent-skills-status",
+      "path": "skills/engineering/autoresearch-agent/skills/status/SKILL.md",
+      "blob_sha": "56b3ed4caa12a047cd1afc7beb41f893808c7f46",
+      "bytes": 1835,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-behuman",
+      "path": "skills/engineering/behuman/SKILL.md",
+      "blob_sha": "42a939166adb13bb4e4ab302dee3b8d7b87b72fc",
+      "bytes": 8115,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-browser-automation",
+      "path": "skills/engineering/browser-automation/SKILL.md",
+      "blob_sha": "cf566f4ca8efba9d86c51592ad56789b7e8cc8fa",
+      "bytes": 13816,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-changelog-generator",
+      "path": "skills/engineering/changelog-generator/SKILL.md",
+      "blob_sha": "28d6116efca7049d61b4b8624321eca820293b70",
+      "bytes": 4963,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-ci-cd-pipeline-builder",
+      "path": "skills/engineering/ci-cd-pipeline-builder/SKILL.md",
+      "blob_sha": "e6090f1e1927f5e69ddf79d4786a4b0b8ad09155",
+      "bytes": 4756,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-code-tour",
+      "path": "skills/engineering/code-tour/SKILL.md",
+      "blob_sha": "b9aa98c40d34e982f066cf96c3118531990a812b",
+      "bytes": 6332,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-codebase-onboarding",
+      "path": "skills/engineering/codebase-onboarding/SKILL.md",
+      "blob_sha": "4d94c58d871acbad2ccd676d1a292c745fabb3f9",
+      "bytes": 2325,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-command-guide",
+      "path": "skills/engineering/command-guide/SKILL.md",
+      "blob_sha": "d1d739106202a57431e30352092b48f82b19bdf7",
+      "bytes": 11199,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-data-quality-auditor",
+      "path": "skills/engineering/data-quality-auditor/SKILL.md",
+      "blob_sha": "6d487ec9b1304fc66702aa1f5d0764173f005e63",
+      "bytes": 8980,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-security-sensitive",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-database-designer",
+      "path": "skills/engineering/database-designer/SKILL.md",
+      "blob_sha": "9fa36ca8a5d9dfafa1ee9093afde1a26ee2a9ba3",
+      "bytes": 12010,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-database-schema-designer",
+      "path": "skills/engineering/database-schema-designer/SKILL.md",
+      "blob_sha": "73a5452117011861b995639376d18ecddbe24175",
+      "bytes": 7502,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-demo-video",
+      "path": "skills/engineering/demo-video/SKILL.md",
+      "blob_sha": "70abbd04a2b921d10c4d43e0b0298fd495847550",
+      "bytes": 5173,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-dependency-auditor",
+      "path": "skills/engineering/dependency-auditor/SKILL.md",
+      "blob_sha": "8b32e11338526388cae096bf4b8b22c6b66115d2",
+      "bytes": 12384,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-security-sensitive",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-docker-development",
+      "path": "skills/engineering/docker-development/SKILL.md",
+      "blob_sha": "bd65d708c722b4a5878deab6d8e239861cf7e899",
+      "bytes": 11876,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-env-secrets-manager",
+      "path": "skills/engineering/env-secrets-manager/SKILL.md",
+      "blob_sha": "21217a4e714aa71711337a54ed06c2fb5c9a5b48",
+      "bytes": 10385,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-focused-fix",
+      "path": "skills/engineering/focused-fix/SKILL.md",
+      "blob_sha": "b936b5abab7cdad43c2e1d558c71e6d013f7d0a8",
+      "bytes": 13778,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-full-page-screenshot",
+      "path": "skills/engineering/full-page-screenshot/SKILL.md",
+      "blob_sha": "3f1d02f5f1bde29f6685d5b0685c5f5ecd60e0cb",
+      "bytes": 5508,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-git-worktree-manager",
+      "path": "skills/engineering/git-worktree-manager/SKILL.md",
+      "blob_sha": "01ec0e753858e03852ceb0d08f3613a2d7ee9f40",
+      "bytes": 6681,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-helm-chart-builder",
+      "path": "skills/engineering/helm-chart-builder/SKILL.md",
+      "blob_sha": "ab90e82617491b31d1ebfde4f57fdf2f3c35b4d3",
+      "bytes": 15439,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-interview-system-designer",
+      "path": "skills/engineering/interview-system-designer/SKILL.md",
+      "blob_sha": "32f1c6640eeec3138ef294788f069167dc9c8cfb",
+      "bytes": 2270,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-karpathy-coder",
+      "path": "skills/engineering/karpathy-coder/SKILL.md",
+      "blob_sha": "334460b191cfd12bbf28515ba7de8cbd7c5deda8",
+      "bytes": 5746,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-llm-cost-optimizer",
+      "path": "skills/engineering/llm-cost-optimizer/SKILL.md",
+      "blob_sha": "3dd225074759f1ac0a5814a3d08372434a2470db",
+      "bytes": 11294,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-llm-wiki",
+      "path": "skills/engineering/llm-wiki/SKILL.md",
+      "blob_sha": "b1080ef2c5d21b3e5fe63339dfc86fe0341c7fbf",
+      "bytes": 10346,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-mcp-server-builder",
+      "path": "skills/engineering/mcp-server-builder/SKILL.md",
+      "blob_sha": "3f7aad370de58587ccd3cc5832b27e070ab6f15e",
+      "bytes": 5734,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-external-integration-or-execution",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-migration-architect",
+      "path": "skills/engineering/migration-architect/SKILL.md",
+      "blob_sha": "3a547d8e23da76732e66d0e9a69f991f5641f057",
+      "bytes": 17016,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-monorepo-navigator",
+      "path": "skills/engineering/monorepo-navigator/SKILL.md",
+      "blob_sha": "d8f1b96fefc6e71d3d54cff987c0f978bad39a49",
+      "bytes": 4545,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-observability-designer",
+      "path": "skills/engineering/observability-designer/SKILL.md",
+      "blob_sha": "76b3753d30a08b7b2e27155b84203096cf2b3805",
+      "bytes": 13179,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-performance-profiler",
+      "path": "skills/engineering/performance-profiler/SKILL.md",
+      "blob_sha": "47970c17d6a88618d50150c68f69f685577957e1",
+      "bytes": 5078,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-pr-review-expert",
+      "path": "skills/engineering/pr-review-expert/SKILL.md",
+      "blob_sha": "deb39fd005b187795ae99053c6539d6487ef8c95",
+      "bytes": 11862,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-prompt-governance",
+      "path": "skills/engineering/prompt-governance/SKILL.md",
+      "blob_sha": "c517fe62d6e43c8f1079dbcdc008e366c4fa0a03",
+      "bytes": 11215,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-rag-architect",
+      "path": "skills/engineering/rag-architect/SKILL.md",
+      "blob_sha": "b097fd774dd9dbd84261a58fabee643ee4e9fb3e",
+      "bytes": 15690,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-release-manager",
+      "path": "skills/engineering/release-manager/SKILL.md",
+      "blob_sha": "b48cd5090d8352c7929ee1329ac3cc4108183c6b",
+      "bytes": 16122,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-runbook-generator",
+      "path": "skills/engineering/runbook-generator/SKILL.md",
+      "blob_sha": "cd331c1bfea87113c683a75f4ea1d955daec0bb5",
+      "bytes": 1826,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-secrets-vault-manager",
+      "path": "skills/engineering/secrets-vault-manager/SKILL.md",
+      "blob_sha": "857ca313ece2c7a7f6fedad70515058e32dea0c5",
+      "bytes": 14586,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-self-eval",
+      "path": "skills/engineering/self-eval/SKILL.md",
+      "blob_sha": "d08ecba51468ee7777805cbe2681a246aefc8a20",
+      "bytes": 8457,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-skill-security-auditor",
+      "path": "skills/engineering/skill-security-auditor/SKILL.md",
+      "blob_sha": "0f11a276f5144e77d3566a3092041b58aea9d9b6",
+      "bytes": 7870,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-security-sensitive",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-skill-tester-assets-sample-skill",
+      "path": "skills/engineering/skill-tester/assets/sample-skill/SKILL.md",
+      "blob_sha": "c717dba3b9eb26a555a3fd4f8fe82616fef63c03",
+      "bytes": 5423,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-skill-tester",
+      "path": "skills/engineering/skill-tester/SKILL.md",
+      "blob_sha": "67f5deabc1205b310614d73aa838063e8815f86d",
+      "bytes": 16475,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering",
+      "path": "skills/engineering/SKILL.md",
+      "blob_sha": "b73d409ef671c0e31c80d8a33da17b4e324bfe1a",
+      "bytes": 2893,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-spec-driven-workflow",
+      "path": "skills/engineering/spec-driven-workflow/SKILL.md",
+      "blob_sha": "a6d11fe7f4d463cbb44696feb4cc8afb0110886d",
+      "bytes": 15646,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-sql-database-assistant",
+      "path": "skills/engineering/sql-database-assistant/SKILL.md",
+      "blob_sha": "26b17b489fbeb637693001f3b6318815b47f3d2f",
+      "bytes": 16077,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-statistical-analyst",
+      "path": "skills/engineering/statistical-analyst/SKILL.md",
+      "blob_sha": "1437deb6d9fc6369c8c419896919d12823fda6b5",
+      "bytes": 10115,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-tc-tracker",
+      "path": "skills/engineering/tc-tracker/SKILL.md",
+      "blob_sha": "5c5bfcc5f9b4ff66998b5f73aa6f134998b5405b",
+      "bytes": 10325,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-tech-debt-tracker",
+      "path": "skills/engineering/tech-debt-tracker/SKILL.md",
+      "blob_sha": "2253031dcb97b45aaf1aa54517d49d6c8540d805",
+      "bytes": 4408,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-terraform-patterns",
+      "path": "skills/engineering/terraform-patterns/SKILL.md",
+      "blob_sha": "4aa2d259e480c86fa04de4da37243ce3c9a4b26c",
+      "bytes": 22318,
+      "domain": "engineering",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.finance-business-investment-advisor",
+      "path": "skills/finance/business-investment-advisor/SKILL.md",
+      "blob_sha": "0b51dd81f5c076ee6ae02234b38998c93ed6dbd9",
+      "bytes": 10008,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.finance-financial-analyst",
+      "path": "skills/finance/financial-analyst/SKILL.md",
+      "blob_sha": "c0502d656822d745b72060ae9b45ec2af0b1ac47",
+      "bytes": 6404,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.finance-saas-metrics-coach",
+      "path": "skills/finance/saas-metrics-coach/SKILL.md",
+      "blob_sha": "d9c64af1d54d71bacc4668d9e05c2dcce56a8073",
+      "bytes": 5748,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.finance",
+      "path": "skills/finance/SKILL.md",
+      "blob_sha": "73307c768faaacc646282c9278ff3e7a6d86ebf9",
+      "bytes": 1277,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-ab-test-setup",
+      "path": "skills/marketing-skill/ab-test-setup/SKILL.md",
+      "blob_sha": "7fd11737a59652d73ba763da407f1d0ec6d8d088",
+      "bytes": 9471,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-ad-creative",
+      "path": "skills/marketing-skill/ad-creative/SKILL.md",
+      "blob_sha": "35c672ac9937c8bed9ccd7c7a69729a23f311a32",
+      "bytes": 11258,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-ai-seo",
+      "path": "skills/marketing-skill/ai-seo/SKILL.md",
+      "blob_sha": "0dd96e9f9aa4196ead814f92dcfd89b4275b16d1",
+      "bytes": 16056,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-analytics-tracking",
+      "path": "skills/marketing-skill/analytics-tracking/SKILL.md",
+      "blob_sha": "2047e2482825ad70f90c2e5a2b131f00899c7981",
+      "bytes": 14552,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-app-store-optimization",
+      "path": "skills/marketing-skill/app-store-optimization/SKILL.md",
+      "blob_sha": "2b07daf53fc765fac4074231d9da1412765edb08",
+      "bytes": 16917,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-brand-guidelines",
+      "path": "skills/marketing-skill/brand-guidelines/SKILL.md",
+      "blob_sha": "bac4cbb6932758c28bd58826a5be43ecb02148b8",
+      "bytes": 5362,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-campaign-analytics",
+      "path": "skills/marketing-skill/campaign-analytics/SKILL.md",
+      "blob_sha": "d8376b29117ef15469581faadeb982a34584acbc",
+      "bytes": 8406,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-churn-prevention",
+      "path": "skills/marketing-skill/churn-prevention/SKILL.md",
+      "blob_sha": "3b2622cd2a012b15379f3c26ab4da1e6beea7872",
+      "bytes": 11088,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-cold-email",
+      "path": "skills/marketing-skill/cold-email/SKILL.md",
+      "blob_sha": "51735f1a4ffac55804300bf2a4a40fab4481e881",
+      "bytes": 14101,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-competitor-alternatives",
+      "path": "skills/marketing-skill/competitor-alternatives/SKILL.md",
+      "blob_sha": "6490e5573fd3d482bf8f64c7bedf847873230be1",
+      "bytes": 10653,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-content-creator",
+      "path": "skills/marketing-skill/content-creator/SKILL.md",
+      "blob_sha": "91ebe0916f7525c593a788854d62f173e9eeeb87",
+      "bytes": 2871,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-content-humanizer",
+      "path": "skills/marketing-skill/content-humanizer/SKILL.md",
+      "blob_sha": "2be46ee2b3d4fd33bc924f668c511be0c21440ca",
+      "bytes": 14058,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-content-production",
+      "path": "skills/marketing-skill/content-production/SKILL.md",
+      "blob_sha": "858c9a09b8ea2a95c66934d0377305313a03ab9e",
+      "bytes": 10434,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-content-strategy",
+      "path": "skills/marketing-skill/content-strategy/SKILL.md",
+      "blob_sha": "c3400c50574e799079a8b5aebfde5da724d17fcd",
+      "bytes": 5707,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-copy-editing",
+      "path": "skills/marketing-skill/copy-editing/SKILL.md",
+      "blob_sha": "2e2f206cf5d831bbafe0d6fe9b1b976afa41e0a0",
+      "bytes": 15948,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-copywriting",
+      "path": "skills/marketing-skill/copywriting/SKILL.md",
+      "blob_sha": "fa044eb6722bce7ab2158847d94e21ac6a72089e",
+      "bytes": 9783,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-email-sequence",
+      "path": "skills/marketing-skill/email-sequence/SKILL.md",
+      "blob_sha": "96a91a8c2a894718ac02571091398b662775356b",
+      "bytes": 5779,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-form-cro",
+      "path": "skills/marketing-skill/form-cro/SKILL.md",
+      "blob_sha": "cd62386f12f2575a49383197669502db1a49b4fb",
+      "bytes": 8144,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-free-tool-strategy",
+      "path": "skills/marketing-skill/free-tool-strategy/SKILL.md",
+      "blob_sha": "5466871e26eff92e19d0752d42768ed508c5d91f",
+      "bytes": 12260,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-launch-strategy",
+      "path": "skills/marketing-skill/launch-strategy/SKILL.md",
+      "blob_sha": "239512736ea9a8f8a74e8e087c5476354d4f8b8e",
+      "bytes": 4338,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-marketing-context",
+      "path": "skills/marketing-skill/marketing-context/SKILL.md",
+      "blob_sha": "9cc9ee3af80b48ee347ea1c2b8e5b0c807bfc4a0",
+      "bytes": 7019,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-marketing-demand-acquisition",
+      "path": "skills/marketing-skill/marketing-demand-acquisition/SKILL.md",
+      "blob_sha": "07ab9db671ae4fbad9a4c112936b3a18d924b210",
+      "bytes": 9777,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-marketing-ideas",
+      "path": "skills/marketing-skill/marketing-ideas/SKILL.md",
+      "blob_sha": "de2d67957cc98e770806b335d2c4e1b8211ce22a",
+      "bytes": 7932,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-marketing-ops",
+      "path": "skills/marketing-skill/marketing-ops/SKILL.md",
+      "blob_sha": "7e9aa06d4c6355a3fb0bae986a22118d8c2adab2",
+      "bytes": 9305,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-marketing-psychology",
+      "path": "skills/marketing-skill/marketing-psychology/SKILL.md",
+      "blob_sha": "92af2dda9897b422ce19b3cedd0e34f46ebf9b07",
+      "bytes": 6844,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-marketing-strategy-pmm",
+      "path": "skills/marketing-skill/marketing-strategy-pmm/SKILL.md",
+      "blob_sha": "c44eb9dbdd4ed17d1f9c42a78ac0d5c76415c4c0",
+      "bytes": 12376,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-onboarding-cro",
+      "path": "skills/marketing-skill/onboarding-cro/SKILL.md",
+      "blob_sha": "6b3be853a9badff8a2f09feef28d39a72c561ac9",
+      "bytes": 8776,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-page-cro",
+      "path": "skills/marketing-skill/page-cro/SKILL.md",
+      "blob_sha": "b8437b235c7faa52363062e7fc263548b3e091b4",
+      "bytes": 9283,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-paid-ads",
+      "path": "skills/marketing-skill/paid-ads/SKILL.md",
+      "blob_sha": "d44b76c6efff6d87df44d62c479a1b8b239a4e19",
+      "bytes": 12619,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-paywall-upgrade-cro",
+      "path": "skills/marketing-skill/paywall-upgrade-cro/SKILL.md",
+      "blob_sha": "2fb4c3a483bb061c8ea3f713daad804f043fe722",
+      "bytes": 8042,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-popup-cro",
+      "path": "skills/marketing-skill/popup-cro/SKILL.md",
+      "blob_sha": "1cb4be73a53fdb561e96e52622a6984384c759ef",
+      "bytes": 7796,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-pricing-strategy",
+      "path": "skills/marketing-skill/pricing-strategy/SKILL.md",
+      "blob_sha": "21d644bb5bbfabab328e2b72f7c9d5a57c8766e6",
+      "bytes": 14430,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-programmatic-seo",
+      "path": "skills/marketing-skill/programmatic-seo/SKILL.md",
+      "blob_sha": "f9acda92fe5edd210d65d273ef6cdf500a9e6209",
+      "bytes": 10254,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-prompt-engineer-toolkit",
+      "path": "skills/marketing-skill/prompt-engineer-toolkit/SKILL.md",
+      "blob_sha": "037d0b5d2632b67b7e58d1701bf6a48e956a38af",
+      "bytes": 5088,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-referral-program",
+      "path": "skills/marketing-skill/referral-program/SKILL.md",
+      "blob_sha": "b5ca0d80ba721331fdbfe9991f59bb7e8c76ebb7",
+      "bytes": 13852,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-schema-markup",
+      "path": "skills/marketing-skill/schema-markup/SKILL.md",
+      "blob_sha": "e3bc009fd0357c03b4bfd1a27bec10d1eb1b14ea",
+      "bytes": 11645,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-seo-audit",
+      "path": "skills/marketing-skill/seo-audit/SKILL.md",
+      "blob_sha": "e33529ead31393e1556f7e033f825d595cfdfc22",
+      "bytes": 6148,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-signup-flow-cro",
+      "path": "skills/marketing-skill/signup-flow-cro/SKILL.md",
+      "blob_sha": "f08560879bada4e6e08dd8c0a6309a25d2dfa330",
+      "bytes": 9163,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-site-architecture",
+      "path": "skills/marketing-skill/site-architecture/SKILL.md",
+      "blob_sha": "ef070b258d8fd5f12bab07320d680c18b4710663",
+      "bytes": 14008,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill",
+      "path": "skills/marketing-skill/SKILL.md",
+      "blob_sha": "6eb08e81602e45569650db674556cea9f6a7f4a3",
+      "bytes": 4039,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-social-content",
+      "path": "skills/marketing-skill/social-content/SKILL.md",
+      "blob_sha": "9f6e43c08c21249fa1ed153cb3bdd6f61d09a791",
+      "bytes": 11257,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-social-media-analyzer",
+      "path": "skills/marketing-skill/social-media-analyzer/SKILL.md",
+      "blob_sha": "f3f1fae31d0ec28675c8f8636605a44014c90dda",
+      "bytes": 8500,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-social-media-manager",
+      "path": "skills/marketing-skill/social-media-manager/SKILL.md",
+      "blob_sha": "9ee9afa903b234f2ce87d3f97a636e30c73258cb",
+      "bytes": 9139,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-video-content-strategist",
+      "path": "skills/marketing-skill/video-content-strategist/SKILL.md",
+      "blob_sha": "a94a6f92479050c765280af6a70ff2e8a747016e",
+      "bytes": 11412,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-x-twitter-growth",
+      "path": "skills/marketing-skill/x-twitter-growth/SKILL.md",
+      "blob_sha": "0e99d9928886f1f0c07027b632bd3b96ba508e71",
+      "bytes": 8674,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.oracle-db",
+      "path": "skills/oracle-db/SKILL.md",
+      "blob_sha": "31ce0f4c8c779fc72e5a78ebad25f97dadfd1f67",
+      "bytes": 3712,
+      "domain": "oracle-core",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R4-privileged-data-or-deployment",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-agile-product-owner",
+      "path": "skills/product-team/agile-product-owner/SKILL.md",
+      "blob_sha": "f38f44d82a8cf6f9745a1d6493b91ae7fcbbbd09",
+      "bytes": 12688,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-apple-hig-expert",
+      "path": "skills/product-team/apple-hig-expert/SKILL.md",
+      "blob_sha": "e50fe4cf2392dbc9c0f0cff945c2274bf9236c9c",
+      "bytes": 3805,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-code-to-prd",
+      "path": "skills/product-team/code-to-prd/SKILL.md",
+      "blob_sha": "3014a0a4237dcfe5d26e55b256a0426e1312ee56",
+      "bytes": 19739,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-competitive-teardown",
+      "path": "skills/product-team/competitive-teardown/SKILL.md",
+      "blob_sha": "7de7ec01958aee98b6bb8bafad0a4d252843dfff",
+      "bytes": 8424,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-experiment-designer",
+      "path": "skills/product-team/experiment-designer/SKILL.md",
+      "blob_sha": "b74e59bf3b0e77dacb788f10dbc43eca16e9b4f9",
+      "bytes": 3129,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-landing-page-generator",
+      "path": "skills/product-team/landing-page-generator/SKILL.md",
+      "blob_sha": "dc6e0ea6a331190e3e036710ca0f5050083a9f66",
+      "bytes": 10632,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-product-analytics",
+      "path": "skills/product-team/product-analytics/SKILL.md",
+      "blob_sha": "23e8e11ff4f9b19fd930e2a4fa73856c6ee2348a",
+      "bytes": 5501,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-product-discovery",
+      "path": "skills/product-team/product-discovery/SKILL.md",
+      "blob_sha": "17265eec8bcc4c5e2b8554bfb8c7483c4fc3ab56",
+      "bytes": 3312,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-product-manager-toolkit",
+      "path": "skills/product-team/product-manager-toolkit/SKILL.md",
+      "blob_sha": "47747df0ea4070d171edb03d169e669511ac2e27",
+      "bytes": 10083,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-product-strategist",
+      "path": "skills/product-team/product-strategist/SKILL.md",
+      "blob_sha": "9afe4640826357f80f87426f00bf73a3519f116f",
+      "bytes": 7325,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-research-summarizer",
+      "path": "skills/product-team/research-summarizer/SKILL.md",
+      "blob_sha": "158fa53ebb2a657d18433dd7990a314ae62363dc",
+      "bytes": 9489,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-roadmap-communicator",
+      "path": "skills/product-team/roadmap-communicator/SKILL.md",
+      "blob_sha": "f4501874b60b0712a209197b48cfad02812756fe",
+      "bytes": 2590,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-saas-scaffolder",
+      "path": "skills/product-team/saas-scaffolder/SKILL.md",
+      "blob_sha": "2162d60d6cb65e1031116d0b0eff51a4f6f3dc76",
+      "bytes": 10805,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team",
+      "path": "skills/product-team/SKILL.md",
+      "blob_sha": "0b99338b2da967ed28cc6676d753a51d53135ff6",
+      "bytes": 1923,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-spec-to-repo",
+      "path": "skills/product-team/spec-to-repo/SKILL.md",
+      "blob_sha": "7febf697eaf3e9d69fae54454ccc4fa0b73a373b",
+      "bytes": 11296,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-ui-design-system",
+      "path": "skills/product-team/ui-design-system/SKILL.md",
+      "blob_sha": "17612d6fecaa8e2c25f417d22227fe175b2f3fe5",
+      "bytes": 10741,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-ux-researcher-designer",
+      "path": "skills/product-team/ux-researcher-designer/SKILL.md",
+      "blob_sha": "51fa525f7b718c473e64c25e107585bc8fd5e2a4",
+      "bytes": 11962,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-atlassian-admin",
+      "path": "skills/project-management/atlassian-admin/SKILL.md",
+      "blob_sha": "5f05f2857412b46e6ab0a9bc29f14316e0003797",
+      "bytes": 12161,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-external-integration-or-execution",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-atlassian-templates",
+      "path": "skills/project-management/atlassian-templates/SKILL.md",
+      "blob_sha": "7f8455b79778f8f7e8e1b882755c8151f5ad15e8",
+      "bytes": 9870,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-confluence-expert",
+      "path": "skills/project-management/confluence-expert/SKILL.md",
+      "blob_sha": "006370aed1d3dfba12470bf51af6bafb49baa91e",
+      "bytes": 9304,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-jira-expert",
+      "path": "skills/project-management/jira-expert/SKILL.md",
+      "blob_sha": "f5d63359970af7456cf5c427c02784be1bcdc2fd",
+      "bytes": 8972,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-meeting-analyzer",
+      "path": "skills/project-management/meeting-analyzer/SKILL.md",
+      "blob_sha": "e4470295699362445559a7fc83e982c950c2fd6d",
+      "bytes": 12245,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-scrum-master",
+      "path": "skills/project-management/scrum-master/SKILL.md",
+      "blob_sha": "a747d303556e43c0e855769c8c47a7884b3f0ada",
+      "bytes": 9699,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-senior-pm",
+      "path": "skills/project-management/senior-pm/SKILL.md",
+      "blob_sha": "dbc025dc0e5e2d1bd7aaaacc3c5316b56b42993b",
+      "bytes": 16595,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management",
+      "path": "skills/project-management/SKILL.md",
+      "blob_sha": "e12f0b2aba43f49ca048aeabfdd73f71f825bfdd",
+      "bytes": 1679,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-team-communications",
+      "path": "skills/project-management/team-communications/SKILL.md",
+      "blob_sha": "47891482d0aca8bf66176dfe8e50fd7e663b1349",
+      "bytes": 4422,
+      "domain": "product-delivery",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R1-advisory-or-local",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-capa-officer",
+      "path": "skills/ra-qm-team/capa-officer/SKILL.md",
+      "blob_sha": "be868100fa2f14c5a6d895d4535a7a7ff2610522",
+      "bytes": 14850,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-fda-consultant-specialist",
+      "path": "skills/ra-qm-team/fda-consultant-specialist/SKILL.md",
+      "blob_sha": "6fc4f6c4effb143da4fee63e2091a0243d263430",
+      "bytes": 10283,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-gdpr-dsgvo-expert",
+      "path": "skills/ra-qm-team/gdpr-dsgvo-expert/SKILL.md",
+      "blob_sha": "8b6f989f24936fa353b65493c6ec05d97f07e6f5",
+      "bytes": 7927,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-information-security-manager-iso27001",
+      "path": "skills/ra-qm-team/information-security-manager-iso27001/SKILL.md",
+      "blob_sha": "77723e96ea4e6f2a27a3d7c24337a6589fc51b13",
+      "bytes": 11648,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R3-security-sensitive",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-isms-audit-expert",
+      "path": "skills/ra-qm-team/isms-audit-expert/SKILL.md",
+      "blob_sha": "7658c4e66eeb40382a612490d422eca1459c45c2",
+      "bytes": 7687,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-mdr-745-specialist",
+      "path": "skills/ra-qm-team/mdr-745-specialist/SKILL.md",
+      "blob_sha": "bc938801c67d029d230a6f155a1c613dac984a43",
+      "bytes": 9890,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-qms-audit-expert",
+      "path": "skills/ra-qm-team/qms-audit-expert/SKILL.md",
+      "blob_sha": "65941251d8969cebe1c96bea09bce82edf8a9eb2",
+      "bytes": 9687,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-quality-documentation-manager",
+      "path": "skills/ra-qm-team/quality-documentation-manager/SKILL.md",
+      "blob_sha": "c461077f8eab1d14044cb2be98cd701cc056a9b4",
+      "bytes": 14055,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-quality-manager-qmr",
+      "path": "skills/ra-qm-team/quality-manager-qmr/SKILL.md",
+      "blob_sha": "5758133d08f0a1c8135ba601dfabcfe4a2926f19",
+      "bytes": 18053,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-quality-manager-qms-iso13485",
+      "path": "skills/ra-qm-team/quality-manager-qms-iso13485/SKILL.md",
+      "blob_sha": "4bc06b8841b01124044f283f3dd6b9cef9402ec1",
+      "bytes": 16411,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-regulatory-affairs-head",
+      "path": "skills/ra-qm-team/regulatory-affairs-head/SKILL.md",
+      "blob_sha": "dd0c3113338e09afbc15ed8cb789bf183ff33252",
+      "bytes": 20196,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-risk-management-specialist",
+      "path": "skills/ra-qm-team/risk-management-specialist/SKILL.md",
+      "blob_sha": "4e78b9b451f371f02f8c579a4a114a23e6b2e624",
+      "bytes": 15493,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team",
+      "path": "skills/ra-qm-team/SKILL.md",
+      "blob_sha": "78198c25e285b3725d34b35f3b486db294243c4f",
+      "bytes": 2249,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-soc2-compliance",
+      "path": "skills/ra-qm-team/soc2-compliance/SKILL.md",
+      "blob_sha": "8f41686236b45524066c4d78e6fad4553f5141dc",
+      "bytes": 18896,
+      "domain": "domain-optional",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R2-domain-expert-validation",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "pending",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.sqlcl",
+      "path": "skills/sqlcl/SKILL.md",
+      "blob_sha": "b5e2ac3b0453344e84835439a4256771c3c19339",
+      "bytes": 8219,
+      "domain": "oracle-core",
+      "lifecycle": "retain-pending-review",
+      "risk_tier": "R4-privileged-data-or-deployment",
+      "review": {
+        "inventory": "verified-from-git-tree",
+        "semantic": "focused-review-performed",
+        "provenance": "pending",
+        "license": "pending-or-source-specific",
+        "runtime": "not-tested"
+      },
+      "promotion_eligible": false
+    }
+  ],
+  "aliases": [
+    {
+      "path": "skills/apex-component-modifier-SKILL.md",
+      "blob_sha": "e3cee4c8e3a8fa64bed0b5e900223c81852a974a",
+      "alias_of": "skills/apex-component-modifier/SKILL.md",
+      "decision": "retain-alias-no-second-canonical-entry"
+    }
+  ],
+  "known_collisions": [
+    {
+      "name": "apex",
+      "paths": [
+        "skills/apex/SKILL.md",
+        "skills/apex-component-modifier/SKILL.md"
+      ],
+      "decision": "do-not-auto-merge; distinguish general APEX guidance from component modifier workflow; rename skill identifiers only after compatibility and references review"
+    },
+    {
+      "name": "sqlcl",
+      "paths": [
+        "skills/sqlcl/SKILL.md",
+        "skills/_backup_apex_20260331_173517/.claude/skills/sqlcl/SKILL.md"
+      ],
+      "decision": "active-vs-backup; backup excluded from active registry"
+    },
+    {
+      "name": "init/review/run/status",
+      "paths": [],
+      "decision": "nested names are scope-local; namespace by parent pack; do not treat as global duplicate until installation behavior is verified"
+    }
+  ]
+}
