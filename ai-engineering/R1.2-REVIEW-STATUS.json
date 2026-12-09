@@ -6,7 +6,7 @@
   "scope": {
     "active_skill_markdown": 241,
     "reviewed_focused": 15,
-    "semantic_review_pending": 108,
+    "semantic_review_pending": 102,
     "skill_bundles": 12,
     "zip_archives": 46,
     "python_scripts": 345,
@@ -37,20 +37,20 @@
   "status": "in_progress",
   "r1_2_1": {
     "status": "in_progress",
-    "reviewed_pending_documents": 118,
-    "remaining_pending_documents": 108,
+    "reviewed_pending_documents": 124,
+    "remaining_pending_documents": 102,
     "baseline_focused_reviews": 15,
     "total_active_skill_documents": 241,
-    "batches": 15,
+    "batches": 16,
     "review_method": "Read each complete SKILL.md blob; inspect frontmatter, purpose, workflows, section structure, tool/script references, dependency and execution indicators. Keyword indicators are triage signals only, not proof of executable capability.",
     "not_performed": [
       "Execute any scripts or hooks",
       "Verify runtime behavior of MCP integrations",
       "Inspect every referenced script implementation",
       "Verify external upstream commit and license obligations",
-      "Review remaining 108 documents"
+      "Review remaining 102 documents"
     ],
-    "latest_batch": "ai-engineering/semantic-audit/R1.2.1-batch-15.json",
+    "latest_batch": "ai-engineering/semantic-audit/R1.2.1-batch-16.json",
     "last_updated": "2026-12-09"
   }
 }
