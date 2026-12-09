@@ -2,11 +2,11 @@
   "schema_version": "1.0.0",
   "repository": "iwanhe/pandawa",
   "branch": "ai-native/pandawa-engineering-foundation",
-  "generated_at": "2026-12-09",
+  "generated_at": "2026-12-10",
   "scope": {
     "active_skill_markdown": 241,
     "reviewed_focused": 15,
-    "semantic_review_pending": 84,
+    "semantic_review_pending": 78,
     "skill_bundles": 12,
     "zip_archives": 46,
     "python_scripts": 345,
@@ -37,20 +37,20 @@
   "status": "in_progress",
   "r1_2_1": {
     "status": "in_progress",
-    "reviewed_pending_documents": 142,
-    "remaining_pending_documents": 84,
+    "reviewed_pending_documents": 148,
+    "remaining_pending_documents": 78,
     "baseline_focused_reviews": 15,
     "total_active_skill_documents": 241,
-    "batches": 19,
+    "batches": 20,
     "review_method": "Read each complete SKILL.md blob; inspect frontmatter, purpose, workflows, section structure, tool/script references, dependency and execution indicators. Keyword indicators are triage signals only, not proof of executable capability.",
     "not_performed": [
       "Execute any scripts or hooks",
       "Verify runtime behavior of external integrations",
       "Inspect every referenced script implementation",
       "Verify upstream provenance and license obligations",
-      "Review remaining 90 documents"
+      "Review remaining 78 active skill documents"
     ],
-    "latest_batch": "ai-engineering/semantic-audit/R1.2.1-batch-19.json",
-    "last_updated": "2026-12-09"
+    "latest_batch": "ai-engineering/semantic-audit/R1.2.1-batch-20.json",
+    "last_updated": "2026-12-10"
   }
 }
