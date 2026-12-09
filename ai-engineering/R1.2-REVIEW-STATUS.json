@@ -34,5 +34,21 @@
     "Static security analysis of all 345 Python scripts and all non-Python executable files.",
     "Dynamic behavior of scripts, hooks, MCP servers, and external integrations."
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "r1_2_1": {
+    "status": "in_progress",
+    "reviewed_pending_documents": 112,
+    "remaining_pending_documents": 114,
+    "baseline_focused_reviews": 15,
+    "total_active_skill_documents": 241,
+    "batches": 14,
+    "review_method": "Read each complete SKILL.md blob; inspect frontmatter, purpose, workflows, section structure, tool/script references, dependency and execution indicators. Keyword indicators are triage signals only, not proof of executable capability.",
+    "not_performed": [
+      "Execute any scripts or hooks",
+      "Verify runtime behavior of MCP integrations",
+      "Inspect every referenced script implementation",
+      "Verify external upstream commit and license obligations",
+      "Review remaining 114 documents"
+    ]
+  }
 }
