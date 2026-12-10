@@ -77,9 +77,9 @@
       "zip": 46,
       "skill": 12
     },
-    "provenance_reviewed": 0,
-    "license_reviewed": 0,
-    "source_reviewed": 0,
+    "provenance_reviewed": 10,
+    "license_reviewed": 4,
+    "source_reviewed": 15,
     "dependency_reviewed": 0,
     "promotion_eligible": 0,
     "notes": [
@@ -89,7 +89,8 @@
       "Batch 01 identified direct external write capabilities and default-execution behavior in selected integrations; findings do not represent all source files.",
       "241 canonical registry paths are all present; three additional SKILL.md files are outside the registry (two backup copies and one standalone file).",
       "Focused provenance/license sample shows missing origin metadata in several skills and five high/medium quality issues in the license compatibility matrix; no licenses cleared.",
-      "Batch 02 found unconfined local file reads in the wiki source ingester, destructive SQL generation and transaction-incompatible CREATE INDEX CONCURRENTLY output in the migration generator, and parser correctness concerns in the agent orchestrator."
+      "Batch 02 found unconfined local file reads in the wiki source ingester, destructive SQL generation and transaction-incompatible CREATE INDEX CONCURRENTLY output in the migration generator, and parser correctness concerns in the agent orchestrator.",
+      "Reviewed counts indicate focused inspection only, not full clearance: 15 source files, 10 skill metadata documents and 4 license texts inspected; dependency review remains not started."
     ],
     "source_review_batches": 2,
     "focused_source_files_reviewed": 15,
