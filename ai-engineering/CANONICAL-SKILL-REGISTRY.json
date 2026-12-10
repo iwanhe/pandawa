@@ -39,8 +39,8 @@
     "inventory_active_skill_markdown": 241,
     "records": 241,
     "focused_semantic_reviews": 15,
-    "semantic_review_pending": 48,
-    "initial_content_reviewed": 178
+    "semantic_review_pending": 42,
+    "initial_content_reviewed": 184
   },
   "entries": [
     {
@@ -3585,13 +3585,15 @@
       "bytes": 5088,
       "domain": "domain-optional",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-26.json",
+        "semantic_review_depth": "metadata, purpose, workflow, quantitative claims, dependencies, privacy/security and capability/risk indicators; referenced code and runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -3602,13 +3604,15 @@
       "bytes": 13852,
       "domain": "domain-optional",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-26.json",
+        "semantic_review_depth": "metadata, purpose, workflow, quantitative claims, dependencies, privacy/security and capability/risk indicators; referenced code and runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -3619,13 +3623,15 @@
       "bytes": 11645,
       "domain": "domain-optional",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-26.json",
+        "semantic_review_depth": "metadata, purpose, workflow, quantitative claims, dependencies, privacy/security and capability/risk indicators; referenced code and runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -3636,13 +3642,15 @@
       "bytes": 6148,
       "domain": "domain-optional",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-26.json",
+        "semantic_review_depth": "metadata, purpose, workflow, quantitative claims, dependencies, privacy/security and capability/risk indicators; referenced code and runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -3653,13 +3661,15 @@
       "bytes": 9163,
       "domain": "domain-optional",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-26.json",
+        "semantic_review_depth": "metadata, purpose, workflow, quantitative claims, dependencies, privacy/security and capability/risk indicators; referenced code and runtime not tested"
       },
       "promotion_eligible": false
     },
@@ -3670,13 +3680,15 @@
       "bytes": 14008,
       "domain": "domain-optional",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
-        "runtime": "not-tested"
+        "runtime": "not-tested",
+        "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-26.json",
+        "semantic_review_depth": "metadata, purpose, workflow, quantitative claims, dependencies, privacy/security and capability/risk indicators; referenced code and runtime not tested"
       },
       "promotion_eligible": false
     },
