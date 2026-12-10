@@ -39,8 +39,8 @@
     "inventory_active_skill_markdown": 241,
     "records": 241,
     "focused_semantic_reviews": 15,
-    "semantic_review_pending": 30,
-    "initial_content_reviewed": 196
+    "semantic_review_pending": 24,
+    "initial_content_reviewed": 202
   },
   "entries": [
     {
@@ -3961,15 +3961,17 @@
       "bytes": 3312,
       "domain": "product-delivery",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-29.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.product-team-product-manager-toolkit",
@@ -3978,15 +3980,17 @@
       "bytes": 10083,
       "domain": "product-delivery",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-29.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.product-team-product-strategist",
@@ -3995,15 +3999,17 @@
       "bytes": 7325,
       "domain": "product-delivery",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-29.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.product-team-research-summarizer",
@@ -4012,15 +4018,17 @@
       "bytes": 9489,
       "domain": "product-delivery",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-29.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.product-team-roadmap-communicator",
@@ -4032,12 +4040,14 @@
       "risk_tier": "R1-advisory-or-local",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-29.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.product-team-saas-scaffolder",
@@ -4046,15 +4056,17 @@
       "bytes": 10805,
       "domain": "product-delivery",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-29.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.product-team",
