@@ -39,8 +39,8 @@
     "inventory_active_skill_markdown": 241,
     "records": 241,
     "focused_semantic_reviews": 15,
-    "semantic_review_pending": 24,
-    "initial_content_reviewed": 202
+    "semantic_review_pending": 18,
+    "initial_content_reviewed": 208
   },
   "entries": [
     {
@@ -4092,15 +4092,17 @@
       "bytes": 11296,
       "domain": "product-delivery",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-30.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.product-team-ui-design-system",
@@ -4109,15 +4111,17 @@
       "bytes": 10741,
       "domain": "product-delivery",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-30.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.product-team-ux-researcher-designer",
@@ -4126,15 +4130,17 @@
       "bytes": 11962,
       "domain": "product-delivery",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-30.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.project-management-atlassian-admin",
@@ -4146,12 +4152,14 @@
       "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-30.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.project-management-atlassian-templates",
@@ -4160,15 +4168,17 @@
       "bytes": 9870,
       "domain": "product-delivery",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-30.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.project-management-confluence-expert",
@@ -4177,15 +4187,17 @@
       "bytes": 9304,
       "domain": "product-delivery",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R1-advisory-or-local",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-30.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.project-management-jira-expert",
