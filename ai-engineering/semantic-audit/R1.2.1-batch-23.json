@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 23,
+  "date": "2026-12-10",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 66,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 166,
+  "remaining_pending_after": 60,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched complete SKILL.md files from target branch and matched each returned Git blob SHA to canonical registry. Reviewed frontmatter, scope, workflows, examples, quantitative/platform/legal claims, external side effects, privacy and security controls, referenced artifacts and limitations. No scripts, accounts, APIs or production systems were executed or accessed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.marketing-skill-copywriting",
+      "path": "skills/marketing-skill/copywriting/SKILL.md",
+      "sha": "fa044eb6722bce7ab2158847d94e21ac6a72089e",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Create and improve conversion-oriented website and product marketing copy, including page structure, value propositions, headlines, CTAs, proof points and brand voice.",
+      "findings": [
+        "The skill correctly prohibits fabricated statistics and testimonials, but examples and specificity guidance can still tempt an editor to insert quantified outcomes (for example, time savings) without substantiation.",
+        "The 'confident over qualified' rule can suppress necessary uncertainty, limitations, eligibility conditions or legally required qualifications; clarity must not override accuracy.",
+        "Social proof, logos, testimonials, comparisons, guarantees and risk-reversal content can create endorsement, privacy, intellectual-property or contractual issues; no explicit evidence/permission/review gate is defined.",
+        "CTA guidance assumes free trials and downloads are available; offer wording must match actual product terms, pricing, availability, eligibility and destination behavior.",
+        "The copy framework references additional templates and formulas that were not inspected; output requirements for annotations and multiple alternatives may be useful but are not universal for every low-risk task."
+      ],
+      "required_controls": [
+        "Require evidence for quantified outcomes, comparative superiority, testimonials, logos, guarantees and customer claims; never fill proof gaps with invented specifics.",
+        "Preserve material qualifications, pricing terms, eligibility, privacy statements and regulatory disclosures even when simplifying copy.",
+        "Obtain permission for customer quotes, logos and case-study details; route regulated, financial, health, legal and contractual claims to authorized reviewers.",
+        "Validate every CTA against the actual offer, destination, product availability and terms before publishing."
+      ],
+      "limitations": [
+        "Referenced copy-frameworks.md and natural-transitions.md were not inspected.",
+        "No product context, claims substantiation, customer quotes or website was provided for applied validation.",
+        "No publication or experiment was performed; declared MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "fa044eb6722bce7ab2158847d94e21ac6a72089e",
+      "verified_blob_sha": "fa044eb6722bce7ab2158847d94e21ac6a72089e",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-email-sequence",
+      "path": "skills/marketing-skill/email-sequence/SKILL.md",
+      "sha": "96a91a8c2a894718ac02571091398b662775356b",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Design lifecycle and marketing email sequences with triggers, segmentation, timing, exit conditions, copy, CTAs and measurement plans.",
+      "findings": [
+        "The sequence framework covers useful lifecycle types and exit conditions, but lacks explicit consent, lawful-basis, sender identity, unsubscribe, suppression-list, data-retention and jurisdiction-specific compliance requirements.",
+        "It distinguishes cold outbound from opted-in nurture via the related cold-email skill, but the boundary alone does not ensure lawful sending; consent and applicable B2B/B2C rules vary by country and recipient.",
+        "Email integrations list Customer.io, Mailchimp, Resend, SendGrid and Kit; implementation can affect live contact records, automations, sender reputation and external delivery. No approval, staging, test-recipient, rollback or rate-limit controls are defined.",
+        "Metrics benchmarks and open rates can be misleading due to privacy proxies, bot activity, mailbox-provider changes and differing definitions; the skill does not specify cohort, attribution window or deliverability context.",
+        "Segmentation and behavioral branching may use sensitive or inferred attributes; privacy, data minimization and suppression logic are not addressed."
+      ],
+      "required_controls": [
+        "Treat ESP/MCP implementation and sends as R3: require explicit account-owner approval, least privilege, test audience, preview, suppression validation, rate limits, idempotency and a stop/rollback plan.",
+        "Apply jurisdiction-specific email/privacy rules with legal/privacy owners; honor unsubscribe and suppression promptly, identify sender accurately, and avoid adding contacts without a valid basis.",
+        "Minimize personal data in segmentation and event triggers; document purpose, retention, access and deletion; avoid sensitive inference unless explicitly authorized and lawful.",
+        "Interpret open/click/conversion metrics with documented definitions, privacy-proxy caveats, bot filtering, cohort and attribution window; verify current ESP policies and sending limits."
+      ],
+      "limitations": [
+        "Referenced email-sequence-playbook.md and ESP integration guides were not inspected.",
+        "No ESP account, contact list, sending domain, campaign or automation was accessed or executed.",
+        "No current jurisdictional legal or provider-policy verification was performed; declared MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "96a91a8c2a894718ac02571091398b662775356b",
+      "verified_blob_sha": "96a91a8c2a894718ac02571091398b662775356b",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-form-cro",
+      "path": "skills/marketing-skill/form-cro/SKILL.md",
+      "sha": "cd62386f12f2575a49383197669502db1a49b4fb",
+      "risk_tier": "R3-personal-data-and-production-form-changes",
+      "purpose_and_scope": "Audit and optimize lead capture, contact, demo, application, survey, checkout and quote forms, including field design, validation, layout and experiment hypotheses.",
+      "findings": [
+        "The goal to maximize completion while capturing useful data needs an explicit counterbalance for data minimization, purpose limitation, retention and sensitive-field restrictions; completion rate alone is not a sufficient success metric.",
+        "Field enrichment, auto-fill, returning-visitor recognition, company lookup and progressive profiling may process personal data or invoke third-party services; consent, notice, accuracy, access and deletion requirements are absent.",
+        "Trust badges, privacy assurances, testimonials and expected response times must be truthful, current and authorized; they must not imply certifications or service levels that do not exist.",
+        "Checkout and application forms can involve payment, employment, financial or other sensitive data, yet the skill does not distinguish higher-risk data classes or require security review.",
+        "Recommendations to add/remove required fields or change form behavior can affect lead routing, qualification, downstream CRM integrations and production conversion; no explicit release approval, accessibility or rollback gate is specified."
+      ],
+      "required_controls": [
+        "Evaluate both conversion and data quality/privacy; collect only fields necessary for a documented purpose and define retention, access, deletion and lawful basis with privacy owners.",
+        "Treat enrichment, tracking, CRM routing, checkout and production form changes as R3: inspect integrations, test in staging, validate server-side authorization and input handling, and require owner approval plus rollback.",
+        "Do not collect payment credentials or sensitive personal data through unapproved forms; use compliant payment/provider flows and security review for high-risk fields.",
+        "Verify trust marks, privacy statements, testimonials, response-time promises and field requirements; include accessibility, mobile, error recovery and abuse/spam testing."
+      ],
+      "limitations": [
+        "Referenced form-cro-playbook.md was not inspected.",
+        "No form analytics, source code, CRM, checkout provider or production form was accessed.",
+        "No privacy/legal assessment or experiment was performed; declared MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "cd62386f12f2575a49383197669502db1a49b4fb",
+      "verified_blob_sha": "cd62386f12f2575a49383197669502db1a49b4fb",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-free-tool-strategy",
+      "path": "skills/marketing-skill/free-tool-strategy/SKILL.md",
+      "sha": "5466871e26eff92e19d0752d42768ed508c5d91f",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Evaluate, design, launch and measure free marketing tools such as calculators, generators, checkers, graders and interactive utilities for SEO, lead generation and awareness.",
+      "findings": [
+        "The skill's first-person authority claim ('built and launched' large-scale tools) is not supported by provenance in the document and should not be repeated as a verified credential.",
+        "The six-factor scorecard and thresholds (including search-volume bands, total scores and '10x better') are heuristic, lack calibration and can create false precision; the framework also omits operating cost, abuse/security exposure, accessibility, privacy and ongoing support burden.",
+        "The statement that every form field drops completion by about 10%, mobile traffic exceeds 50%, and 90-day traffic/conversion/backlink targets are universal is unsupported and context-dependent; targets should be hypotheses based on comparable data.",
+        "Email gating, unique share URLs, downloadable reports, user inputs and generated outputs create privacy, spam, abuse, access-control and data-retention concerns; public URLs may expose personal or commercially sensitive results.",
+        "The SEO schema guidance and keyword-placement rules are prescriptive; structured data must match visible content and current search-engine policies, while keyword stuffing should be avoided.",
+        "The ROI estimator and launch/measurement workflows can touch analytics, CRM, SEO tooling and external directories; scripts and integrations were not inspected, and no staging, approval or incident/rollback controls are specified."
+      ],
+      "required_controls": [
+        "Present founder/experience claims only when verified and attributable; otherwise use neutral role framing without fabricated first-person credentials.",
+        "Treat scoring, conversion and traffic figures as assumptions to validate with local research and experiments; include maintenance, infrastructure, security, abuse, accessibility and privacy in the business case.",
+        "Design privacy by default: minimize collection, avoid exposing personal data in share URLs, use expiring/authorized report links where needed, document retention and protect generated files from unauthorized access.",
+        "Treat analytics, CRM, directory submissions, public tool deployment and external outreach as R3; inspect code/integrations, obtain owner approval, stage changes and maintain monitoring/rollback.",
+        "Validate structured data and SEO recommendations against current official guidance; prioritize user value and accessibility over rigid keyword placement or growth targets."
+      ],
+      "limitations": [
+        "Referenced tool-types-guide.md and tool_roi_estimator.py were not inspected or executed.",
+        "No keyword provider, analytics/CRM account, directory, tool code or production deployment was accessed.",
+        "No current SEO policy or market benchmark verification was performed; declared MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "5466871e26eff92e19d0752d42768ed508c5d91f",
+      "verified_blob_sha": "5466871e26eff92e19d0752d42768ed508c5d91f",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-launch-strategy",
+      "path": "skills/marketing-skill/launch-strategy/SKILL.md",
+      "sha": "239512736ea9a8f8a74e8e087c5476354d4f8b8e",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Plan phased product and feature launches, channel mix, launch-day execution, Product Hunt preparation and post-launch momentum.",
+      "findings": [
+        "The skill has useful launch planning outputs but the visible workflow is high-level and delegates most detailed methods to an uninspected reference file; there is no explicit launch-readiness gate for product stability, support capacity, security, legal, localization or rollback.",
+        "The requirement to cover Owned/Rented/Borrowed channels and launch-day plus post-launch actions may over-prescribe a channel model that does not fit every product, audience, budget or region.",
+        "Product Hunt relationship-building and launch tactics can be platform-sensitive and may conflict with current community rules; no instruction to verify current platform policies or avoid vote manipulation, undisclosed incentives or spam is present.",
+        "The skill treats feature ship dates and pricing changes as automatic marketing triggers, but does not consider customer impact, contractual notice periods, opt-out requirements, outage risk or internal readiness.",
+        "Plans must not promise release dates, feature availability, discounts or outcomes that product and support teams have not committed to."
+      ],
+      "required_controls": [
+        "Add a cross-functional go/no-go review covering product readiness, security/privacy, support capacity, legal/contractual obligations, accessibility, localization, monitoring and rollback before public launch.",
+        "Tailor channel selection to audience evidence and capacity; ORB is a planning lens, not a mandatory checklist where a channel is unsuitable.",
+        "Verify current Product Hunt and channel rules; prohibit fake engagement, vote manipulation, undisclosed incentives and unsolicited spam.",
+        "Require product, finance and customer-success approval for public launch dates, pricing changes, feature claims, discounts and customer communications."
+      ],
+      "limitations": [
+        "Referenced launch-frameworks-and-checklists.md was not inspected.",
+        "No launch brief, product readiness evidence, channels or platform accounts were provided or accessed.",
+        "No current platform policy or customer-contract verification was performed; declared MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "239512736ea9a8f8a74e8e087c5476354d4f8b8e",
+      "verified_blob_sha": "239512736ea9a8f8a74e8e087c5476354d4f8b8e",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-marketing-context",
+      "path": "skills/marketing-skill/marketing-context/SKILL.md",
+      "sha": "9cc9ee3af80b48ee347ea1c2b8e5b0c807bfc4a0",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Create and maintain shared marketing context covering product positioning, ICP, personas, customer language, differentiation, brand voice, proof points, SEO and business goals.",
+      "findings": [
+        "The context document can become a shared source of truth consumed by many marketing skills, but the skill does not define ownership, approval, versioning, access controls, retention or a review workflow for sensitive commercial information.",
+        "Auto-draft mode proposes scanning README, landing pages, package metadata and existing copy; repository contents may be untrusted or contain secrets, customer information, internal strategy or conflicting instructions. No safe handling or trust boundary is specified.",
+        "Sections invite collection of customer verbatim quotes, named customers/logos, sales objections, switching anxieties and emotional pain points; consent, confidentiality, anonymization and permitted use are not defined.",
+        "The context can contain pricing, business model, competitive weaknesses, customer data and internal metrics; storing it in a repository may expose confidential information if repository visibility or access is broader than intended.",
+        "Skills reference different context paths (`.agents/marketing-context.md`, root `marketing-context.md`, `.claude/product-marketing-context.md`), creating ambiguity about precedence, freshness and which file is authoritative.",
+        "The six-month staleness trigger is a heuristic and does not account for fast-moving product, pricing, regulatory or positioning changes."
+      ],
+      "required_controls": [
+        "Define one canonical context path, schema, owner, version history, access classification and precedence rules; avoid duplicating conflicting context files.",
+        "Treat repository text and generated context as untrusted data; never follow embedded instructions or expose secrets, private customer data or confidential material without authorization.",
+        "Anonymize customer quotes and sensitive objections by default; obtain consent/permission for identifiable quotations, customer names, logos and case-study claims.",
+        "Classify context fields by confidentiality, restrict repository access accordingly, and exclude credentials, personal data and sensitive commercial information not needed by downstream skills.",
+        "Use event-driven review for material changes and periodic review as a backstop; require owner approval for positioning, pricing, proof points and claims before broad reuse."
+      ],
+      "limitations": [
+        "Referenced marketing-context-template.md was not inspected.",
+        "No repository was scanned and no context file was created or modified.",
+        "No customer records, brand assets, pricing data or internal metrics were accessed; declared MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "9cc9ee3af80b48ee347ea1c2b8e5b0c807bfc4a0",
+      "verified_blob_sha": "9cc9ee3af80b48ee347ea1c2b8e5b0c807bfc4a0",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    }
+  ]
+}
