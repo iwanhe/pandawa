@@ -28,7 +28,7 @@
     "Playwright Pro contains MCP and hooks manifests and credential variable references."
   ],
   "not_verified": [
-    "Full semantic review of all 241 active SKILL.md files; 172 of 226 initially pending documents now have initial content review.",
+    "Full semantic review of all 241 active SKILL.md files; 178 of 226 initially pending documents now have initial content review.",
     "Extraction and content review of all 46 ZIP and 12 .skill archives.",
     "Exact upstream commit SHAs and license/NOTICE compliance for every imported pack.",
     "Static security analysis of all 345 Python scripts and all non-Python executable files.",
@@ -37,20 +37,20 @@
   "status": "in_progress",
   "r1_2_1": {
     "status": "in_progress",
-    "reviewed_pending_documents": 172,
-    "remaining_pending_documents": 54,
+    "reviewed_pending_documents": 178,
+    "remaining_pending_documents": 48,
     "baseline_focused_reviews": 15,
     "total_active_skill_documents": 241,
-    "batches": 24,
+    "batches": 25,
     "review_method": "Read each complete SKILL.md blob; inspect frontmatter, purpose, workflows, section structure, tool/script references, dependency and execution indicators. Keyword indicators are triage signals only, not proof of executable capability.",
     "not_performed": [
       "Execute any scripts or hooks",
       "Verify runtime behavior of external integrations",
       "Inspect every referenced script implementation",
       "Verify upstream provenance and license obligations",
-      "Review remaining 54 active skill documents"
+      "Review remaining 48 active skill documents"
     ],
-    "latest_batch": "ai-engineering/semantic-audit/R1.2.1-batch-24.json",
+    "latest_batch": "ai-engineering/semantic-audit/R1.2.1-batch-25.json",
     "last_updated": "2026-12-10"
   }
 }
