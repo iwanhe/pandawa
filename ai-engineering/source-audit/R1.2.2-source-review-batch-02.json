@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.2",
+  "artifact": "source-review-batch-02",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "generated_at": "2026-12-10",
+  "review_depth": "Focused static review of five Python files. No script was executed. Findings are limited to inspected code paths; no dependency or runtime behavior was tested.",
+  "reviewed_files": [
+    {
+      "path": "skills/engineering/dependency-auditor/scripts/license_checker.py",
+      "blob_sha": "a2d88681ac4ae870909b7a50f89d61e676d13bac",
+      "lines": 996,
+      "focus": "Static license classification and compatibility analysis."
+    },
+    {
+      "path": "skills/engineering/llm-wiki/scripts/ingest_source.py",
+      "blob_sha": "8309cb430aad7714a907e3b86707fee5284a6ff7",
+      "lines": 178,
+      "focus": "Reads a user-supplied source path, extracts text and emits a preview/metadata brief."
+    },
+    {
+      "path": "skills/project-management/senior-pm/scripts/resource_capacity_planner.py",
+      "blob_sha": "90c803c9de9b4e1a1c94f468f383f6b09c920521",
+      "lines": 846,
+      "focus": "Capacity calculations and scenario modeling; no obvious process/network/database side-effect indicators in static keyword scan."
+    },
+    {
+      "path": "skills/engineering-team/senior-backend/scripts/database_migration_tool.py",
+      "blob_sha": "9bb0e272b04206a7ef1f2600b265ab602805a953",
+      "lines": 859,
+      "focus": "Schema parsing, SQL migration/rollback generation and output-file writes."
+    },
+    {
+      "path": "skills/engineering-team/senior-prompt-engineer/scripts/agent_orchestrator.py",
+      "blob_sha": "c54596a56ab0b5b82b24b9b6274210d7f5bac301",
+      "lines": 561,
+      "focus": "Custom YAML/JSON configuration parser, workflow validation and output-file writes."
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-008",
+      "severity": "medium",
+      "risk_tier": "R2-sensitive-file-access",
+      "path": "skills/engineering/llm-wiki/scripts/ingest_source.py",
+      "lines": "123-159",
+      "evidence": "The --source argument is resolved to an absolute path; existence is checked, but the script does not require the source to be inside the resolved vault or raw/ directory. Path.relative_to(vault) failure is caught and the absolute path is still read. The file is read fully and previewed.",
+      "assessment": "The documentation says the source is inside raw/, but the implementation permits reading any path accessible to the invoking user if explicitly supplied. This is not an escalation beyond the user's filesystem permissions, but can expose unrelated local files to the generated LLM brief/context.",
+      "required_controls": [
+        "Enforce src.resolve().is_relative_to(vault/raw) or an explicit allowed-root policy; reject symlinks escaping the root.",
+        "Add configurable maximum file size and supported-extension allowlist; avoid full unbounded reads.",
+        "Redact secrets and sensitive metadata before emitting previews; make the absolute source path optional."
+      ]
+    },
+    {
+      "id": "SRC-009",
+      "severity": "high",
+      "risk_tier": "R3-destructive-generated-artifact",
+      "path": "skills/engineering-team/senior-backend/scripts/database_migration_tool.py",
+      "lines": "430-455, 470-550, 665-676",
+      "evidence": "MigrationGenerator emits DROP TABLE for removed tables and DROP COLUMN for removed columns, and rollback SQL can recreate/drop objects. It writes generated UP/DOWN SQL files wrapped in BEGIN/COMMIT. No execution path was found in the inspected sections.",
+      "assessment": "The tool is a generator, not an executor in the inspected code, but generated migrations can be destructive and require review. It also wraps CREATE INDEX CONCURRENTLY output in a transaction, which PostgreSQL disallows; the generated artifact may fail at runtime. SQL identifiers and type/default fragments are interpolated from parsed input and need strict parsing/quoting.",
+      "required_controls": [
+        "Require explicit destructive-change acknowledgement and produce a human-readable loss/data-impact report.",
+        "Generate non-transactional migration segments for CREATE INDEX CONCURRENTLY or omit CONCURRENTLY when transaction-wrapped.",
+        "Validate and quote SQL identifiers; validate type/default expressions using a dialect-aware parser rather than permissive regex fragments.",
+        "Add integration tests against disposable PostgreSQL instances before treating generated SQL as deployable; never auto-apply migrations."
+      ]
+    },
+    {
+      "id": "SRC-010",
+      "severity": "medium",
+      "risk_tier": "R2-input-validation",
+      "path": "skills/engineering-team/senior-prompt-engineer/scripts/agent_orchestrator.py",
+      "lines": "72-121",
+      "evidence": "Implements a hand-written YAML parser; for nested empty values it finds the next line using lines.index(line), which returns the first matching occurrence rather than the current line index. Repeated identical lines can cause incorrect parse decisions. It does not implement full YAML quoting, escaping, anchors, tags or type semantics.",
+      "assessment": "Configuration may be silently misinterpreted, causing validation and visualizations to operate on different semantics than the input author intended. No arbitrary object deserialization or code execution was observed in inspected parser code.",
+      "required_controls": [
+        "Use a well-maintained safe YAML parser (safe_load) with pinned dependency and schema validation, or restrict input to JSON.",
+        "Reject duplicate keys and unsupported YAML features explicitly; add repeated-line/nested-list regression tests.",
+        "Apply file-size/depth limits and clear parse errors."
+      ]
+    },
+    {
+      "id": "SRC-011",
+      "severity": "medium",
+      "risk_tier": "R2-heuristic-quality",
+      "path": "skills/engineering/dependency-auditor/scripts/license_checker.py",
+      "lines": "1-150",
+      "evidence": "The tool self-describes as a license compliance/conflict analyzer and maintains an internal license database with manually assigned risk, restrictions, obligations and compatibility flags. The repository's companion compatibility matrix contains categorical legal claims already recorded in provenance/license batch 01.",
+      "assessment": "Static review of the script header/data model confirms the output is a heuristic classification framework, not authoritative legal determination. Need inspect full classification and compatibility logic before rating accuracy.",
+      "required_controls": [
+        "Label all results as preliminary heuristic signals; never state license compatibility or infringement as definitive.",
+        "Use canonical SPDX identifiers and version-specific license texts; preserve raw evidence and confidence.",
+        "Escalate unknown, dual, custom and copyleft combinations to legal review; test against reviewed fixtures."
+      ]
+    },
+    {
+      "id": "SRC-012",
+      "severity": "low",
+      "risk_tier": "R1-no-obvious-dangerous-side-effects-in-scan",
+      "path": "skills/project-management/senior-pm/scripts/resource_capacity_planner.py",
+      "lines": "1-846",
+      "evidence": "Static keyword scan found standard argument parsing and no obvious subprocess, shell, network, database connection, eval/exec, pickle, or direct file deletion operations.",
+      "assessment": "No obvious dangerous side-effect primitive identified in this focused scan. This is not proof of safety or full correctness; business logic and data validation remain unreviewed.",
+      "required_controls": [
+        "Continue semantic and input-validation review; test calculations using synthetic fixtures before operational use."
+      ]
+    }
+  ],
+  "constraints": {
+    "scripts_executed": false,
+    "dependencies_installed": false,
+    "external_services_accessed": false,
+    "production_databases_accessed": false,
+    "original_skill_files_modified": false,
+    "generated_migrations_applied": false
+  },
+  "summary": {
+    "files_reviewed": 5,
+    "findings": 5,
+    "high": 1,
+    "medium": 3,
+    "low": 1,
+    "files_with_no_obvious_side_effects_in_scan": 1,
+    "promotion_eligible": 0
+  }
+}
