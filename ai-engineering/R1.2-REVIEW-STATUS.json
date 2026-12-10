@@ -53,5 +53,39 @@
     ],
     "latest_batch": "ai-engineering/semantic-audit/R1.2.1-batch-33.json",
     "last_updated": "2026-12-10"
+  },
+  "r1_2_2": {
+    "status": "inventory-baseline-complete",
+    "baseline_commit": "be82905b8d07b61e7d431199f1804f1ba569069f",
+    "evidence": "ai-engineering/R1.2.2-INVENTORY-BASELINE.json",
+    "plan": "ai-engineering/R1.2.2-AUDIT-PLAN.md",
+    "repository_blob_files": 4228,
+    "skills_tree_blob_files": 1796,
+    "active_skill_documents": 241,
+    "source_candidates": 364,
+    "source_counts": {
+      "python": 345,
+      "shell": 7,
+      "powershell": 1,
+      "javascript": 2,
+      "typescript": 6,
+      "tsx": 1,
+      "mjs": 1,
+      "sql": 1
+    },
+    "packaged_archives": {
+      "zip": 46,
+      "skill": 12
+    },
+    "provenance_reviewed": 0,
+    "license_reviewed": 0,
+    "source_reviewed": 0,
+    "dependency_reviewed": 0,
+    "promotion_eligible": 0,
+    "notes": [
+      "Inventory is path/hash metadata only; archives were not extracted and scripts were not executed.",
+      "Root MIT does not establish license coverage for separately licensed nested content.",
+      "R1.2.1 semantic completion does not satisfy provenance, license, source-level or runtime gates."
+    ]
   }
 }
