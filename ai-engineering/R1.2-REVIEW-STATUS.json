@@ -55,7 +55,7 @@
     "last_updated": "2026-12-10"
   },
   "r1_2_2": {
-    "status": "inventory-baseline-complete",
+    "status": "focused-source-review-in-progress",
     "baseline_commit": "be82905b8d07b61e7d431199f1804f1ba569069f",
     "evidence": "ai-engineering/R1.2.2-INVENTORY-BASELINE.json",
     "plan": "ai-engineering/R1.2.2-AUDIT-PLAN.md",
@@ -85,7 +85,17 @@
     "notes": [
       "Inventory is path/hash metadata only; archives were not extracted and scripts were not executed.",
       "Root MIT does not establish license coverage for separately licensed nested content.",
-      "R1.2.1 semantic completion does not satisfy provenance, license, source-level or runtime gates."
-    ]
+      "R1.2.1 semantic completion does not satisfy provenance, license, source-level or runtime gates.",
+      "Batch 01 identified direct external write capabilities and default-execution behavior in selected integrations; findings do not represent all source files."
+    ],
+    "source_review_batches": 1,
+    "focused_source_files_reviewed": 10,
+    "findings_recorded": 7,
+    "finding_severity_counts": {
+      "high": 3,
+      "medium": 3,
+      "low": 1
+    },
+    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-01.json"
   }
 }
