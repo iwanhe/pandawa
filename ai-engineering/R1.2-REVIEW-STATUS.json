@@ -6,17 +6,17 @@
   "scope": {
     "active_skill_markdown": 241,
     "reviewed_focused": 15,
-    "semantic_review_pending": 24,
+    "semantic_review_pending": 18,
     "skill_bundles": 12,
     "zip_archives": 46,
     "python_scripts": 345,
     "backup_entries": 90,
-    "initial_content_reviewed": 202
+    "initial_content_reviewed": 208
   },
   "evidence": {
     "baseline_inventory": "ai-engineering/SKILL-INVENTORY.json",
     "baseline_commit": "068a6f44b9db795f1864c4bb8de64d36a3b47939",
-    "branch_head": "2dcb7acc97e0cf82f3d98acc88d47925b36d2ac6"
+    "branch_head": "71385bb1d4247db48bde02bfcb66ac43a0f35f1e"
   },
   "verified": [
     "Git tree is complete and includes 241 active SKILL.md paths and 2 backup SKILL.md paths.",
@@ -29,7 +29,7 @@
     "Playwright Pro contains MCP and hooks manifests and credential variable references."
   ],
   "not_verified": [
-    "Full semantic review of all 241 active SKILL.md files; 202 of 226 initially pending documents now have initial content review.",
+    "Full semantic review of all 241 active SKILL.md files; 208 of 226 initially pending documents now have initial content review.",
     "Extraction and content review of all 46 ZIP and 12 .skill archives.",
     "Exact upstream commit SHAs and license/NOTICE compliance for every imported pack.",
     "Static security analysis of all 345 Python scripts and all non-Python executable files.",
@@ -38,20 +38,20 @@
   "status": "in_progress",
   "r1_2_1": {
     "status": "in_progress",
-    "reviewed_pending_documents": 202,
-    "remaining_pending_documents": 24,
+    "reviewed_pending_documents": 208,
+    "remaining_pending_documents": 18,
     "baseline_focused_reviews": 15,
     "total_active_skill_documents": 241,
-    "batches": 29,
+    "batches": 30,
     "review_method": "Read each complete SKILL.md blob; inspect frontmatter, purpose, workflows, section structure, tool/script references, dependency and execution indicators. Keyword indicators are triage signals only, not proof of executable capability.",
     "not_performed": [
       "Execute any scripts or hooks",
       "Verify runtime behavior of external integrations",
       "Inspect every referenced script implementation",
       "Verify upstream provenance and license obligations",
-      "Review remaining 24 active skill documents"
+      "Review remaining 18 active skill documents"
     ],
-    "latest_batch": "ai-engineering/semantic-audit/R1.2.1-batch-29.json",
+    "latest_batch": "ai-engineering/semantic-audit/R1.2.1-batch-30.json",
     "last_updated": "2026-12-10"
   }
 }
