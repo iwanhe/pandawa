@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.2",
+  "artifact": "source-review-batch-01",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "generated_at": "2026-12-10",
+  "review_depth": "Focused source/config review of selected high-risk automation, hooks and MCP integrations. This is not a complete review of these packages or the 364-file source inventory.",
+  "reviewed_files": [
+    {
+      "path": "skills/engineering-team/playwright-pro/hooks/detect-playwright.sh",
+      "blob_sha": "108981352e6cc55a7d24634297539323fd9ab342",
+      "focus": "SessionStart shell hook; reads project filesystem and searches for Playwright config/tests."
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/hooks/validate-test.sh",
+      "blob_sha": "055b33cbbe6d6df349a0161aae31c4cfb2a8fe7c",
+      "focus": "PostToolUse shell hook; parses tool JSON and reads test files using grep."
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/hooks/hooks.json",
+      "blob_sha": "aede756d83ce4208efd7844d3192815aae3760bf",
+      "focus": "Registers automatic shell command hooks for SessionStart and Write/Edit."
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/.mcp.json",
+      "blob_sha": "1c435e8e334b60dfc8e15aea545301228da1e199",
+      "focus": "Starts TestRail and BrowserStack MCP servers via npx/tsx and passes API credentials through environment."
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/integrations/browserstack-mcp/src/index.ts",
+      "blob_sha": "5d14f8836e69c522005245042682a9f606078b62",
+      "focus": "MCP tool registration and BrowserStack session mutation."
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/integrations/browserstack-mcp/src/client.ts",
+      "blob_sha": "be36ee00b7714fe7e10f1393f847cc690119dac6",
+      "focus": "HTTP client uses Basic auth; GET operations and PUT session update against fixed HTTPS API origin."
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/integrations/testrail-mcp/src/index.ts",
+      "blob_sha": "a373628afc372bff019f2e26d2b9f68ca3a24e7c",
+      "focus": "MCP tool registration includes TestRail case/run/result write operations."
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/integrations/testrail-mcp/src/client.ts",
+      "blob_sha": "b6186dbb5f6608744a1eb54ab897e770fa126bf8",
+      "focus": "HTTP client uses Basic auth and POST operations for case/run/result mutations."
+    },
+    {
+      "path": "skills/engineering-team/self-improving-agent/hooks/error-capture.sh",
+      "blob_sha": "2e1ef66b0c93ee1a75e70973d2c405d4aebebcfb",
+      "focus": "PostToolUse Bash hook inspects command output and emits matched error context."
+    },
+    {
+      "path": "skills/engineering-team/google-workspace-cli/scripts/gws_recipe_runner.py",
+      "blob_sha": "d28c94d095b6d4efc680c362c410de2e8c3f53f8",
+      "focus": "Recipe runner command execution, dry-run behavior and shell invocation."
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-001",
+      "severity": "high",
+      "risk_tier": "R3-external-integration-or-execution",
+      "path": "skills/engineering-team/google-workspace-cli/scripts/gws_recipe_runner.py",
+      "lines": "300-321, 363-394",
+      "evidence": "--dry-run is an opt-in store_true flag; run_recipe executes recipes when dry_run is false and calls subprocess.run(cmd, shell=True). The recipe catalog includes sending email, sharing Drive files, emptying Drive trash, modifying spreadsheets, creating calendar events and messages.",
+      "assessment": "Running the CLI with --run executes the selected recipe by default; there is no mandatory preview/confirmation boundary in the inspected control flow. Shell invocation adds avoidable command-interpreter exposure. Current recipe strings are largely static and placeholders appear unexpanded in this runner, so direct user-controlled shell injection is not established by this evidence.",
+      "required_controls": [
+        "Make dry-run the default and require explicit --execute plus per-operation confirmation for external writes/destructive actions.",
+        "Replace shell=True with argv-based execution and strict typed argument validation; do not interpolate untrusted values into shell strings.",
+        "Classify read/write/destructive operations, require least-privilege OAuth scopes, and provide idempotency, audit logging and rollback where supported.",
+        "Add tests proving destructive recipes cannot run without explicit authorization."
+      ]
+    },
+    {
+      "id": "SRC-002",
+      "severity": "high",
+      "risk_tier": "R3-external-integration-or-execution",
+      "path": "skills/engineering-team/playwright-pro/integrations/testrail-mcp/src/index.ts",
+      "lines": "66-136, 197-245",
+      "evidence": "MCP server exposes testrail_add_case, testrail_update_case, testrail_add_run and testrail_add_result; handlers call client POST methods directly.",
+      "assessment": "An enabled MCP server provides direct tenant mutation capability. No approval/dry-run policy is visible in the inspected tool handler layer.",
+      "required_controls": [
+        "Separate read-only and write-capable MCP profiles.",
+        "Require explicit human approval for each mutation and show exact tenant/project/section/run/case payload before submission.",
+        "Use least-privilege API credentials, tenant allowlists, audit logs, bounded inputs and idempotency/rollback strategy."
+      ]
+    },
+    {
+      "id": "SRC-003",
+      "severity": "medium",
+      "risk_tier": "R3-external-integration-or-execution",
+      "path": "skills/engineering-team/playwright-pro/integrations/testrail-mcp/src/client.ts",
+      "lines": "14-36, 55-96",
+      "evidence": "Basic auth credentials are built from TESTRAIL_USER/API_KEY and sent to a URL derived from TESTRAIL_URL; the URL is only slash-trimmed and is not checked for HTTPS or an approved host.",
+      "assessment": "A misconfigured or attacker-controlled endpoint can receive the API credential. No timeout or response-size bound is visible in the client.",
+      "required_controls": [
+        "Require HTTPS and allowlisted TestRail hostnames; reject credentials on non-HTTPS URLs.",
+        "Add request timeouts, response-size limits and safe error redaction.",
+        "Keep API key out of logs and process diagnostics; scope the token to the minimum tenant permissions."
+      ]
+    },
+    {
+      "id": "SRC-004",
+      "severity": "high",
+      "risk_tier": "R3-external-integration-or-execution",
+      "path": "skills/engineering-team/playwright-pro/integrations/browserstack-mcp/src/index.ts",
+      "lines": "12-20, 81-95, 155-161",
+      "evidence": "MCP server reads BrowserStack credentials from environment and exposes browserstack_update_session, which calls client.updateSession.",
+      "assessment": "The MCP server can mutate remote BrowserStack session status/name. No explicit approval boundary appears in the inspected handler.",
+      "required_controls": [
+        "Separate read-only from write-capable tools; require approval for session updates.",
+        "Validate session IDs and update payloads; constrain credentials and record audit events."
+      ]
+    },
+    {
+      "id": "SRC-005",
+      "severity": "medium",
+      "risk_tier": "R3-external-integration-or-execution",
+      "path": "skills/engineering-team/playwright-pro/hooks/hooks.json",
+      "lines": "1-21",
+      "evidence": "Registers bash commands on SessionStart and PostToolUse Write|Edit; these invoke scripts under CLAUDE_PLUGIN_ROOT.",
+      "assessment": "Installing/enabling this plugin causes automatic local shell execution during normal coding sessions. The inspected scripts appear narrowly scoped, but hooks are executable supply-chain content and must not be auto-enabled without review.",
+      "required_controls": [
+        "Keep hooks disabled by default until source hash, provenance and permission scope are reviewed.",
+        "Display hook behavior and allow per-hook opt-in; pin plugin version and verify integrity.",
+        "Run hooks with minimal environment and filesystem permissions."
+      ]
+    },
+    {
+      "id": "SRC-006",
+      "severity": "medium",
+      "risk_tier": "R2-domain-expert-validation",
+      "path": "skills/engineering-team/self-improving-agent/hooks/error-capture.sh",
+      "lines": "1-70",
+      "evidence": "PostToolUse Bash hook searches CLAUDE_TOOL_OUTPUT and emits matching error lines, including up to 200 characters of context.",
+      "assessment": "Terminal error output can contain tokens, URLs, personal data or internal paths. Emitting snippets into assistant context can expose sensitive material even without external network transfer.",
+      "required_controls": [
+        "Redact secrets/PII and paths before emitting context; default to pattern-only notification.",
+        "Bound and sanitize output; document the data flow and provide an opt-out."
+      ]
+    },
+    {
+      "id": "SRC-007",
+      "severity": "low",
+      "risk_tier": "R3-external-integration-or-execution",
+      "path": "skills/engineering-team/playwright-pro/hooks/validate-test.sh",
+      "lines": "1-62",
+      "evidence": "Hook parses file_path from tool input and invokes grep against that path; it is triggered by Write/Edit events.",
+      "assessment": "No direct remote side effect was observed in this hook. The file path is quoted, but should be normalized and constrained to the intended repository workspace; the script should avoid processing arbitrary paths.",
+      "required_controls": [
+        "Canonicalize and constrain target path to repository root; reject option-like or out-of-workspace paths.",
+        "Add malformed-input and symlink/path-boundary tests."
+      ]
+    }
+  ],
+  "excluded_or_not_fully_reviewed": [
+    {
+      "path": "skills/engineering-team/senior-backend/scripts/database_migration_tool.py",
+      "reason": "Initial focused inspection indicates it generates migration SQL including DROP statements and writes files; full source review and confirmation of no execution paths remain pending."
+    },
+    {
+      "path": "skills/engineering-team/senior-prompt-engineer/scripts/agent_orchestrator.py",
+      "reason": "Only a partial source excerpt was inspected; no complete finding recorded."
+    }
+  ],
+  "constraints": {
+    "scripts_executed": false,
+    "dependencies_installed": false,
+    "mcp_servers_started": false,
+    "hooks_enabled": false,
+    "external_tenants_accessed": false,
+    "api_credentials_used": false,
+    "original_skill_files_modified": false,
+    "production_systems_accessed": false
+  },
+  "summary": {
+    "focused_files": 10,
+    "findings": 7,
+    "high": 3,
+    "medium": 3,
+    "low": 1,
+    "confirmed_execution_paths": "Google Workspace recipe runner and external MCP write handlers; not invoked during audit",
+    "promotion_eligible": 0
+  }
+}
