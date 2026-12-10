@@ -88,17 +88,18 @@
       "R1.2.1 semantic completion does not satisfy provenance, license, source-level or runtime gates.",
       "Batch 01 identified direct external write capabilities and default-execution behavior in selected integrations; findings do not represent all source files.",
       "241 canonical registry paths are all present; three additional SKILL.md files are outside the registry (two backup copies and one standalone file).",
-      "Focused provenance/license sample shows missing origin metadata in several skills and five high/medium quality issues in the license compatibility matrix; no licenses cleared."
+      "Focused provenance/license sample shows missing origin metadata in several skills and five high/medium quality issues in the license compatibility matrix; no licenses cleared.",
+      "Batch 02 found unconfined local file reads in the wiki source ingester, destructive SQL generation and transaction-incompatible CREATE INDEX CONCURRENTLY output in the migration generator, and parser correctness concerns in the agent orchestrator."
     ],
-    "source_review_batches": 1,
-    "focused_source_files_reviewed": 10,
-    "findings_recorded": 7,
+    "source_review_batches": 2,
+    "focused_source_files_reviewed": 15,
+    "findings_recorded": 12,
     "finding_severity_counts": {
-      "high": 3,
-      "medium": 3,
-      "low": 1
+      "high": 4,
+      "medium": 6,
+      "low": 2
     },
-    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-01.json",
+    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-02.json",
     "provenance_metadata_documents_inspected": 10,
     "license_files_inspected": 4,
     "license_matrix_findings": 5,
