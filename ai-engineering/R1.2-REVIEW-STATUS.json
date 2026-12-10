@@ -15,7 +15,7 @@
   "evidence": {
     "baseline_inventory": "ai-engineering/SKILL-INVENTORY.json",
     "baseline_commit": "068a6f44b9db795f1864c4bb8de64d36a3b47939",
-    "branch_head": "2b3399f066a5d8661536694350ebf723b3e1def3"
+    "branch_head": "f3353d9716f24ed450ce6227da24e31c5c13528a"
   },
   "verified": [
     "Git tree is complete and includes 241 active SKILL.md paths and 2 backup SKILL.md paths.",
