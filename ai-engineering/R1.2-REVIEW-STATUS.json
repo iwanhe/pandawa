@@ -86,7 +86,9 @@
       "Inventory is path/hash metadata only; archives were not extracted and scripts were not executed.",
       "Root MIT does not establish license coverage for separately licensed nested content.",
       "R1.2.1 semantic completion does not satisfy provenance, license, source-level or runtime gates.",
-      "Batch 01 identified direct external write capabilities and default-execution behavior in selected integrations; findings do not represent all source files."
+      "Batch 01 identified direct external write capabilities and default-execution behavior in selected integrations; findings do not represent all source files.",
+      "241 canonical registry paths are all present; three additional SKILL.md files are outside the registry (two backup copies and one standalone file).",
+      "Focused provenance/license sample shows missing origin metadata in several skills and five high/medium quality issues in the license compatibility matrix; no licenses cleared."
     ],
     "source_review_batches": 1,
     "focused_source_files_reviewed": 10,
@@ -96,6 +98,17 @@
       "medium": 3,
       "low": 1
     },
-    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-01.json"
+    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-01.json",
+    "provenance_metadata_documents_inspected": 10,
+    "license_files_inspected": 4,
+    "license_matrix_findings": 5,
+    "registry_reconciliation": {
+      "canonical_entries": 241,
+      "canonical_paths_present": 241,
+      "extra_non_registry_skill_md": 3,
+      "backup_skill_md": 2,
+      "standalone_skill_md": 1
+    },
+    "latest_provenance_license_review": "ai-engineering/provenance-license/R1.2.2-provenance-license-batch-01.json"
   }
 }
