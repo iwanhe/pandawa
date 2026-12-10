@@ -39,8 +39,8 @@
     "inventory_active_skill_markdown": 241,
     "records": 241,
     "focused_semantic_reviews": 15,
-    "semantic_review_pending": 12,
-    "initial_content_reviewed": 214
+    "semantic_review_pending": 6,
+    "initial_content_reviewed": 220
   },
   "entries": [
     {
@@ -4340,12 +4340,14 @@
       "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-32.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.ra-qm-team-gdpr-dsgvo-expert",
@@ -4354,15 +4356,17 @@
       "bytes": 7927,
       "domain": "domain-optional",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R2-domain-expert-validation",
+      "risk_tier": "R3-external-integration-or-execution",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-32.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.ra-qm-team-information-security-manager-iso27001",
@@ -4371,15 +4375,17 @@
       "bytes": 11648,
       "domain": "domain-optional",
       "lifecycle": "retain-pending-review",
-      "risk_tier": "R3-security-sensitive",
+      "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-32.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.ra-qm-team-isms-audit-expert",
@@ -4391,12 +4397,14 @@
       "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-32.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.ra-qm-team-mdr-745-specialist",
@@ -4408,12 +4416,14 @@
       "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-32.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.ra-qm-team-qms-audit-expert",
@@ -4425,12 +4435,14 @@
       "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-32.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.ra-qm-team-quality-documentation-manager",
