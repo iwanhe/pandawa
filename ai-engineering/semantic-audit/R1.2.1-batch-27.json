@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 27,
+  "date": "2026-12-10",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 42,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 190,
+  "remaining_pending_after": 36,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched each complete SKILL.md from the target branch and verified the returned Git blob SHA against the canonical registry. Reviewed frontmatter, scope, quantitative claims, workflow, local/external dependencies, privacy, safety, accessibility, data handling and side effects. No scripts or external integrations were executed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.marketing-skill-social-content",
+      "path": "skills/marketing-skill/social-content/SKILL.md",
+      "sha": "9f6e43c08c21249fa1ed153cb3bdd6f61d09a791",
+      "risk_tier": "R1-advisory-or-local",
+      "purpose_and_scope": "Develop platform-adapted social posts, content pillars, calendars, repurposing plans and community engagement routines.",
+      "findings": [
+        "Platform posting frequencies, content mix percentages, engagement routines and viral-content patterns are prescriptive heuristics without audience-specific evidence.",
+        "Hook formulas encourage impressive quantified claims and stories; fabricated results, unverifiable claims, copied content and undisclosed promotion are not explicitly prohibited.",
+        "The workflow proposes collecting 500+ competitor posts and sending direct messages, but privacy, platform terms, copyright, rate limits and consent boundaries are not defined.",
+        "Advice to avoid links in post body and optimize reach can conflict with user needs, accessibility, platform changes and measurable business outcomes."
+      ],
+      "required_controls": [
+        "Treat cadence, pillar percentages and engagement targets as testable hypotheses; adapt to audience, capacity, channel analytics and business outcomes.",
+        "Require substantiation and permission for metrics, testimonials, quotes, images and case studies; disclose sponsorship/affiliate relationships and preserve attribution.",
+        "Use public, authorized sources and compliant collection methods; do not scrape restricted content or send DMs, comments or posts without explicit user approval.",
+        "Measure qualified engagement, leads and retention alongside reach; maintain accessibility, brand, legal and platform-policy review."
+      ],
+      "limitations": [
+        "Referenced platform strategy, post-template and reverse-engineering documents were not inspected.",
+        "No social accounts, scheduling tools, analytics, competitor datasets or customer lists were accessed; no posts, comments or DMs were created or sent.",
+        "No referenced scripts were executed; provenance and license obligations remain unverified."
+      ],
+      "source_blob_sha": "9f6e43c08c21249fa1ed153cb3bdd6f61d09a791",
+      "verified_blob_sha": "9f6e43c08c21249fa1ed153cb3bdd6f61d09a791",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-social-media-analyzer",
+      "path": "skills/marketing-skill/social-media-analyzer/SKILL.md",
+      "sha": "f3f1fae31d0ec28675c8f8636605a44014c90dda",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Calculate social engagement, CTR, reach, CPC, CPM, ROAS and ROI, compare platform benchmarks and produce campaign recommendations from supplied data.",
+      "findings": [
+        "The engagement-value table assigns arbitrary dollar values to likes/comments/shares/saves/clicks; treating these as revenue creates unsupported ROI claims.",
+        "The ROI workflow mixes estimated engagement value with revenue ROI and ROAS, which are distinct metrics; sample output and arithmetic need independent validation.",
+        "Platform benchmark tables are undated and may mix paid/organic definitions, denominators, industries, account sizes and platform reporting conventions.",
+        "The validation rule engagement rate <100% is not universally valid when engagements are counted across repeat interactions; reach/impressions definitions vary.",
+        "The skill references local Python scripts and JSON assets that may process campaign spend and performance data, but input provenance, privacy and reproducibility are not specified."
+      ],
+      "required_controls": [
+        "Separate actual revenue-based ROI/ROAS from proxy engagement value; never label arbitrary proxy values as realized financial return.",
+        "Document metric definitions, denominator, attribution window, currency, campaign scope, deduplication, data source and calculation tests; independently verify sample arithmetic.",
+        "Use dated, representative platform/industry benchmarks and clearly label paid vs organic; treat thresholds as context, not universal verdicts.",
+        "Validate input schema, missing values, impossible counts and aggregation method; explain why engagement rates can exceed 100% in some counting models.",
+        "Use authorized, minimized and redacted data; inspect scripts and dependencies before execution and protect spend/customer exports."
+      ],
+      "limitations": [
+        "Referenced benchmark guide, scripts and sample JSON files were not inspected or executed.",
+        "No platform analytics, ad account, spend data, customer data or production dashboard was accessed.",
+        "No ROI or campaign recommendation was produced from live data; provenance and license remain unverified."
+      ],
+      "source_blob_sha": "f3f1fae31d0ec28675c8f8636605a44014c90dda",
+      "verified_blob_sha": "f3f1fae31d0ec28675c8f8636605a44014c90dda",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-social-media-manager",
+      "path": "skills/marketing-skill/social-media-manager/SKILL.md",
+      "sha": "9ee9afa903b234f2ce87d3f97a636e30c73258cb",
+      "risk_tier": "R1-advisory-or-local",
+      "purpose_and_scope": "Build social strategy, choose channels, design content pillars and calendars, define community response routines and track social growth.",
+      "findings": [
+        "Platform fit, posting cadence, content mix, response-time and growth targets are fixed heuristics without current evidence or audience-specific context.",
+        "The claim that algorithms reward reliability and that posting gaps are penalized is overgeneralized and platform-dependent.",
+        "The suggested public/private complaint response and two-hour response target may conflict with privacy, escalation, staffing, regulated communications and safety issues.",
+        "The skill recommends engaging with external accounts and handling complaints but does not define approval, moderation, recordkeeping or crisis escalation boundaries."
+      ],
+      "required_controls": [
+        "Treat cadence, content mix, growth and response-time targets as hypotheses; tailor to audience, team capacity, channel analytics and business objectives.",
+        "Verify platform guidance and current algorithm claims before relying on them; do not promise follower growth or reach.",
+        "Define moderation, escalation, privacy and recordkeeping rules; move sensitive cases to approved private channels without exposing personal information.",
+        "Require human review for public statements, complaints, crisis communications, regulated claims and any publishing or outbound engagement."
+      ],
+      "limitations": [
+        "Referenced marketing-context and analytics resources were not inspected.",
+        "No social accounts, community channels, analytics or scheduling platforms were accessed; no public/private replies were sent.",
+        "No production content was published; provenance and license obligations remain unverified."
+      ],
+      "source_blob_sha": "9ee9afa903b234f2ce87d3f97a636e30c73258cb",
+      "verified_blob_sha": "9ee9afa903b234f2ce87d3f97a636e30c73258cb",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-video-content-strategist",
+      "path": "skills/marketing-skill/video-content-strategist/SKILL.md",
+      "sha": "a94a6f92479050c765280af6a70ff2e8a747016e",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Plan video-channel positioning, YouTube keyword strategy, long- and short-form scripts, content atomization and cross-platform distribution.",
+      "findings": [
+        "The skill makes unsupported numerical claims about viewer drop-off, watch behavior, caption usage and reach penalties; these are context- and platform-dependent.",
+        "The claim that YouTube's algorithm punishes upload gaps and that chapters increase CTR is categorical and may be inaccurate or stale.",
+        "Keyword placement advice for title, description, tags and spoken content is simplistic; current YouTube discovery signals and metadata policies need validation.",
+        "Repurposing source content can raise copyright, music, likeness, privacy, consent and platform-specific rights issues; those checks are not explicit.",
+        "The 90-day production cadence assumes capacity and may encourage unsustainable output without testing resource constraints."
+      ],
+      "required_controls": [
+        "Label retention, captions, cadence and format performance statistics as hypotheses unless sourced to current representative research; test against channel analytics.",
+        "Validate YouTube SEO and feature recommendations against current official documentation; avoid guaranteed ranking, reach or CTR claims.",
+        "Confirm rights and releases for footage, music, images, testimonials, speakers and repurposed source materials; preserve attribution and accessibility.",
+        "Set a sustainable production plan based on team capacity and quality; obtain human approval before publishing, paid promotion or use of identifiable people."
+      ],
+      "limitations": [
+        "No cited analytics, research references, platform documentation or production assets were supplied in the skill body.",
+        "No YouTube/social channel, analytics, media asset or publishing platform was accessed; no content was produced or published.",
+        "No external media rights or legal review was performed; provenance/license remain unverified."
+      ],
+      "source_blob_sha": "a94a6f92479050c765280af6a70ff2e8a747016e",
+      "verified_blob_sha": "a94a6f92479050c765280af6a70ff2e8a747016e",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-x-twitter-growth",
+      "path": "skills/marketing-skill/x-twitter-growth/SKILL.md",
+      "sha": "0e99d9928886f1f0c07027b632bd3b96ba508e71",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Audit X profiles, research competitor accounts, create threads and posts, plan posting cadence and track growth using referenced scripts and web search.",
+      "findings": [
+        "The document asserts detailed 2025-2026 algorithm signal weights, posting cadence, link penalties and engagement tactics without authoritative evidence; these can become stale rapidly.",
+        "It instructs searches for high-performing posts and competitor analysis across accounts, potentially involving automated collection and third-party service terms, but authorization, rate limits and data minimization are unspecified.",
+        "Referenced scripts can inspect profiles, track accounts and generate content; their network behavior, data storage and dependencies were not reviewed.",
+        "Recommendations to reply to larger accounts, maximize early engagement and use controversial replies can encourage spam, manipulation, harassment or coordinated inauthentic behavior if unbounded.",
+        "Pinned-tweet age and exact character/engagement thresholds are arbitrary and should not be treated as platform rules."
+      ],
+      "required_controls": [
+        "Verify current X policies and official platform documentation before using algorithm or automation claims; treat cadence and ranking advice as experiments.",
+        "Use only authorized public data and permitted APIs/access methods; respect platform terms, rate limits, privacy and retention controls.",
+        "Inspect scripts and dependencies before execution; sandbox them, restrict credentials/network access and require explicit approval before posting, replying, following or messaging.",
+        "Prohibit spam, engagement manipulation, impersonation, harassment, undisclosed automation and deceptive amplification; require human review of all outbound content."
+      ],
+      "limitations": [
+        "Referenced scripts and external web-search workflow were not inspected or executed.",
+        "No X account, competitor account, browser session, API credential or social platform was accessed; no data was scraped or content published.",
+        "Runtime behavior, current platform policy, provenance and license remain unverified."
+      ],
+      "source_blob_sha": "0e99d9928886f1f0c07027b632bd3b96ba508e71",
+      "verified_blob_sha": "0e99d9928886f1f0c07027b632bd3b96ba508e71",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-agile-product-owner",
+      "path": "skills/product-team/agile-product-owner/SKILL.md",
+      "sha": "f38f44d82a8cf6f9745a1d6493b91ae7fcbbbd09",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Generate user stories and acceptance criteria, split epics, estimate capacity, plan sprints, prioritize backlog and track delivery metrics.",
+      "findings": [
+        "Fixed minimum acceptance-criteria counts by story points, 80-85% sprint loading, 40/30/15/15 prioritization weights and velocity stability targets are prescriptive and not empirically universal.",
+        "Story points and velocity are team-relative planning tools; using them as productivity or cross-team comparison metrics can distort behavior and incentivize gaming.",
+        "The availability-factor examples simplify capacity and ignore skill mix, dependencies, unplanned work, operational load, uncertainty and historical throughput.",
+        "Sample acceptance criteria include arbitrary two-second performance targets and generic security/accessibility requirements without product-specific service levels or testability.",
+        "The referenced Python generator and templates may create artifacts, but script behavior and output validation are not inspected."
+      ],
+      "required_controls": [
+        "Treat weights, capacity buffers, story-point thresholds and velocity targets as starting hypotheses; calibrate with team history and actual delivery risks.",
+        "Use velocity for team forecasting only, not individual performance, cross-team ranking or compensation; account for skill constraints, dependencies and unplanned work.",
+        "Define acceptance criteria from product requirements, threat model, accessibility standards, SLOs and measurable user outcomes; avoid arbitrary universal latency targets.",
+        "Keep Product Owner prioritization transparent and collaborative with stakeholders and engineering; include discovery, technical debt, compliance and operational work.",
+        "Review and sandbox local generators before execution; validate generated stories and estimates with the delivery team."
+      ],
+      "limitations": [
+        "Referenced user-story templates, sprint planning guide and Python generator were not inspected or executed.",
+        "No project board, sprint, repository, team metrics or delivery system was accessed or modified.",
+        "No backlog items, estimates or sprint commitments were created; provenance and license remain unverified."
+      ],
+      "source_blob_sha": "f38f44d82a8cf6f9745a1d6493b91ae7fcbbbd09",
+      "verified_blob_sha": "f38f44d82a8cf6f9745a1d6493b91ae7fcbbbd09",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    }
+  ]
+}
