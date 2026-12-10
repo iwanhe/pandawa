@@ -39,8 +39,8 @@
     "inventory_active_skill_markdown": 241,
     "records": 241,
     "focused_semantic_reviews": 15,
-    "semantic_review_pending": 6,
-    "initial_content_reviewed": 220
+    "semantic_review_pending": 0,
+    "initial_content_reviewed": 226
   },
   "entries": [
     {
@@ -4454,12 +4454,14 @@
       "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-33.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.ra-qm-team-quality-manager-qmr",
@@ -4471,12 +4473,14 @@
       "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-33.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.ra-qm-team-quality-manager-qms-iso13485",
@@ -4488,12 +4492,14 @@
       "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-33.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.ra-qm-team-regulatory-affairs-head",
@@ -4505,12 +4511,14 @@
       "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-33.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.ra-qm-team-risk-management-specialist",
@@ -4522,12 +4530,14 @@
       "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-33.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.ra-qm-team",
@@ -4556,12 +4566,14 @@
       "risk_tier": "R2-domain-expert-validation",
       "review": {
         "inventory": "verified-from-git-tree",
-        "semantic": "pending",
+        "semantic": "initial-content-reviewed",
         "provenance": "pending",
         "license": "pending-or-source-specific",
         "runtime": "not-tested"
       },
-      "promotion_eligible": false
+      "promotion_eligible": false,
+      "semantic_review_ref": "ai-engineering/semantic-audit/R1.2.1-batch-33.json",
+      "semantic_review_depth": "initial-content-review"
     },
     {
       "canonical_id": "pandawa.sqlcl",
