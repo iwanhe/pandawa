@@ -49,7 +49,7 @@
       "Verify runtime behavior of external integrations",
       "Inspect every referenced script implementation",
       "Verify upstream provenance and license obligations",
-      "Review no remaining pending active skill documents"
+      "Complete source-level, runtime, compatibility, provenance/license, evaluation and human-review gates before promotion."
     ],
     "latest_batch": "ai-engineering/semantic-audit/R1.2.1-batch-33.json",
     "last_updated": "2026-12-10"
