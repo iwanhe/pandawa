@@ -6,7 +6,7 @@
   "scope": {
     "active_skill_markdown": 241,
     "reviewed_focused": 15,
-    "semantic_review_pending": 66,
+    "semantic_review_pending": 60,
     "skill_bundles": 12,
     "zip_archives": 46,
     "python_scripts": 345,
@@ -15,7 +15,7 @@
   "evidence": {
     "baseline_inventory": "ai-engineering/SKILL-INVENTORY.json",
     "baseline_commit": "068a6f44b9db795f1864c4bb8de64d36a3b47939",
-    "branch_head": "76aaf83383e95cc22848e74008465c00ab24aff5"
+    "branch_head": "pending-refresh-after-batch-23"
   },
   "verified": [
     "Git tree is complete and includes 241 active SKILL.md paths and 2 backup SKILL.md paths.",
@@ -37,11 +37,11 @@
   "status": "in_progress",
   "r1_2_1": {
     "status": "in_progress",
-    "reviewed_pending_documents": 160,
-    "remaining_pending_documents": 66,
+    "reviewed_pending_documents": 166,
+    "remaining_pending_documents": 60,
     "baseline_focused_reviews": 15,
     "total_active_skill_documents": 241,
-    "batches": 22,
+    "batches": 23,
     "review_method": "Read each complete SKILL.md blob; inspect frontmatter, purpose, workflows, section structure, tool/script references, dependency and execution indicators. Keyword indicators are triage signals only, not proof of executable capability.",
     "not_performed": [
       "Execute any scripts or hooks",
@@ -50,7 +50,7 @@
       "Verify upstream provenance and license obligations",
       "Review remaining 72 active skill documents"
     ],
-    "latest_batch": "ai-engineering/semantic-audit/R1.2.1-batch-22.json",
+    "latest_batch": "ai-engineering/semantic-audit/R1.2.1-batch-23.json",
     "last_updated": "2026-12-10"
   }
 }
