@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review": "R1.2.2",
+  "batch": 7,
+  "reviewed_at": "2026-12-11",
+  "method": "Static source inspection only. Four complete source blobs were fetched from the verified branch and inspected, including parsing, report generation, templates, input handling and installer side effects. No Python or PowerShell scripts, Terraform, CloudFormation, CDK, cloud CLI, databases, external services or repository secrets were executed or accessed.",
+  "files": [
+    {
+      "path": "skills/engineering/terraform-patterns/scripts/tf_security_scanner.py",
+      "blob_sha": "b65ffa83c93cd053cfb1cec350b2a04991634512",
+      "lines": 578,
+      "findings": [
+        "SRC-045",
+        "SRC-046"
+      ]
+    },
+    {
+      "path": "skills/engineering/terraform-patterns/scripts/tf_module_analyzer.py",
+      "blob_sha": "cb7458109a7a5e8cf3c5ca8f6b06299f4d1b3b2c",
+      "lines": 462,
+      "findings": [
+        "SRC-047"
+      ]
+    },
+    {
+      "path": "skills/oracle-db/INSTALL.ps1",
+      "blob_sha": "38e152aa7303429b4fa389360734f93376840c22",
+      "lines": 55,
+      "findings": [
+        "SRC-048"
+      ]
+    },
+    {
+      "path": "skills/engineering-team/aws-solution-architect/scripts/serverless_stack.py",
+      "blob_sha": "65e60c5c04cf174771feaf79a9e9edfe16de9bb8",
+      "lines": 664,
+      "findings": [
+        "SRC-049",
+        "SRC-050",
+        "SRC-051",
+        "SRC-052"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-045",
+      "severity": "high",
+      "file": "skills/engineering/terraform-patterns/scripts/tf_security_scanner.py",
+      "area": "Secret handling and report output",
+      "title": "Terraform security scanner emits matched credential material in its findings",
+      "evidence": "check_regex_rules stores match.group(0).strip()[:80] in each finding's line field; check_sensitive_variables includes up to the first 20 characters of a hard-coded secret default in the line field. Both text and JSON reports serialize these fields.",
+      "impact": "Running the scanner against real infrastructure code can copy credentials into terminal output, CI logs, JSON artifacts and downstream LLM context, creating a second secret exposure.",
+      "recommendation": "Never include matched source text for secret rules. Report file, line number, rule ID and a fixed redacted marker; redact by default and add regression tests with synthetic canary secrets."
+    },
+    {
+      "id": "SRC-046",
+      "severity": "medium",
+      "file": "skills/engineering/terraform-patterns/scripts/tf_security_scanner.py",
+      "area": "Terraform parsing and scan coverage",
+      "title": "Scanner uses non-recursive file discovery and regex approximations that can miss nested or syntactically valid Terraform constructs",
+      "evidence": "find_tf_files iterates only os.listdir(directory), so child module directories are not scanned. Security-group, encryption and variable checks parse nested HCL blocks with regular expressions that stop at the first closing brace; IAM and secret rules also depend on narrow textual forms.",
+      "impact": "A successful report may omit security controls in child modules or fail to interpret valid nested/dynamic HCL. The output can be mistaken for a comprehensive Terraform security assessment.",
+      "recommendation": "Use a maintained HCL parser and recursive, symlink-safe discovery with explicit exclusions. Report scanned files/modules and unsupported constructs; distinguish incomplete coverage from a clean result."
+    },
+    {
+      "id": "SRC-047",
+      "severity": "medium",
+      "file": "skills/engineering/terraform-patterns/scripts/tf_module_analyzer.py",
+      "area": "Analysis correctness and coverage",
+      "title": "Module analyzer treats regex extraction as HCL parsing and reports root-backend absence as a module defect",
+      "evidence": "find_tf_files is non-recursive; resource, variable, output and module blocks are extracted with regular expressions, including nested bodies terminated by the first closing brace. analyze_directory flags missing backend configuration as high severity even when analyzing a reusable child module, where backend configuration normally belongs to the root configuration.",
+      "impact": "Nested blocks and child modules can be miscounted or misclassified, and reusable modules can receive misleading high-severity findings and scores.",
+      "recommendation": "Use an HCL parser with module-aware analysis. Separate root-configuration checks (backend/provider) from reusable-module checks and disclose parser coverage and confidence."
+    },
+    {
+      "id": "SRC-048",
+      "severity": "high",
+      "file": "skills/oracle-db/INSTALL.ps1",
+      "area": "Installer integrity and destructive file overwrite",
+      "title": "Installer copies mutable upstream main content over the current skill directory without pinning or preflight protection",
+      "evidence": "The script clones or pulls origin main without pinning a commit/tag or verifying a checksum/signature, then recursively Copy-Item -Force copies skills and root manifests into $PSScriptRoot. It performs no target diff, backup, allowlist, overwrite confirmation or rollback.",
+      "impact": "An upstream change or compromised source can overwrite existing local skill content and manifests. The fixed TEMP clone path is also reused and deleted by the script, with no isolation or provenance record.",
+      "recommendation": "Pin a reviewed commit or signed release, verify provenance/integrity, stage and diff before installation, require explicit confirmation for overwrites, preserve backups and provide rollback. Avoid automatically overwriting the active skill tree."
+    },
+    {
+      "id": "SRC-049",
+      "severity": "high",
+      "file": "skills/engineering-team/aws-solution-architect/scripts/serverless_stack.py",
+      "area": "Generated infrastructure template integrity",
+      "title": "Unvalidated app_name and region values are interpolated into CloudFormation, CDK and Terraform source",
+      "evidence": "__init__ only lowercases app_name and replaces spaces; it does not enforce an identifier allowlist. app_name is interpolated into YAML resource keys/values, TypeScript identifiers/string literals and Terraform identifiers/string literals. requirements.region is also inserted into a Terraform string literal without validation.",
+      "impact": "Quotes, newlines, YAML/HCL metacharacters or invalid identifiers can corrupt generated templates or inject unintended configuration/code when generated artifacts are reviewed and deployed.",
+      "recommendation": "Validate application names and region values against strict provider-specific allowlists, use structured template objects/serializers and safe literal escaping, and run format/validate plus adversarial input tests before presenting output as deployable."
+    },
+    {
+      "id": "SRC-050",
+      "severity": "high",
+      "file": "skills/engineering-team/aws-solution-architect/scripts/serverless_stack.py",
+      "area": "API exposure and CORS defaults",
+      "title": "Generated API templates default to wildcard CORS origins and broad HTTP methods",
+      "evidence": "CloudFormation template sets CorsAllowedOrigins default to '*'; the CDK generator uses Cors.ALL_ORIGINS and Cors.ALL_METHODS. The generated API uses a catch-all proxy resource.",
+      "impact": "The scaffold encourages permissive cross-origin access and broad method exposure as the default, which may be copied into production without an explicit origin/method review.",
+      "recommendation": "Require an explicit origin allowlist and supported methods per environment; default to no cross-origin access or a safe placeholder that fails closed. Add a production profile and template policy tests."
+    },
+    {
+      "id": "SRC-051",
+      "severity": "medium",
+      "file": "skills/engineering-team/aws-solution-architect/scripts/serverless_stack.py",
+      "area": "Authentication baseline",
+      "title": "Generated Cognito defaults permit optional MFA and use a comparatively weak password baseline",
+      "evidence": "Generated CloudFormation/CDK/Terraform templates set minimum password length to 8, disable required symbols, and configure MFA as OPTIONAL.",
+      "impact": "Consumers may deploy the scaffold unchanged for sensitive applications, reducing authentication assurance relative to stricter enterprise requirements.",
+      "recommendation": "Make authentication posture an explicit configuration with a secure production default, recommend mandatory MFA for privileged/sensitive workloads, and document the trade-off for password complexity and modern passphrase policies."
+    },
+    {
+      "id": "SRC-052",
+      "severity": "medium",
+      "file": "skills/engineering-team/aws-solution-architect/scripts/serverless_stack.py",
+      "area": "Runtime lifecycle and supportability",
+      "title": "Generated Lambda templates pin Node.js 18, an end-of-life runtime",
+      "evidence": "The CloudFormation and Terraform templates specify nodejs18.x / NODEJS_18_X.",
+      "impact": "New deployments may fail provider validation or run on an unsupported runtime with no security updates, requiring immediate remediation after generation.",
+      "recommendation": "Move to a currently supported Lambda runtime, make runtime version configurable with an allowlist, and add a lifecycle check against the provider's supported-runtime catalog."
+    }
+  ],
+  "summary": {
+    "files_reviewed": 4,
+    "findings": 8,
+    "severity_counts": {
+      "high": 4,
+      "medium": 4,
+      "low": 0
+    },
+    "execution_performed": false,
+    "external_access": false,
+    "original_skill_files_modified": false
+  }
+}
