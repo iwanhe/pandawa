@@ -79,7 +79,7 @@
     },
     "provenance_reviewed": 10,
     "license_reviewed": 4,
-    "source_reviewed": 31,
+    "source_reviewed": 35,
     "dependency_reviewed": 0,
     "promotion_eligible": 0,
     "notes": [
@@ -98,17 +98,19 @@
       "Batch 05 reviewed four additional complete source files: cloud posture checker, regex-based vulnerability scanner, GCP deployment script generator, and migration rollback runbook generator. It recorded nine findings (4 high, 5 medium): incomplete IAM policy semantics and misleading Azure/GCP coverage; symlink escape and raw source-snippet disclosure/heuristic limitations; shell injection through unvalidated GCP deployment parameters and public/broad IAM deployment defaults; destructive rollback command generation, misleading auto_execute metadata, and unvalidated migration-plan values.",
       "Batch 05 was static inspection only. No scripts, generated Bash/SQL/Terraform, cloud CLI, cloud account, database, external service, or tenant was accessed; no dependencies were installed and no original skill source was modified.",
       "Batch 06 reviewed four additional complete source files: Terraform scaffolder, Azure Bicep generator, Vault configuration generator, and migration planner. It recorded six findings (2 high, 4 medium): Terraform scaffolder false-success with no analysis; generated Azure Function settings containing Storage and Service Bus shared keys; hard-coded Synapse password placeholder; unvalidated input interpolated into Vault HCL/CLI commands; migration spec validation limited to required-key presence; and generic rollback prose presented without restore-point or rehearsal evidence.",
-      "Batch 06 was static inspection only. No scripts, Bicep/Terraform templates, Vault/Azure CLI, cloud accounts, databases, external services, or tenants were executed or accessed; no dependencies were installed and no original skill source was modified."
+      "Batch 06 was static inspection only. No scripts, Bicep/Terraform templates, Vault/Azure CLI, cloud accounts, databases, external services, or tenants were executed or accessed; no dependencies were installed and no original skill source was modified.",
+      "Batch 07 reviewed four additional complete source files: Terraform security scanner, Terraform module analyzer, Oracle DB PowerShell installer, and AWS serverless stack generator. It recorded eight findings (4 high, 4 medium): secret values emitted in scanner reports; incomplete/non-recursive Terraform parsing; misleading backend checks for child modules; unpinned upstream installer content copied over the active skill tree; unvalidated template interpolation; wildcard CORS/method defaults; optional MFA/password baseline; and an end-of-life Node.js 18 runtime in generated Lambda templates.",
+      "Batch 07 was static inspection only. No Python or PowerShell scripts, Terraform, CloudFormation, CDK, cloud CLI, database, external service or tenant was executed or accessed; no dependencies were installed and no original skill source was modified."
     ],
-    "source_review_batches": 6,
-    "focused_source_files_reviewed": 31,
-    "findings_recorded": 44,
+    "source_review_batches": 7,
+    "focused_source_files_reviewed": 35,
+    "findings_recorded": 52,
     "finding_severity_counts": {
-      "high": 14,
-      "medium": 27,
+      "high": 18,
+      "medium": 31,
       "low": 3
     },
-    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-06.json",
+    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-07.json",
     "provenance_metadata_documents_inspected": 10,
     "license_files_inspected": 4,
     "license_matrix_findings": 5,
