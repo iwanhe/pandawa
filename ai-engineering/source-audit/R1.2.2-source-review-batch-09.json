@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review": {
+    "audit": "R1.2.2",
+    "batch": 9,
+    "reviewed_at": "2026-12-11",
+    "scope": "Oracle APEX, SQLcl MCP, Oracle destructive-operation controls",
+    "method": "Complete static read of one unique shell implementation plus focused skill/reference/evaluation documents. Duplicate copies were matched by Git blob SHA. Findings are static-analysis observations; no scripts, SQL, MCP servers, databases, or tenants were executed or accessed."
+  },
+  "files": [
+    {
+      "path": "skills/apex/tools/validate_export.sh",
+      "blob_sha": "777a0e4f5093a34956ed08fdbcb769ce065e8bae",
+      "type": "shell",
+      "lines": -1,
+      "reviewed": "complete unique implementation"
+    },
+    {
+      "path": "skills/apex-component-modifier/tools/validate_export.sh",
+      "blob_sha": "777a0e4f5093a34956ed08fdbcb769ce065e8bae",
+      "type": "shell",
+      "reviewed": "duplicate of the same implementation; no additional unique source counted"
+    },
+    {
+      "path": "skills/_backup_apex_20260331_173517/.claude/skills/apex/tools/validate_export.sh",
+      "blob_sha": "777a0e4f5093a34956ed08fdbcb769ce065e8bae",
+      "type": "shell",
+      "reviewed": "duplicate of the same implementation; backup preserved"
+    },
+    {
+      "path": "skills/apex/SKILL.md",
+      "blob_sha": "3e28ee30e48981d8504b7b770cac9750df9ed7db",
+      "type": "skill-control-document",
+      "reviewed": "workflow, execution and import instructions"
+    },
+    {
+      "path": "skills/apex-component-modifier/SKILL.md",
+      "blob_sha": "e3cee4c8e3a8fa64bed0b5e900223c81852a974a",
+      "type": "skill-control-document",
+      "reviewed": "workflow, execution and import instructions"
+    },
+    {
+      "path": "skills/apex-component-modifier/evals/evals.json",
+      "blob_sha": "7623ed24520dbc23034664229117da26aa68856d",
+      "type": "evaluation-config",
+      "reviewed": "expected actions for APEX skill prompts"
+    },
+    {
+      "path": "skills/sqlcl/SKILL.md",
+      "blob_sha": "b5e2ac3b0453344e84835439a4256771c3c19339",
+      "type": "skill-control-document",
+      "reviewed": "MCP tool capabilities and execution workflow"
+    },
+    {
+      "path": "skills/sqlcl/references/mcp_tools.md",
+      "blob_sha": "eb04bcdf0bccbb32b86e0ea91429e4f5a6379e13",
+      "type": "reference-document",
+      "reviewed": "SQLcl MCP tools and restriction levels"
+    },
+    {
+      "path": "skills/sqlcl/references/sql_plsql.md",
+      "blob_sha": "4b9fdcf4a4e28f70c48708ce6a700041b3290b31",
+      "type": "reference-document",
+      "reviewed": "DML, DDL, PL/SQL examples and transaction patterns"
+    },
+    {
+      "path": "skills/sqlcl/references/apex_commands.md",
+      "blob_sha": "95bae8e7fdd430942583dc6532bbaa3f618dea67",
+      "type": "reference-document",
+      "reviewed": "APEX export/import and restriction-level guidance"
+    },
+    {
+      "path": "skills/oracle-db/agent/destructive-op-guards.md",
+      "blob_sha": "30afe735a1f4f43b5637f1e10f3c8a2305e6947e",
+      "type": "safety-guidance",
+      "reviewed": "DROP, TRUNCATE and DELETE pre-flight controls"
+    },
+    {
+      "path": "skills/oracle-db/agent/safe-dml-patterns.md",
+      "blob_sha": "8c070776e83e4a437a7239730d99957994b7a2f0",
+      "type": "safety-guidance",
+      "reviewed": "DML confirmation, savepoint and transaction examples"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-060",
+      "severity": "medium",
+      "area": "shell-validator-control-flow",
+      "file": "skills/apex/tools/validate_export.sh",
+      "finding": "The script enables `set -e` but increments warning/error counters with post-increment arithmetic (`((warnings++))`, `((errors++))`). In Bash, the first post-increment evaluates to the old value 0 and returns status 1; with errexit enabled this can terminate the validator at the first warning or error. A warning can therefore abort the remaining checks and suppress the summary.",
+      "impact": "Validation becomes incomplete and warning-only cases may fail the job unexpectedly; the user receives no complete report.",
+      "recommendation": "Use `((warnings += 1))` / `((errors += 1))` or assignment forms that return success; explicitly test warning-only, one-error, multiple-error and missing-file cases under the supported Bash versions."
+    },
+    {
+      "id": "SRC-061",
+      "severity": "medium",
+      "area": "shell-validator-pattern",
+      "file": "skills/apex/tools/validate_export.sh",
+      "finding": "The `wwv_flow_string.join` checks pass `wwv_flow_string\\\\.join` to basic grep. The doubled backslash makes the pattern look for a literal backslash followed by a wildcard character rather than the literal dot in the function name; the check can silently report zero matches and skip validation of join-call syntax.",
+      "impact": "Malformed `wwv_flow_string.join` calls may not be examined even when present.",
+      "recommendation": "Use a correctly escaped BRE/ERE or fixed-string search, and add positive/negative fixtures that prove the check detects both valid and malformed calls."
+    },
+    {
+      "id": "SRC-062",
+      "severity": "medium",
+      "area": "shell-validator-portability",
+      "file": "skills/apex/tools/validate_export.sh",
+      "finding": "ID extraction depends on GNU grep's `-P` PCRE option. The pipelines suppress errors with `|| true`, so on platforms whose grep lacks `-P` (for example the default BSD grep on macOS), component-ID and cross-reference checks can be skipped without a clear unsupported-tool failure.",
+      "impact": "The validator may appear to complete while omitting uniqueness and reference checks on supported developer/CI environments.",
+      "recommendation": "Replace `grep -P` with portable awk/perl/Python parsing or declare and preflight an explicit GNU grep dependency; report skipped checks as NOT_CHECKED rather than PASS."
+    },
+    {
+      "id": "SRC-063",
+      "severity": "medium",
+      "area": "shell-validator-parser-coverage",
+      "file": "skills/apex/tools/validate_export.sh",
+      "finding": "The begin/end balance check counts only lines exactly equal to lowercase `begin` and `end;`. It does not parse PL/SQL lexical structure, indentation, comments, strings, nested blocks, or other valid formatting, yet reports a PASS based on simple line counts.",
+      "impact": "The check is not a reliable PL/SQL syntax or block-balance validator and can provide false confidence for APEX export files.",
+      "recommendation": "Label it as a narrow heuristic or replace it with a tokenizer/parser-aware check and Oracle-side compile/import validation in an isolated disposable APEX environment."
+    },
+    {
+      "id": "SRC-064",
+      "severity": "high",
+      "area": "database-write-approval-boundary",
+      "file": "skills/sqlcl/references/mcp_tools.md",
+      "finding": "The documented SQLcl MCP `run-sql` accepts INSERT/UPDATE/DELETE/MERGE, DDL and arbitrary PL/SQL blocks. The same reference table shows restriction level `-R 4` still permits DML/DDL and queries; the SQLcl skill workflow does not impose a mandatory approval checkpoint before write-capable calls. The APEX component-modifier workflow directs DB changes and imports through SQLcl, and its evaluation cases expect export/patch/import as the action sequence without an explicit approval state.",
+      "impact": "Calling the MCP tool can mutate database schema/data despite the default being described as the most restrictive level; model instructions alone are not an enforceable approval barrier.",
+      "recommendation": "Use a read-only connection/profile for discovery; separate write-capable tools/credentials; require explicit human approval bound to a reviewed SQL/import artifact, target DB/schema and change window; add environment allowlists, row-count/DDL risk checks and auditable approval evidence. Do not treat `-R 4` as a DML/DDL deny policy."
+    },
+    {
+      "id": "SRC-065",
+      "severity": "high",
+      "area": "destructive-operation-confirmation",
+      "file": "skills/oracle-db/agent/destructive-op-guards.md",
+      "finding": "The example under `Pre-Flight Checks Before DELETE Without WHERE` prints that a row count 'will be deleted' and says 'Confirm before proceeding', but the same PL/SQL block immediately executes `DELETE ... WHERE 1=1` and `COMMIT`. No pause, external confirmation input, or second execution step exists; the prose describes a confirmation gate that the code does not implement.",
+      "impact": "An agent copying the example can delete every row and commit immediately after displaying the count, without obtaining confirmation.",
+      "recommendation": "Split the workflow into two distinct phases: read-only count/report, then a separately invoked write action only after an explicit user approval token/approval record; never place the destructive DELETE and COMMIT in the preflight example."
+    },
+    {
+      "id": "SRC-066",
+      "severity": "medium",
+      "area": "transaction-boundary-guidance",
+      "file": "skills/sqlcl/references/sql_plsql.md",
+      "finding": "Illustrative stored-program examples include unconditional COMMIT inside `update_salary` and `purge_old_logs`. Embedding transaction completion inside reusable business procedures prevents callers from composing atomic work with other operations and can commit unrelated work in the caller's session.",
+      "impact": "Generated or copied application PL/SQL may create hidden transaction boundaries and make rollback/compensation impossible at the intended workflow level.",
+      "recommendation": "Keep COMMIT/ROLLBACK at the orchestration or service boundary by default; clearly mark autonomous/batch procedures that intentionally own transactions and explain their effects."
+    }
+  ],
+  "summary": {
+    "unique_source_implementations_reviewed": 1,
+    "duplicate_source_paths": 2,
+    "control_and_reference_documents_reviewed": 9,
+    "findings": 7,
+    "severity_counts": {
+      "high": 2,
+      "medium": 5,
+      "low": 0
+    },
+    "execution_performed": false,
+    "dependencies_installed": false,
+    "external_access": false,
+    "production_or_test_database_access": false,
+    "original_skill_files_modified": false,
+    "promotion_eligible": 0
+  },
+  "constraints": {
+    "scripts_executed": false,
+    "sql_executed": false,
+    "mcp_servers_started": false,
+    "credentials_used": false,
+    "database_or_tenant_accessed": false,
+    "original_skill_files_modified": false,
+    "original_skill_files_deleted": false,
+    "original_skill_files_moved": false,
+    "original_skill_files_renamed": false,
+    "archives_extracted": false
+  }
+}
