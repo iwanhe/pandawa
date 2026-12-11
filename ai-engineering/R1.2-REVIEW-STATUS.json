@@ -79,7 +79,7 @@
     },
     "provenance_reviewed": 10,
     "license_reviewed": 4,
-    "source_reviewed": 27,
+    "source_reviewed": 31,
     "dependency_reviewed": 0,
     "promotion_eligible": 0,
     "notes": [
@@ -96,17 +96,19 @@
       "Batch 04 reviewed four additional complete source files: env secrets auditor, senior DevOps deployment manager scaffold, SQL schema explorer, and multi-ecosystem dependency scanner. It recorded eight findings (2 high, 5 medium, 1 low): plaintext secret snippets in reports, symlink escape from scan root, SQL injection in generated introspection SQL, incomplete/stale embedded vulnerability data, unsafe version-range evaluation, loss of npm scope identity, parser/coverage gaps and an unused quick-scan flag, plus misleading deployment scaffold success.",
       "Batch 04 was static inspection only; generated SQL was not run, no dependencies were installed, no external vulnerability feeds or databases were accessed, and no repository secrets were read.",
       "Batch 05 reviewed four additional complete source files: cloud posture checker, regex-based vulnerability scanner, GCP deployment script generator, and migration rollback runbook generator. It recorded nine findings (4 high, 5 medium): incomplete IAM policy semantics and misleading Azure/GCP coverage; symlink escape and raw source-snippet disclosure/heuristic limitations; shell injection through unvalidated GCP deployment parameters and public/broad IAM deployment defaults; destructive rollback command generation, misleading auto_execute metadata, and unvalidated migration-plan values.",
-      "Batch 05 was static inspection only. No scripts, generated Bash/SQL/Terraform, cloud CLI, cloud account, database, external service, or tenant was accessed; no dependencies were installed and no original skill source was modified."
+      "Batch 05 was static inspection only. No scripts, generated Bash/SQL/Terraform, cloud CLI, cloud account, database, external service, or tenant was accessed; no dependencies were installed and no original skill source was modified.",
+      "Batch 06 reviewed four additional complete source files: Terraform scaffolder, Azure Bicep generator, Vault configuration generator, and migration planner. It recorded six findings (2 high, 4 medium): Terraform scaffolder false-success with no analysis; generated Azure Function settings containing Storage and Service Bus shared keys; hard-coded Synapse password placeholder; unvalidated input interpolated into Vault HCL/CLI commands; migration spec validation limited to required-key presence; and generic rollback prose presented without restore-point or rehearsal evidence.",
+      "Batch 06 was static inspection only. No scripts, Bicep/Terraform templates, Vault/Azure CLI, cloud accounts, databases, external services, or tenants were executed or accessed; no dependencies were installed and no original skill source was modified."
     ],
-    "source_review_batches": 5,
-    "focused_source_files_reviewed": 27,
-    "findings_recorded": 38,
+    "source_review_batches": 6,
+    "focused_source_files_reviewed": 31,
+    "findings_recorded": 44,
     "finding_severity_counts": {
-      "high": 12,
-      "medium": 23,
+      "high": 14,
+      "medium": 27,
       "low": 3
     },
-    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-05.json",
+    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-06.json",
     "provenance_metadata_documents_inspected": 10,
     "license_files_inspected": 4,
     "license_matrix_findings": 5,
