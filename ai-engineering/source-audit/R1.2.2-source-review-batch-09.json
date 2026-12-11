@@ -14,7 +14,7 @@
       "path": "skills/apex/tools/validate_export.sh",
       "blob_sha": "777a0e4f5093a34956ed08fdbcb769ce065e8bae",
       "type": "shell",
-      "lines": -1,
+      "lines": 107,
       "reviewed": "complete unique implementation"
     },
     {
