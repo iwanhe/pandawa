@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review": "R1.2.2",
+  "batch": 8,
+  "reviewed_at": "2026-12-11",
+  "method": "Static inspection of four complete source files fetched from the verified branch. No code, SQL, Node.js, generated output, package installation, database, or external service was executed or accessed.",
+  "files": [
+    {
+      "path": "skills/engineering-team/senior-backend/scripts/api_scaffolder.py",
+      "blob_sha": "2207861508c28aab5c1911b045d2184551ce2a37",
+      "lines": 646,
+      "findings": [
+        "SRC-053",
+        "SRC-054"
+      ]
+    },
+    {
+      "path": "skills/engineering/sql-database-assistant/scripts/migration_generator.py",
+      "blob_sha": "6a232d6418ac4a49ab720a1aae988e1248ab7fa8",
+      "lines": 443,
+      "findings": [
+        "SRC-055",
+        "SRC-056"
+      ]
+    },
+    {
+      "path": "skills/engineering/tc-tracker/scripts/tc_create.py",
+      "blob_sha": "c275cf8080612d61201738eba3ad5088b66b7525",
+      "lines": 278,
+      "findings": [
+        "SRC-057",
+        "SRC-058"
+      ]
+    },
+    {
+      "path": "skills/engineering-team/epic-design/scripts/validate-layers.js",
+      "blob_sha": "4e69c49d49fd787aeafdd7d75a34145d90c49774",
+      "lines": 166,
+      "findings": [
+        "SRC-059"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-053",
+      "severity": "high",
+      "file": "skills/engineering-team/senior-backend/scripts/api_scaffolder.py",
+      "area": "Code generation and untrusted OpenAPI input",
+      "title": "OpenAPI specification values are interpolated into generated TypeScript and JavaScript string/code contexts without safe serialization",
+      "evidence": "Schema names and property names are emitted directly as TypeScript identifiers/object keys; enum values are wrapped in single-quoted literals without escaping; operationId, tag, summary and path values are interpolated into generated source, route strings, comments and import names. The input spec is user-supplied and no comprehensive OpenAPI schema/identifier validation is performed before generation.",
+      "impact": "A crafted or malformed OpenAPI document can produce syntactically invalid generated code or inject unintended source statements into generated files when developers compile or run them.",
+      "recommendation": "Validate OpenAPI documents against a supported version/schema, constrain identifiers, serialize all string literals using context-aware escaping, emit AST-based code or safe templates, sanitize comments and paths, and add adversarial fixtures plus generated-code compile tests."
+    },
+    {
+      "id": "SRC-054",
+      "severity": "medium",
+      "file": "skills/engineering-team/senior-backend/scripts/api_scaffolder.py",
+      "area": "Framework contract and YAML parsing",
+      "title": "The CLI advertises Fastify and Koa but generated routes and middleware are hard-coded to Express; fallback YAML parser silently supports only a narrow subset",
+      "evidence": "SUPPORTED_FRAMEWORKS accepts express/fastify/koa, but route, validator and index generators emit Express imports and Router APIs regardless of selected framework. When PyYAML is unavailable, load_yaml_as_json uses a custom indentation parser that does not fully implement YAML sequences, quoting, anchors, multiline scalars or nested structures.",
+      "impact": "Users can receive a success result containing incompatible framework code or silently misparsed OpenAPI specs, with no explicit unsupported-feature warning.",
+      "recommendation": "Either implement and test framework-specific generators or reject unsupported frameworks. Require a standards-compliant safe YAML parser or fail closed when unavailable; validate parsed structure and report unsupported OpenAPI/YAML features."
+    },
+    {
+      "id": "SRC-055",
+      "severity": "high",
+      "file": "skills/engineering/sql-database-assistant/scripts/migration_generator.py",
+      "area": "SQL generation and identifier validation",
+      "title": "CREATE TABLE generation inserts unvalidated column fragments into SQL",
+      "evidence": "parse_add_table splits the free-form column list on commas. gen_add_table splits each fragment on whitespace and inserts parts[0] directly as a column identifier, while table identifiers are also interpolated into DDL. A fragment such as `name); DROP TABLE users; -- text` can cause the first token to become executable SQL syntax in generated output.",
+      "impact": "Generated migration files can contain additional destructive statements if a crafted change description is accepted and the output is executed.",
+      "recommendation": "Parse changes into a strict structured grammar, validate and dialect-quote every identifier, allow only enumerated type definitions and reject comments, separators and expressions. Add malicious-input tests and label all generated SQL as untrusted until reviewed."
+    },
+    {
+      "id": "SRC-056",
+      "severity": "medium",
+      "file": "skills/engineering/sql-database-assistant/scripts/migration_generator.py",
+      "area": "Rollback correctness and operational safety",
+      "title": "Rollback DDL is presented despite being knowingly lossy or non-equivalent",
+      "evidence": "DROP TABLE rollback recreates only an id column; DROP COLUMN rollback restores the column as TEXT; type-change rollback assumes TEXT/NVARCHAR(MAX), not the original type; Alembic formatter embeds generated SQL in op.execute and emits no separate rollback file.",
+      "impact": "Operators may mistake placeholder rollback scripts for recoverable migrations and lose schema/data semantics during rollback. The CLI does not require an explicit acknowledgement of destructive operations.",
+      "recommendation": "Mark irreversible operations as non-reversible by default, require original schema metadata to generate rollback, surface an explicit destructive-operation gate and provide a review checklist. Do not label placeholder DDL as a valid rollback."
+    },
+    {
+      "id": "SRC-057",
+      "severity": "medium",
+      "file": "skills/engineering/tc-tracker/scripts/tc_create.py",
+      "area": "Concurrent registry updates",
+      "title": "Sequential TC ID allocation and registry update are not concurrency-safe",
+      "evidence": "The script reads next_tc_number, derives a record directory and writes a new record before appending to the registry. There is no lock, compare-and-swap, transaction or atomic registry update spanning ID allocation and record creation.",
+      "impact": "Concurrent invocations can allocate the same TC ID, race on the same directory, lose registry updates or leave orphaned record/evidence directories if a later registry write fails.",
+      "recommendation": "Serialize creation with an OS-level lock or use a transactional store; allocate IDs atomically, write staged records and commit registry plus record as one recoverable operation. Add concurrent-process and failure-injection tests."
+    },
+    {
+      "id": "SRC-058",
+      "severity": "medium",
+      "file": "skills/engineering/tc-tracker/scripts/tc_create.py",
+      "area": "Filesystem path integrity and failure recovery",
+      "title": "Record creation is only partially atomic and cleanup/recovery is not implemented",
+      "evidence": "record_dir and evidence directories are created and the record is written before the registry is updated. If registry write fails, the function returns an error but leaves created directories/files behind. The root is resolved, but no explicit policy checks whether docs/TC or its records/evidence descendants are symlinks escaping the project root.",
+      "impact": "A failed creation can leave orphaned records and subsequent retries may fail because the target directory already exists; a symlinked project subtree can redirect writes outside the intended project root.",
+      "recommendation": "Resolve and enforce canonical containment for all write targets, reject unexpected symlink components, stage writes under a temporary directory, commit with atomic rename and clean up or reconcile on failure."
+    },
+    {
+      "id": "SRC-059",
+      "severity": "medium",
+      "file": "skills/engineering-team/epic-design/scripts/validate-layers.js",
+      "area": "Accessibility validation reliability",
+      "title": "Validator reports accessibility checks as passed using weak global string/regex heuristics",
+      "evidence": "Decorative accessibility passes when any one aria-hidden=true occurs, regardless of the number or identity of decorative elements. Reduced-motion passes if a linked CSS filename appears, without inspecting its contents. Image alt checking only searches literal img tags and alt= text; skip link, main landmark and language checks are substring checks.",
+      "impact": "A passing report can create false confidence while individual decorative elements, images, linked stylesheets or semantic landmarks remain inaccessible.",
+      "recommendation": "Parse HTML into a DOM, inspect linked CSS files and verify each relevant element against explicit rules. Distinguish pass/fail/not-checked and report coverage; include fixtures for malformed markup and partial compliance."
+    }
+  ],
+  "summary": {
+    "files_reviewed": 4,
+    "findings": 7,
+    "severity_counts": {
+      "high": 2,
+      "medium": 5,
+      "low": 0
+    },
+    "execution_performed": false,
+    "external_access": false,
+    "original_skill_files_modified": false
+  }
+}
