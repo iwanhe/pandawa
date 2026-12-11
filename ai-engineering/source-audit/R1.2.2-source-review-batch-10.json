@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review": {
+    "audit": "R1.2.2",
+    "batch": 10,
+    "reviewed_at": "2026-12-12",
+    "scope": "Integration security: Oracle ORDS OAuth2/JWT/CORS/network controls, SQLcl MCP least privilege, MCP manifest validation, OpenAPI-to-MCP generation, and Vault policy/auth configuration generation.",
+    "method": "Static review of complete selected source files and focused security/reference documents. Findings describe code or instructions as present; generated commands/configuration were not executed. No live endpoints, credentials, tenants, databases or Vault instances were accessed."
+  },
+  "files": [
+    {
+      "path": "skills/engineering/mcp-server-builder/scripts/mcp_validator.py",
+      "blob_sha": "ef503986261aaeb707596ccb0e4c06e8131c4d43",
+      "type": "python",
+      "lines": 187,
+      "reviewed": "complete"
+    },
+    {
+      "path": "skills/engineering/mcp-server-builder/scripts/openapi_to_mcp.py",
+      "blob_sha": "103045a46152a20a6fa06c96ed8051c04c5b2861",
+      "type": "python",
+      "lines": 285,
+      "reviewed": "complete"
+    },
+    {
+      "path": "skills/engineering/secrets-vault-manager/scripts/vault_config_generator.py",
+      "blob_sha": "97abfc2195f8da9a444cf997b6b4a3b354332f47",
+      "type": "python",
+      "lines": 303,
+      "reviewed": "complete"
+    },
+    {
+      "path": "skills/oracle-db/ords/ords-authentication.md",
+      "blob_sha": "666d9e8a2f663853b67fcdb9f774856ce80c9e6e",
+      "type": "security-reference",
+      "lines": 531,
+      "reviewed": "complete"
+    },
+    {
+      "path": "skills/oracle-db/ords/ords-security.md",
+      "blob_sha": "b4c19bb69a78a2fc60fb829ccd4f7b87aa7948fe",
+      "type": "security-reference",
+      "lines": 488,
+      "reviewed": "complete"
+    },
+    {
+      "path": "skills/oracle-db/sqlcl/sqlcl-mcp-server.md",
+      "blob_sha": "c74e6f3de317029e47bf8c6508849b969cca5845",
+      "type": "security-reference",
+      "lines": 324,
+      "reviewed": "complete"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-067",
+      "severity": "high",
+      "area": "sqlcl-mcp-least-privilege",
+      "file": "skills/oracle-db/sqlcl/sqlcl-mcp-server.md",
+      "finding": "The example creates a user described as a dedicated restricted read-only MCP account, grants object-level SELECT, then additionally grants `SELECT ANY DICTIONARY` for schema introspection. This is a broad system privilege that exposes dictionary metadata beyond the explicitly listed objects and is inconsistent with the least-privilege/read-only-by-scope framing.",
+      "impact": "An MCP client or compromised prompt can enumerate substantial database metadata and potentially sensitive object definitions outside the intended application schemas.",
+      "recommendation": "Remove `SELECT ANY DICTIONARY` from the default recipe. Grant only required dictionary views or narrowly scoped catalog access, preferably through curated views; document optional dictionary grants separately with impact, owner approval and a per-environment review."
+    },
+    {
+      "id": "SRC-068",
+      "severity": "high",
+      "area": "vault-policy-and-command-injection",
+      "file": "skills/engineering/secrets-vault-manager/scripts/vault_config_generator.py",
+      "finding": "Untrusted `app_name` and `environment` values are interpolated directly into HCL path strings and policy text; `app_name`, `policy_name`, and Kubernetes `namespace` are also interpolated into generated `vault write` command strings without HCL escaping, shell quoting or restrictive validation. The generated output can therefore be altered by quotes/newlines or shell metacharacters when copied into a Vault CLI/shell workflow.",
+      "impact": "A crafted input can broaden or alter generated Vault policy stanzas or change the effect of generated auth configuration commands, potentially granting unintended secret access or executing unintended shell commands if operators run the output.",
+      "recommendation": "Validate app/environment/namespace against strict allowlists and length limits; use a real HCL serializer and structured argv output instead of shell command strings; escape comments and all string literals; mark output as untrusted until parsed by Vault policy tooling and reviewed. Add adversarial quote/newline/metacharacter tests."
+    },
+    {
+      "id": "SRC-069",
+      "severity": "medium",
+      "area": "oauth-client-secret-disclosure",
+      "file": "skills/oracle-db/ords/ords-authentication.md",
+      "finding": "The OAuth client creation example prints the generated client secret using `DBMS_OUTPUT.PUT_LINE`, and the token example passes client ID/secret through curl's `-u` argument. DBMS_OUTPUT is commonly captured in SQLcl/IDE transcripts and CI logs; command-line arguments may be visible to local process inspection or shell history depending on invocation.",
+      "impact": "A one-time client secret can be copied into logs, terminal transcripts or process metadata, undermining the intended secret-handling guidance.",
+      "recommendation": "Return the secret through a controlled one-time secret handoff to an approved vault/secret manager, redact command transcripts, and obtain credentials through a protected prompt or stdin-based mechanism rather than literal command arguments. Explicitly warn against committing or logging outputs."
+    },
+    {
+      "id": "SRC-070",
+      "severity": "medium",
+      "area": "sql-injection-security-claim",
+      "file": "skills/oracle-db/ords/ords-security.md",
+      "finding": "The guide states that ORDS 'never concatenates user-supplied values into SQL strings' and that all request parameters are bound. This is an overbroad guarantee: ORDS handler SQL/PLSQL authored by application developers can concatenate request values into dynamic SQL, as the same guide's later unsafe examples acknowledge.",
+      "impact": "Readers may infer that ORDS automatically makes custom handlers safe and overlook injection risks in PL/SQL handlers, dynamic predicates, identifiers and custom code.",
+      "recommendation": "Qualify the statement: ORDS binds supported handler parameters when used as bind variables; developers remain responsible for custom PL/SQL/dynamic SQL. Keep bind-variable examples, strict identifier allowlists and DBMS_ASSERT guidance adjacent to every dynamic SQL example."
+    },
+    {
+      "id": "SRC-071",
+      "severity": "medium",
+      "area": "cors-security-accuracy",
+      "file": "skills/oracle-db/ords/ords-security.md",
+      "finding": "The guide says wildcard CORS allows any origin to send credentials and implies that wildcard CORS on an authenticated endpoint negates OAuth token security. Browsers do not permit credentialed CORS responses with `Access-Control-Allow-Origin: *`; wildcard still broadens access for non-credentialed cross-origin reads, but it does not itself bypass OAuth bearer-token validation.",
+      "impact": "The explanation conflates browser credential mode, bearer-token headers and API authentication, which can lead to incorrect threat assessments and ineffective compensating controls.",
+      "recommendation": "Explain CORS precisely: it controls browser JavaScript access to cross-origin responses, not server-side authorization; wildcard origins cannot be combined with credentialed browser requests. Keep explicit origin allowlists for private browser apps and independently enforce OAuth scopes/roles on protected endpoints."
+    },
+    {
+      "id": "SRC-072",
+      "severity": "medium",
+      "area": "ip-allowlist-example-correctness",
+      "file": "skills/oracle-db/ords/ords-security.md",
+      "finding": "The PL/SQL request-validation example uses `IF l_remote_addr IN (SELECT ip_address FROM security.blocked_ips ...) THEN`. A SQL subquery cannot be placed directly in this PL/SQL conditional expression in the shown form; the sample needs a SELECT INTO/EXISTS query or a collection lookup.",
+      "impact": "The advertised IP-blocking function is likely to fail compilation and the documented network control cannot be deployed as written.",
+      "recommendation": "Rewrite using `SELECT COUNT(*) INTO ...` or a cursor/EXISTS query in valid PL/SQL; define behavior for NULL/untrusted proxy headers, IPv4/IPv6 normalization and trusted reverse-proxy forwarding. Compile-test against the documented Oracle/ORDS versions in a disposable environment."
+    },
+    {
+      "id": "SRC-073",
+      "severity": "medium",
+      "area": "generated-mcp-typescript-injection",
+      "file": "skills/engineering/mcp-server-builder/scripts/openapi_to_mcp.py",
+      "finding": "The TypeScript scaffold interpolates `server_name`, tool names and OpenAPI descriptions directly into single-quoted TypeScript string literals. OpenAPI documents are external input and may contain quotes, backslashes, newlines or crafted source fragments; generated TypeScript can become invalid or execute unintended code if built and run.",
+      "impact": "An untrusted or compromised OpenAPI document can poison generated MCP server source, potentially introducing code execution at build/runtime after the scaffold is adopted.",
+      "recommendation": "Use JSON.stringify-compatible literal serialization for every TypeScript string, validate identifiers separately, preserve untrusted descriptions as data, and add adversarial OpenAPI fixtures followed by compiler/static-analysis checks before generated code is accepted."
+    }
+  ],
+  "summary": {
+    "files_reviewed": 6,
+    "source_implementations_reviewed": 3,
+    "findings": 7,
+    "severity_counts": {
+      "high": 2,
+      "medium": 5,
+      "low": 0
+    },
+    "execution_performed": false,
+    "dependencies_installed": false,
+    "external_access": false,
+    "database_or_tenant_access": false,
+    "vault_access": false,
+    "original_skill_files_modified": false,
+    "promotion_eligible": 0
+  },
+  "constraints": {
+    "scripts_executed": false,
+    "generated_commands_executed": false,
+    "sql_or_plsql_executed": false,
+    "mcp_servers_started": false,
+    "credentials_used": false,
+    "external_services_accessed": false,
+    "original_skill_files_modified": false,
+    "original_skill_files_deleted": false,
+    "original_skill_files_moved": false,
+    "original_skill_files_renamed": false
+  }
+}
