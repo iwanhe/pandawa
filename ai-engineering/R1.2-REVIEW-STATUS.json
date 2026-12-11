@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "repository": "iwanhe/pandawa",
   "branch": "ai-native/pandawa-engineering-foundation",
-  "generated_at": "2026-12-10",
+  "generated_at": "2026-12-11",
   "scope": {
     "active_skill_markdown": 241,
     "reviewed_focused": 15,
@@ -79,7 +79,7 @@
     },
     "provenance_reviewed": 10,
     "license_reviewed": 4,
-    "source_reviewed": 39,
+    "source_reviewed": 40,
     "dependency_reviewed": 0,
     "promotion_eligible": 0,
     "notes": [
@@ -102,17 +102,20 @@
       "Batch 07 reviewed four additional complete source files: Terraform security scanner, Terraform module analyzer, Oracle DB PowerShell installer, and AWS serverless stack generator. It recorded eight findings (4 high, 4 medium): secret values emitted in scanner reports; incomplete/non-recursive Terraform parsing; misleading backend checks for child modules; unpinned upstream installer content copied over the active skill tree; unvalidated template interpolation; wildcard CORS/method defaults; optional MFA/password baseline; and an end-of-life Node.js 18 runtime in generated Lambda templates.",
       "Batch 07 was static inspection only. No Python or PowerShell scripts, Terraform, CloudFormation, CDK, cloud CLI, database, external service or tenant was executed or accessed; no dependencies were installed and no original skill source was modified.",
       "Batch 08 reviewed four additional complete source files: API scaffolder, SQL migration generator, technical-change record creator, and HTML layer validator. It recorded seven findings (2 high, 5 medium): unsafe OpenAPI-to-source interpolation; unsupported advertised frameworks and incomplete fallback YAML parsing; unvalidated SQL column fragments in CREATE TABLE generation; lossy rollback DDL; race conditions in sequential change-ID allocation; partial filesystem writes/symlink containment concerns; and false-positive accessibility validation based on weak heuristics.",
-      "Batch 08 was static inspection only. No Python, JavaScript, SQL or generated artifacts were executed; no packages installed, databases or external services accessed, and no original skill source modified."
+      "Batch 08 was static inspection only. No Python, JavaScript, SQL or generated artifacts were executed; no packages installed, databases or external services accessed, and no original skill source modified.",
+      "Batch 09 reviewed one unique APEX shell validator implementation (three identical repository paths were matched by Git blob SHA) plus nine Oracle APEX/SQLcl/DB safety control and reference documents. It recorded seven findings (2 high, 5 medium): validator early termination under set -e/post-increment, broken join-pattern matching, nonportable grep -P checks silently skipped, heuristic PL/SQL block counting, SQLcl MCP DML/DDL availability under -R 4 without an enforceable approval gate, a destructive DELETE example that commits without actually waiting for confirmation, and hidden COMMITs inside reusable PL/SQL examples.",
+      "Batch 09 was static review only. No shell, SQL, PL/SQL, MCP server, database, tenant or external service was executed or accessed; no dependencies were installed and no original skill source was modified.",
+      "Severity totals through Batch 09 were reconciled by counting each finding's severity in the eight prior batch evidence files before adding Batch 09: 22 high, 41 medium, 3 low (66 total)."
     ],
-    "source_review_batches": 8,
-    "focused_source_files_reviewed": 39,
-    "findings_recorded": 59,
+    "source_review_batches": 9,
+    "focused_source_files_reviewed": 40,
+    "findings_recorded": 66,
     "finding_severity_counts": {
-      "high": 20,
-      "medium": 36,
+      "high": 22,
+      "medium": 41,
       "low": 3
     },
-    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-08.json",
+    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-09.json",
     "provenance_metadata_documents_inspected": 10,
     "license_files_inspected": 4,
     "license_matrix_findings": 5,
