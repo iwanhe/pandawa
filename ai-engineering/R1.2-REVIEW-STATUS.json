@@ -16,7 +16,7 @@
   "evidence": {
     "baseline_inventory": "ai-engineering/SKILL-INVENTORY.json",
     "baseline_commit": "068a6f44b9db795f1864c4bb8de64d36a3b47939",
-    "branch_head": "63947abdb75dcdb4969664b40a7bbd0e70dfdeb8"
+    "branch_head": "718fcd4756b242b7c3893c049b781148b9817749"
   },
   "verified": [
     "Git tree is complete and includes 241 active SKILL.md paths and 2 backup SKILL.md paths.",
@@ -80,7 +80,7 @@
     "provenance_reviewed": 10,
     "license_reviewed": 4,
     "source_reviewed": 43,
-    "dependency_reviewed": 0,
+    "dependency_reviewed": 17,
     "promotion_eligible": 0,
     "notes": [
       "Inventory is path/hash metadata only; archives were not extracted and scripts were not executed.",
@@ -108,14 +108,16 @@
       "Severity totals through Batch 09 were reconciled by counting each finding's severity in the eight prior batch evidence files before adding Batch 09: 22 high, 41 medium, 3 low (66 total).",
       "Batch 10 reviewed three complete integration/security source implementations (MCP manifest validator, OpenAPI-to-MCP generator, Vault policy/auth config generator) and three complete Oracle security reference documents (ORDS authentication, ORDS security, SQLcl MCP). Seven findings recorded (2 high, 5 medium): excessive SELECT ANY DICTIONARY on a purported restricted MCP reader, unescaped input in generated Vault HCL/shell commands, OAuth client-secret disclosure in DBMS_OUTPUT/curl args, overbroad ORDS SQL-binding guarantee, inaccurate wildcard CORS explanation, invalid PL/SQL IP blocklist example, and unsafe TypeScript string interpolation in generated MCP scaffold.",
       "Batch 10 static review only. No scripts or generated commands were executed, no SQL/PLSQL/MCP servers started, no credentials used, no database/Vault/tenant/external service accessed, and no original skill files modified.",
-      "Cumulative source-review totals after Batch 10: 43 source implementations reviewed across 10 batches; 73 findings (24 high, 46 medium, 3 low)."
+      "Cumulative source-review totals after Batch 10: 43 source implementations reviewed across 10 batches; 73 findings (24 high, 46 medium, 3 low).",
+      "Batch 11 reviewed 8 npm manifests, 6 npm lockfiles and 3 GitHub Actions workflows (17 files). It recorded three medium findings: JS/TS package manifest-lockfile drift including decimal.js being classified as production in the manifest but development in the lockfile; missing lockfiles and broad dependency ranges in BrowserStack/TestRail MCP integrations; and mutable major-version GitHub Actions tags rather than immutable commit SHA pins.",
+      "Batch 11 static-only review: all six inspected npm lockfiles use lockfileVersion 3, have integrity metadata for registry tarballs, and showed no Git or non-registry resolved dependencies in the parsed entries. No vulnerability feed, package manager, npm audit, install, workflow, build, SBOM or provenance verification was run. Promotion remains blocked."
     ],
     "source_review_batches": 10,
     "focused_source_files_reviewed": 43,
-    "findings_recorded": 73,
+    "findings_recorded": 76,
     "finding_severity_counts": {
       "high": 24,
-      "medium": 46,
+      "medium": 49,
       "low": 3
     },
     "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-10.json",
@@ -129,6 +131,8 @@
       "backup_skill_md": 2,
       "standalone_skill_md": 1
     },
-    "latest_provenance_license_review": "ai-engineering/provenance-license/R1.2.2-provenance-license-batch-01.json"
+    "latest_provenance_license_review": "ai-engineering/provenance-license/R1.2.2-provenance-license-batch-01.json",
+    "dependency_review_batches": 1,
+    "latest_dependency_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-11.json"
   }
 }
