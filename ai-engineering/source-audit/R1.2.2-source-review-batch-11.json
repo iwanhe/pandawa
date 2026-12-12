@@ -182,7 +182,7 @@
   ],
   "summary": {
     "files_reviewed": 17,
-    "npm_manifests_reviewed": 7,
+    "npm_manifests_reviewed": 8,
     "npm_lockfiles_reviewed": 6,
     "workflows_reviewed": 3,
     "source_implementations_reviewed": 0,
