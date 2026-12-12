@@ -4,6 +4,14 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Ve
 
 ## [Belum dirilis]
 
+### Diperbaiki
+- `examples/benar-app/application.yaml`: `hikari.connection-timeout` diganti dari `5s` menjadi `5000`, karena HikariCP hanya menerima milidetik dan aplikasi gagal start.
+- Enam file Java contoh dirapikan dengan `mvn spotless:apply` agar lulus pemeriksaan format.
+- `examples/README.md`: perintah per alat untuk contoh salah dipisah (ArchUnit dan SpotBugs), dan tabel temuan diganti dengan hasil nyata.
+
+### Diubah
+- Build Maven terverifikasi 12 Des 2026: `mvn verify` SUCCESS (17 uji unit, 8 uji integrasi, Checkstyle/Spotless/SpotBugs bersih); `-P contoh-salah` gagal sesuai harapan. Status menjadi Draft.
+
 ## [0.2.0] - 2026-11-12
 
 ### Ditambahkan

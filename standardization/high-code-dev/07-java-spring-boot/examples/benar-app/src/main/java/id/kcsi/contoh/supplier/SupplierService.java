@@ -15,8 +15,8 @@ import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Logika bisnis supplier (JSB-202, JSB-203). Satu transaksi untuk kunci idempotensi, data
- * supplier, dan pesan outbox (JSB-404 s.d. JSB-407).
+ * Logika bisnis supplier (JSB-202, JSB-203). Satu transaksi untuk kunci idempotensi, data supplier,
+ * dan pesan outbox (JSB-404 s.d. JSB-407).
  */
 @Service
 public class SupplierService {
@@ -110,7 +110,8 @@ public class SupplierService {
             data.kota(),
             data.batasKredit().stripTrailingZeros().toPlainString());
     try {
-      byte[] hash = MessageDigest.getInstance("SHA-256").digest(isi.getBytes(StandardCharsets.UTF_8));
+      byte[] hash =
+          MessageDigest.getInstance("SHA-256").digest(isi.getBytes(StandardCharsets.UTF_8));
       return HexFormat.of().formatHex(hash);
     } catch (NoSuchAlgorithmException galat) {
       throw new IllegalStateException("SHA-256 tidak tersedia", galat);

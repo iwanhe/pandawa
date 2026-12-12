@@ -4,8 +4,8 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 /**
- * Pesan untuk sistem lain ditulis di transaksi yang sama dengan data bisnis (JSB-406). Pengiriman ke
- * ERP dilakukan proses terpisah, tidak di dalam transaksi ini.
+ * Pesan untuk sistem lain ditulis di transaksi yang sama dengan data bisnis (JSB-406). Pengiriman
+ * ke ERP dilakukan proses terpisah, tidak di dalam transaksi ini.
  */
 @Repository
 class OutboxRepository {

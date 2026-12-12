@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Prefix ID aturan | `JSB` |
-| Status | **Draft — build belum diverifikasi** (lihat [Status Pengujian](#status-pengujian)) |
+| Status | **Draft** — build Maven terverifikasi 12 Des 2026 (lihat [Status Pengujian](#status-pengujian)) |
 | Versi | 0.2.0 |
 | Versi yang diacu | Spring Boot 4.1.2, Java 21 (25 dianjurkan untuk proyek baru), Maven 3.9, PostgreSQL 18, Testcontainers 2 |
 | File aturan | [`Standar_Java_Spring_Boot.xlsx`](Standar_Java_Spring_Boot.xlsx) — sumber utama |
@@ -31,26 +31,28 @@ Standar backend Spring Boot untuk Tim PANDAWA. Kontrak API, model error, idempot
 
 ## Status Pengujian
 
-Berbeda dengan standar 01–05 dan 08, **build Maven standar ini belum dijalankan**: akses ke Maven Central diblokir di lingkungan penyusunan, sehingga dependency dan plugin tidak dapat diunduh.
+Build Maven dijalankan pada 12 Desember 2026 dengan OpenJDK 21.0.13, Maven 3.9.11, dan Docker 29 (Testcontainers `postgres:18-alpine`).
 
-Yang sudah diperiksa:
+| Perintah | Hasil |
+|---|---|
+| `mvn verify` | **BUILD SUCCESS**: Spotless dan Checkstyle 0 pelanggaran, 17 uji unit lulus (10 uji unit + 7 aturan ArchUnit), 8 uji integrasi `SupplierApiIT` lulus, SpotBugs + FindSecBugs 0 temuan |
+| `mvn verify -P contoh-salah` | **Gagal sesuai harapan**; temuan per alat di [examples/README.md](examples/README.md#contoh-salah) |
 
-- Sintaks ke-27 file Java (contoh benar dan salah) lulus parser Java 21 (`java-parser` dari prettier-plugin-java 2.11.0).
-- `pom.xml`, `checkstyle.xml`, dan `spotbugs-exclude.xml` adalah XML yang valid.
-- Nama API yang paling berisiko dicocokkan dengan dokumentasi: bean `JsonMapper` Jackson 3, starter `spring-boot-starter-flyway`, artifact Testcontainers 2 (`testcontainers-postgresql`, kelas `org.testcontainers.postgresql.PostgreSQLContainer`).
-- Versi plugin diambil dari catatan rilis: Checkstyle 13.4.2, SpotBugs Maven Plugin 4.9.8.5, Spotless 3.6.0, JaCoCo 0.8.15, ArchUnit 1.5.1.
+Dua perbaikan diperlukan agar build pertama hijau:
 
-Yang **belum** terbukti: kompilasi, hasil Checkstyle/SpotBugs/Spotless, 10 uji unit, 8 uji integrasi, dan 7 aturan ArchUnit. Langkah verifikasi pertama:
+- Enam file Java contoh belum sesuai google-java-format; dirapikan dengan `mvn spotless:apply`.
+- `spring.datasource.hikari.connection-timeout: 5s` membuat aplikasi gagal start, karena properti HikariCP bertipe `long` (milidetik) dan tidak menerima format durasi. Diganti `5000`. Kesalahan ini hanya tertangkap oleh uji integrasi, jadi jalankan `mvn verify` dengan Docker aktif.
+
+Langkah menjalankan ulang:
 
 ```bash
 cd standardization/high-code-dev/07-java-spring-boot
 cp -r mvn.template .mvn     # sekali; Windows: xcopy mvn.template .mvn\ /E /I
-mvn spotless:apply          # format sesuai google-java-format (contoh ditulis tanpa formatter)
 mvn verify                  # butuh JDK 21+, Maven 3.9+, Docker untuk uji integrasi
 mvn verify -P contoh-salah  # HARUS gagal; lihat examples/README.md untuk melihat temuan per alat
 ```
 
-Hasil `mvn verify` (berhasil atau gagal) dicatat di bagian ini dan di CHANGELOG sebelum status dinaikkan.
+Tanpa Docker, `SupplierApiIT` dilewati (8 skipped) dan build tetap SUCCESS; hasil itu tidak dihitung lulus.
 
 ## Keputusan Utama
 
