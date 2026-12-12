@@ -16,7 +16,7 @@
   "evidence": {
     "baseline_inventory": "ai-engineering/SKILL-INVENTORY.json",
     "baseline_commit": "068a6f44b9db795f1864c4bb8de64d36a3b47939",
-    "branch_head": "27466417eb6edc8750c149f5544fd3c3afe9505d"
+    "branch_head": "3fd820abc8d2c65614547cfe586ef958333d4479"
   },
   "verified": [
     "Git tree is complete and includes 241 active SKILL.md paths and 2 backup SKILL.md paths.",
@@ -79,7 +79,7 @@
     },
     "provenance_reviewed": 10,
     "license_reviewed": 4,
-    "source_reviewed": 64,
+    "source_reviewed": 81,
     "dependency_reviewed": 17,
     "promotion_eligible": 0,
     "notes": [
@@ -116,17 +116,19 @@
       "Batch 13 reviewed six complete KCSI Access Vault Portal files (README, frontend API client, Oracle schema DDL, crypto package, access/authorization package, and ORDS OAuth/privilege setup). It recorded six findings (3 high, 3 medium): client_credentials app identity is not bound to caller-supplied username used for ADMIN checks; deployable crypto package contains a predictable placeholder master key and no fail-closed production guard; AES-CBC has no ciphertext authentication; OAuth client is granted the predefined SQL Developer role without demonstrated need; setup drops/recreates the OAuth client on rerun; and potentially sensitive TNS/extra_json fields are stored without application encryption.",
       "Batch 13 was static-only. No Oracle DB, ORDS, Netlify, OAuth provider, identity provider or deployment was accessed; no SQL/scripts executed and no credentials used. The shared application token exposure was already separately recorded in Batch 12 (SRC-078); this batch identifies the independent authorization flaw caused by trusting caller-supplied usernames.",
       "Batch 14 reviewed ten complete APEX export/install SQL files across Incident Tracking and Project Tracking. It recorded four findings (1 high, 3 medium): disabling ACCESS_CONTROL_ENABLED returns highest privilege in both applications; Incident Tracking uses application-wide roles and no tenant/customer row boundary was found in reviewed detail queries (conditional on multi-tenant intent); Project Tracking's secured view makes ACL levels 1/2 globally visible without per-user/tenant checks; and project_report_by_cat aggregates directly from the base table without the view's project ACL predicate.",
-      "Batch 14 was static-only. No Oracle database, APEX workspace, ORDS endpoint, SQL or PL/SQL was executed. The Incident Tracking tenant-isolation finding is explicitly conditional because the repository does not establish that CUSTOMER_ID represents a security tenant; effective page/region authorization, view grants and runtime settings remain unverified."
+      "Batch 14 was static-only. No Oracle database, APEX workspace, ORDS endpoint, SQL or PL/SQL was executed. The Incident Tracking tenant-isolation finding is explicitly conditional because the repository does not establish that CUSTOMER_ID represents a security tenant; effective page/region authorization, view grants and runtime settings remain unverified.",
+      "Batch 15 reviewed 17 complete files spanning ORDS file API guidance, ORDS CRUD API guidance, PL/SQL security and safe/unsafe dynamic SQL examples, Next.js session identity, NestJS migration schema, React Native HTTP client, and Frits APEX authorization schemes/ACL roles/pages. It recorded four findings (2 high, 2 medium): file API examples omit row-level employee/tenant ownership checks; the published CRUD example omits an explicit ORDS module privilege boundary despite exposing employee/payroll fields and write methods; upload/download examples accept client-controlled MIME types and do not safely constrain response filenames; and a Next.js 'good app' auth stub trusts an unsigned raw cookie as the user identity. Frits APEX role schemes and admin page requirement were positive observations; the public feedback page appears intentionally public.",
+      "Batch 15 was static-only. No scripts, SQL, PL/SQL, APEX, ORDS, database, external identity provider or service was executed or accessed; no credentials used and no original skill files modified. ORDS privilege mappings and runtime deployment controls remain unverified; the file ownership and auth-stub findings include conditional deployment/reuse risk."
     ],
-    "source_review_batches": 13,
-    "focused_source_files_reviewed": 64,
-    "findings_recorded": 90,
+    "source_review_batches": 14,
+    "focused_source_files_reviewed": 81,
+    "findings_recorded": 94,
     "finding_severity_counts": {
-      "high": 27,
-      "medium": 60,
+      "high": 29,
+      "medium": 62,
       "low": 3
     },
-    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-14.json",
+    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-15.json",
     "provenance_metadata_documents_inspected": 10,
     "license_files_inspected": 4,
     "license_matrix_findings": 5,
@@ -145,6 +147,8 @@
     "security_identity_reviewed": 6,
     "security_identity_review_batches": 1,
     "data_access_reviewed": 10,
-    "data_access_review_batches": 1
+    "data_access_review_batches": 1,
+    "api_application_security_reviewed": 17,
+    "api_application_security_review_batches": 1
   }
 }
