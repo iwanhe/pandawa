@@ -16,7 +16,7 @@
   "evidence": {
     "baseline_inventory": "ai-engineering/SKILL-INVENTORY.json",
     "baseline_commit": "068a6f44b9db795f1864c4bb8de64d36a3b47939",
-    "branch_head": "fda1f7125f52e143785e6687763c2452ea184f67"
+    "branch_head": "27466417eb6edc8750c149f5544fd3c3afe9505d"
   },
   "verified": [
     "Git tree is complete and includes 241 active SKILL.md paths and 2 backup SKILL.md paths.",
@@ -79,7 +79,7 @@
     },
     "provenance_reviewed": 10,
     "license_reviewed": 4,
-    "source_reviewed": 54,
+    "source_reviewed": 64,
     "dependency_reviewed": 17,
     "promotion_eligible": 0,
     "notes": [
@@ -114,17 +114,19 @@
       "Batch 12 reviewed six complete runtime/execution-boundary implementations: Karpathy shell hook, APEX Component Modifier PowerShell updater, skill-library audit script, two registry validators, and Netlify OAuth token function. It recorded four findings (2 high, 2 medium): destructive updater replacement before validating staged source and mutable upstream/temp-path trust; unauthenticated client_credentials token issuance and bearer-token return to browser (conditional on public reachability); hook trigger mismatch and unsafe whitespace/newline path iteration; and ZIP CRC validation before resource bounds with no aggregate decompression budget.",
       "Batch 12 was static-only. No scripts, hooks, PowerShell, serverless functions, archives, external services, OAuth provider, Netlify site or ORDS endpoint were executed or accessed; no credentials were used and no original skill files modified. Runtime behavior and deployment controls remain unverified.",
       "Batch 13 reviewed six complete KCSI Access Vault Portal files (README, frontend API client, Oracle schema DDL, crypto package, access/authorization package, and ORDS OAuth/privilege setup). It recorded six findings (3 high, 3 medium): client_credentials app identity is not bound to caller-supplied username used for ADMIN checks; deployable crypto package contains a predictable placeholder master key and no fail-closed production guard; AES-CBC has no ciphertext authentication; OAuth client is granted the predefined SQL Developer role without demonstrated need; setup drops/recreates the OAuth client on rerun; and potentially sensitive TNS/extra_json fields are stored without application encryption.",
-      "Batch 13 was static-only. No Oracle DB, ORDS, Netlify, OAuth provider, identity provider or deployment was accessed; no SQL/scripts executed and no credentials used. The shared application token exposure was already separately recorded in Batch 12 (SRC-078); this batch identifies the independent authorization flaw caused by trusting caller-supplied usernames."
+      "Batch 13 was static-only. No Oracle DB, ORDS, Netlify, OAuth provider, identity provider or deployment was accessed; no SQL/scripts executed and no credentials used. The shared application token exposure was already separately recorded in Batch 12 (SRC-078); this batch identifies the independent authorization flaw caused by trusting caller-supplied usernames.",
+      "Batch 14 reviewed ten complete APEX export/install SQL files across Incident Tracking and Project Tracking. It recorded four findings (1 high, 3 medium): disabling ACCESS_CONTROL_ENABLED returns highest privilege in both applications; Incident Tracking uses application-wide roles and no tenant/customer row boundary was found in reviewed detail queries (conditional on multi-tenant intent); Project Tracking's secured view makes ACL levels 1/2 globally visible without per-user/tenant checks; and project_report_by_cat aggregates directly from the base table without the view's project ACL predicate.",
+      "Batch 14 was static-only. No Oracle database, APEX workspace, ORDS endpoint, SQL or PL/SQL was executed. The Incident Tracking tenant-isolation finding is explicitly conditional because the repository does not establish that CUSTOMER_ID represents a security tenant; effective page/region authorization, view grants and runtime settings remain unverified."
     ],
-    "source_review_batches": 12,
-    "focused_source_files_reviewed": 54,
-    "findings_recorded": 86,
+    "source_review_batches": 13,
+    "focused_source_files_reviewed": 64,
+    "findings_recorded": 90,
     "finding_severity_counts": {
-      "high": 29,
-      "medium": 54,
+      "high": 27,
+      "medium": 60,
       "low": 3
     },
-    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-13.json",
+    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-14.json",
     "provenance_metadata_documents_inspected": 10,
     "license_files_inspected": 4,
     "license_matrix_findings": 5,
@@ -141,6 +143,8 @@
     "runtime_reviewed": 6,
     "runtime_review_batches": 1,
     "security_identity_reviewed": 6,
-    "security_identity_review_batches": 1
+    "security_identity_review_batches": 1,
+    "data_access_reviewed": 10,
+    "data_access_review_batches": 1
   }
 }
