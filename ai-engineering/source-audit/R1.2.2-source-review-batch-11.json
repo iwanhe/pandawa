@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review": {
+    "audit": "R1.2.2",
+    "batch": 11,
+    "reviewed_at": "2026-12-12",
+    "scope": "Dependency and software supply-chain review: npm manifests and lockfiles, MCP integration dependency declarations, GitHub Actions dependency pinning, lockfile integrity/resolution metadata, and update/SBOM automation signals.",
+    "method": "Static inspection of complete selected package manifests, complete package-lock.json files, and complete workflow YAML files. Lockfiles were parsed as JSON in-memory for structural consistency counts only; no package manager, install script, workflow, dependency audit feed, or external service was run."
+  },
+  "files": [
+    {
+      "path": ".github/workflows/ai-engineering-validation.yml",
+      "blob_sha": "16d95cb024df34416c6da0099f61150aa128c2e6",
+      "type": "github-actions-workflow",
+      "reviewed": "complete"
+    },
+    {
+      "path": ".github/workflows/canonical-skill-registry.yml",
+      "blob_sha": "227044caf1d2f077d48f02ddb9f1110630be99f1",
+      "type": "github-actions-workflow",
+      "reviewed": "complete"
+    },
+    {
+      "path": ".github/workflows/skill-library-audit.yml",
+      "blob_sha": "06cca3e6c0abcd0077a966562a4731ae5caafee4",
+      "type": "github-actions-workflow",
+      "reviewed": "complete"
+    },
+    {
+      "path": "KCSI_Access_Vault_Portal_Code/frontend/package.json",
+      "blob_sha": "6dc3e91bed1286dee27b3c0febfc9eba1f22bbb2",
+      "type": "npm-manifest",
+      "reviewed": "complete"
+    },
+    {
+      "path": "KCSI_Access_Vault_Portal_Code/frontend/package-lock.json",
+      "blob_sha": "4fc3a739f20dfdcaafd19262596c94d675d44382",
+      "type": "npm-lockfile",
+      "lockfile_version": 3,
+      "packages": 113,
+      "reviewed": "complete"
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/integrations/browserstack-mcp/package.json",
+      "blob_sha": "4f85b3e0bdf093a31b9c284ca47e19bb625fcd2f",
+      "type": "npm-manifest",
+      "reviewed": "complete"
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/integrations/testrail-mcp/package.json",
+      "blob_sha": "fe9a1dfa38a44f65f143c7e3cb948b6abd7f0cf1",
+      "type": "npm-manifest",
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/02-javascript-typescript/package.json",
+      "blob_sha": "dce4cf36787888a49b06c148673e159709be060c",
+      "type": "npm-manifest",
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/02-javascript-typescript/package-lock.json",
+      "blob_sha": "6fac3fe840b204415d6473107decc96a14aeb887",
+      "type": "npm-lockfile",
+      "lockfile_version": 3,
+      "packages": 100,
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/03-reactjs/package.json",
+      "blob_sha": "8425a0680bcaaa790195f924a640ea8f3921643c",
+      "type": "npm-manifest",
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/03-reactjs/package-lock.json",
+      "blob_sha": "0822ab56d22ad6dfede4c5a51a2333d6551ec508",
+      "type": "npm-lockfile",
+      "lockfile_version": 3,
+      "packages": 377,
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/04-nextjs/package.json",
+      "blob_sha": "9cc4a9d29f8f447dc2cfaff2f31759b50f1c582c",
+      "type": "npm-manifest",
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/04-nextjs/package-lock.json",
+      "blob_sha": "7dfe59fa6a5c8b990392fb76bb42dccb832c29a8",
+      "type": "npm-lockfile",
+      "lockfile_version": 3,
+      "packages": 417,
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/08-nestjs/package.json",
+      "blob_sha": "e3bd315b32e567aeabfed4ac7ae6c6509aaf7f27",
+      "type": "npm-manifest",
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/08-nestjs/package-lock.json",
+      "blob_sha": "79d9d642a0100d4a8fad5a5a95ffbb0452de75da",
+      "type": "npm-lockfile",
+      "lockfile_version": 3,
+      "packages": 334,
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/09-react-native/template/package.json",
+      "blob_sha": "f3e7d36adc8d5288b66b013d7e034bd99b75b795",
+      "type": "npm-manifest",
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/09-react-native/template/package-lock.json",
+      "blob_sha": "afb5aad2d29109ab4fea1f1ed33d82f702080ec0",
+      "type": "npm-lockfile",
+      "lockfile_version": 3,
+      "packages": 823,
+      "reviewed": "complete"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-074",
+      "severity": "medium",
+      "area": "npm-manifest-lockfile-drift",
+      "file": "standardization/high-code-dev/02-javascript-typescript/package.json; standardization/high-code-dev/02-javascript-typescript/package-lock.json",
+      "finding": "The package manifest declares decimal.js as a production dependency at exact version 10.6.0, while the lockfile root records it under devDependencies with range ^10.6.0. The manifest also pins its development dependencies to exact versions, whereas the lockfile root records caret ranges. The package manifest and lockfile root dependency declarations therefore do not match.",
+      "impact": "A clean reproducible install using npm ci may reject the inconsistent lockfile or produce an install contract that differs from the declared manifest. This weakens deterministic builds and makes dependency review less reliable.",
+      "recommendation": "Regenerate the lockfile using the supported npm version from the authoritative package.json, commit the synchronized pair, and add a CI check that runs npm ci followed by the existing lint/typecheck commands in an isolated build. Do not silently move decimal.js between production and development dependency classes."
+    },
+    {
+      "id": "SRC-075",
+      "severity": "medium",
+      "area": "mcp-integration-dependency-reproducibility",
+      "file": "skills/engineering-team/playwright-pro/integrations/browserstack-mcp/package.json; skills/engineering-team/playwright-pro/integrations/testrail-mcp/package.json",
+      "finding": "Both MCP integration manifests declare @modelcontextprotocol/sdk with the floating range ^1.0.0 and tsx/typescript with broad ranges, but no package-lock.json or other npm lockfile was found beside either integration manifest in the repository tree. The manifests also do not declare a supported Node.js engine range.",
+      "impact": "Fresh installs can resolve different transitive dependency graphs over time, complicating reproducibility, vulnerability triage and incident reconstruction. Runtime compatibility expectations are also implicit.",
+      "recommendation": "Add committed npm lockfiles for each independently installable MCP package, define and test a supported Node.js LTS range, use npm ci in CI, and review SDK updates through controlled pull requests. Keep credentials and integration endpoints out of manifests."
+    },
+    {
+      "id": "SRC-076",
+      "severity": "medium",
+      "area": "github-actions-action-pinning",
+      "file": ".github/workflows/ai-engineering-validation.yml; .github/workflows/canonical-skill-registry.yml; .github/workflows/skill-library-audit.yml",
+      "finding": "All three inspected workflows reference third-party actions using mutable major-version tags (actions/checkout@v4 and actions/setup-python@v5) rather than immutable full commit SHAs. The workflows correctly declare contents: read, but action tag references can move to a different implementation without a workflow file change.",
+      "impact": "A compromised or unexpectedly retagged upstream action could alter code executed in repository CI. The read-only token scope reduces impact but does not eliminate exposure of workflow execution context.",
+      "recommendation": "Pin each action to a verified full commit SHA and retain the human-readable version in an inline comment. Add an automated update mechanism such as Dependabot for GitHub Actions, require review for action SHA changes, and set persist-credentials: false on checkout steps that do not need authenticated Git operations."
+    }
+  ],
+  "positive_observations": {
+    "npm_lockfiles_reviewed": 6,
+    "lockfile_version_3_count": 6,
+    "package_entries_by_lockfile": {
+      "KCSI_Access_Vault_Portal_Code/frontend/package-lock.json": 113,
+      "standardization/high-code-dev/02-javascript-typescript/package-lock.json": 100,
+      "standardization/high-code-dev/03-reactjs/package-lock.json": 377,
+      "standardization/high-code-dev/04-nextjs/package-lock.json": 417,
+      "standardization/high-code-dev/08-nestjs/package-lock.json": 334,
+      "standardization/high-code-dev/09-react-native/template/package-lock.json": 823
+    },
+    "registry_tarballs_missing_integrity": 0,
+    "git_or_non_registry_resolved_dependencies": 0,
+    "install_script_metadata_observed": [
+      "esbuild",
+      "fsevents"
+    ],
+    "workflow_permissions": "All three inspected workflows explicitly set contents: read."
+  },
+  "coverage_gaps": [
+    "No live OSV/GHSA/npm advisory feed was queried; this batch does not certify that package versions are vulnerability-free.",
+    "No package install, npm ci, npm audit, build, workflow or install lifecycle script was executed.",
+    "No SBOM was generated and no provenance attestation was verified.",
+    "No Dependabot or Renovate configuration was found in the inspected repository tree; this is an automation gap, not proof of vulnerable dependencies.",
+    "Only the selected npm projects and three workflows listed above were reviewed; this is not a repository-wide dependency audit."
+  ],
+  "summary": {
+    "files_reviewed": 17,
+    "npm_manifests_reviewed": 7,
+    "npm_lockfiles_reviewed": 6,
+    "workflows_reviewed": 3,
+    "source_implementations_reviewed": 0,
+    "findings": 3,
+    "severity_counts": {
+      "high": 0,
+      "medium": 3,
+      "low": 0
+    },
+    "execution_performed": false,
+    "dependencies_installed": false,
+    "external_access": false,
+    "vulnerability_feed_queried": false,
+    "original_skill_files_modified": false,
+    "promotion_eligible": 0
+  },
+  "constraints": {
+    "scripts_executed": false,
+    "package_manager_executed": false,
+    "dependencies_installed": false,
+    "workflows_executed": false,
+    "external_services_accessed": false,
+    "credentials_used": false,
+    "original_skill_files_modified": false,
+    "original_skill_files_deleted": false,
+    "original_skill_files_moved": false,
+    "original_skill_files_renamed": false
+  }
+}
