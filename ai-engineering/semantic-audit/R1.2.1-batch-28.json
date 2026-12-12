@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 28,
+  "date": "2026-12-10",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 36,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 196,
+  "remaining_pending_after": 30,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched each complete SKILL.md from the target branch and verified the returned Git blob SHA against the canonical registry. Reviewed frontmatter, purpose, workflows, quantitative and standards claims, tool/script references, local/external dependencies, privacy, accessibility, data handling and side effects. No scripts or external integrations were executed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.product-team-apple-hig-expert",
+      "path": "skills/product-team/apple-hig-expert/SKILL.md",
+      "sha": "e50fe4cf2392dbc9c0f0cff945c2274bf9236c9c",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Provide Apple Human Interface Guidelines-oriented design advice and audits for iOS, macOS and visionOS interfaces, including accessibility and visual-design checks.",
+      "findings": [
+        "The 2026 Liquid Glass framing and platform guidance are time-sensitive; verify current Apple HIG and SDK guidance for the specific OS release rather than treating the aesthetic as universal.",
+        "The platform intake lists iOS, macOS, watchOS and visionOS but omits tvOS despite the stated Apple-ecosystem scope; platform-specific patterns cannot be generalized.",
+        "A universal 44×44-point tap-target rule is overbroad across platforms and input modalities; distinguish current platform-specific minimums and recommendations for touch, pointer, keyboard, gaze and assistive technology.",
+        "The promised automated checker covers contrast and layout only; it cannot establish full VoiceOver, Dynamic Type, motion, keyboard, localization or usability conformance."
+      ],
+      "required_controls": [
+        "Verify recommendations against current official HIG, SDK and platform-specific accessibility guidance; record OS/version and source links.",
+        "Use platform-specific target-size and input-modality requirements; test VoiceOver, Dynamic Type, contrast, keyboard/focus, reduced motion, localization and relevant spatial interaction.",
+        "Treat automated checks as partial signals; require human review and representative device/assistive-technology testing before claiming compliance.",
+        "Do not claim App Store approval or HIG compliance from a scorecard alone; document exceptions and evidence."
+      ],
+      "limitations": [
+        "Referenced templates, platform-specific references, visual-design references and hig_checker.py were not inspected or executed.",
+        "No Apple project, mockup, device, simulator, App Store account or production application was accessed.",
+        "Current official HIG requirements, checker accuracy, provenance and license obligations were not independently verified."
+      ],
+      "source_blob_sha": "e50fe4cf2392dbc9c0f0cff945c2274bf9236c9c",
+      "verified_blob_sha": "e50fe4cf2392dbc9c0f0cff945c2274bf9236c9c",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-code-to-prd",
+      "path": "skills/product-team/code-to-prd/SKILL.md",
+      "sha": "3014a0a4237dcfe5d26e55b256a0426e1312ee56",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Reverse-engineer frontend, backend and full-stack source code into structured PRD documentation, route/page inventories, field and interaction descriptions, API inventories and generated documentation files.",
+      "findings": [
+        "Broad recursive codebase scanning and artifact generation can expose secrets, credentials, personal data, proprietary logic and regulated information; scope, exclusions and redaction rules are not defined.",
+        "Exhaustive extraction is not guaranteed across dynamic routing, generated code, reflection, custom frameworks, monorepos, feature flags or runtime-generated behavior.",
+        "Mock-versus-real API detection is heuristic; wrappers, server actions, GraphQL, RPC, generated clients and test fixtures can be misclassified.",
+        "Framework coverage, parser limits, false-negative handling and unsupported constructs are not clearly bounded.",
+        "Example commands execute local Python scripts and write files; script implementation, dependency safety, path traversal, symlink and overwrite behavior were not inspected."
+      ],
+      "required_controls": [
+        "Require explicit repository/path authorization; default to read-only access and exclude .env, credentials, keys, dumps, customer data, build outputs and vendored dependencies unless scoped.",
+        "Run analyzers in a least-privilege sandbox with network disabled by default, resource/time limits, pinned dependencies and safe path handling; inspect scripts before execution.",
+        "Label outputs as evidence-based inventories with coverage and uncertainty, not guaranteed exhaustive reconstruction; include source file/line provenance and confidence.",
+        "Validate framework/version support, distinguish observed behavior from inferred requirements, and mark unresolved business semantics as TBC.",
+        "Write generated artifacts only to a user-approved destination; prevent overwrites and redact secrets or personal data from reports."
+      ],
+      "limitations": [
+        "Referenced Python analyzers, scaffolder, templates and framework-specific references were not inspected or executed.",
+        "No source repository, local filesystem, credentials, build artifacts or project data were accessed.",
+        "No generated PRD or analysis artifact was created; parser coverage, runtime behavior, provenance and license remain unverified."
+      ],
+      "source_blob_sha": "3014a0a4237dcfe5d26e55b256a0426e1312ee56",
+      "verified_blob_sha": "3014a0a4237dcfe5d26e55b256a0426e1312ee56",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-competitive-teardown",
+      "path": "skills/product-team/competitive-teardown/SKILL.md",
+      "sha": "7de7ec01958aee98b6bb8bafad0a4d252843dfff",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Produce competitor/product intelligence from pricing pages, app-store reviews, job postings, SEO and social signals, with feature scorecards, SWOT, positioning, UX audit and action plans.",
+      "findings": [
+        "Minimum source/review/job-posting thresholds are arbitrary; sample size, representativeness, recency and source coverage differ by market and competitor.",
+        "The 12-dimension 1–5 rubric mixes subjective constructs and unsupported cutoffs; summing scores can imply false precision and conflate evidence quality with product quality.",
+        "The security rubric equates SOC 2 or ISO 27001 mentions with maturity; certification scope, validity and independent assurance must be verified.",
+        "Positioning-map bubble size suggests market share or funding without a defined reliable source; app-store and social/job collection may be rate-limited or restricted.",
+        "Referenced data-collection scripts and external sources lack explicit authorization, platform terms, privacy, copyright, retention and provenance controls."
+      ],
+      "required_controls": [
+        "Use lawful, authorized sources and permitted APIs; respect rate limits, terms, access controls, copyright and privacy; do not bypass authentication or scrape restricted data.",
+        "Record source URL, retrieval date, geography, methodology, sample size, bias and confidence; distinguish facts, vendor claims, estimates and analyst judgment.",
+        "Treat rubric scores as qualitative aids with evidence and confidence, not objective rankings; calibrate dimensions and weights to the target segment.",
+        "Verify security certifications from authoritative registries and scope statements; never infer certification from website badges alone.",
+        "Inspect and sandbox collection scripts, minimize personal data, and require approval before contacting competitors, publishing comparisons or changing commercial strategy."
+      ],
+      "limitations": [
+        "Referenced data-collection guide, executable scripts, analysis templates and raw source examples were not inspected or executed.",
+        "No competitor sites, app stores, social networks, SEO services, job boards, APIs or customer accounts were queried.",
+        "No market-share, review-count or competitor score claims were independently validated; provenance and license remain unverified."
+      ],
+      "source_blob_sha": "7de7ec01958aee98b6bb8bafad0a4d252843dfff",
+      "verified_blob_sha": "7de7ec01958aee98b6bb8bafad0a4d252843dfff",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-experiment-designer",
+      "path": "skills/product-team/experiment-designer/SKILL.md",
+      "sha": "b74e59bf3b0e77dacb788f10dbc43eca16e9b4f9",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Plan product A/B and multivariate experiments, write hypotheses, define primary and guardrail metrics, estimate sample size, prioritize tests and interpret statistical results.",
+      "findings": [
+        "Sample-size planning is underspecified; required sample depends on metric distribution, baseline uncertainty, allocation, variance, repeated measures, clustering, multiple comparisons and design.",
+        "ICE is a heuristic with undefined scale/normalization and can create false comparability across teams or experiment portfolios.",
+        "Fixed-sample/duration advice does not sufficiently cover sequential designs, Bayesian monitoring, cluster randomization, novelty, seasonality or sample-ratio mismatch remediation.",
+        "p-value and confidence-interval explanations are simplified; interpretation requires assumptions, estimand, effect size, interval method, power and pre-specified criteria.",
+        "Safeguards for assignment integrity, exposure logging, interference, guardrail stop conditions, privacy/consent and sensitive populations are incomplete."
+      ],
+      "required_controls": [
+        "Use a validated statistical method/tool matched to binary, continuous, count or clustered outcomes; document baseline, MDE, alpha, power, allocation, variance, duration and multiplicity strategy.",
+        "Pre-register hypothesis, eligibility, randomization unit, exposure event, primary metric, guardrails, exclusions, stopping rules and decision thresholds.",
+        "Check instrumentation, sample-ratio mismatch, contamination, interference, novelty and seasonality; do not infer causality from observational or invalidly randomized data.",
+        "Treat ICE as a transparent prioritization heuristic, not a statistically grounded score; calibrate scales and record evidence behind confidence.",
+        "Apply privacy, consent, fairness and risk review; require owner approval before experiments affecting users, pricing, access or regulated decisions."
+      ],
+      "limitations": [
+        "Referenced sample-size calculator, experiment playbook and statistics reference were not inspected or executed.",
+        "No experiment platform, analytics data, user-level events or production feature flags were accessed; no experiment was launched.",
+        "No numerical sample-size result or causal conclusion was produced; statistical implementation and provenance/license remain unverified."
+      ],
+      "source_blob_sha": "b74e59bf3b0e77dacb788f10dbc43eca16e9b4f9",
+      "verified_blob_sha": "b74e59bf3b0e77dacb788f10dbc43eca16e9b4f9",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-landing-page-generator",
+      "path": "skills/product-team/landing-page-generator/SKILL.md",
+      "sha": "dc6e0ea6a331190e3e036710ca0f5050083a9f66",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Generate Next.js/React landing-page components and marketing copy with Tailwind styles, pricing/FAQ/testimonial/CTA sections, SEO metadata and structured data.",
+      "findings": [
+        "Performance targets are presented as universal guarantees: LCP <1s, CLS <0.1, FID <100ms and TTFB <200ms; field performance depends on device/network/content and FID is no longer the current Core Web Vitals responsiveness metric (INP is).",
+        "CTA wording and copy-framework conversion claims are unsupported universal rules; conversion depends on audience, offer, context and testing.",
+        "Testimonials, customer logos, trust badges, money-back guarantees and pricing claims lack explicit substantiation, permission, legal review and clear commercial terms.",
+        "FAQ/Product/Organization JSON-LD guidance lacks strong guardrails that structured data must match visible content and current search-engine policies; markup does not guarantee rich results.",
+        "Representative components include trust signals that could be copied as fabricated proof; image, font, third-party script, consent, accessibility and security requirements are incomplete."
+      ],
+      "required_controls": [
+        "Use current Core Web Vitals definitions and field data; treat targets as goals, not guarantees, and measure representative devices/networks with lab plus real-user monitoring.",
+        "Treat copy frameworks and CTA wording as hypotheses; test qualified conversion and guardrail metrics rather than asserting universal winners.",
+        "Use only authorized logos, images, testimonials, endorsements and substantiated claims; disclose pricing, renewal, guarantees, limitations and sponsorship accurately.",
+        "Ensure structured data reflects visible page content and current search-engine guidelines; validate markup and never promise ranking or rich-result display.",
+        "Review generated code for accessibility, CSP/XSS, consent/privacy, third-party tracking, responsive behavior and performance; require approval before publishing."
+      ],
+      "limitations": [
+        "Referenced brand voice analyzer, design-style references and UI design-system resources were not inspected or executed.",
+        "No brand assets, testimonials, pricing, analytics, CMS, deployment target or live website were supplied or accessed.",
+        "No landing page was generated or published; performance claims, SEO policies, provenance and license remain unverified."
+      ],
+      "source_blob_sha": "dc6e0ea6a331190e3e036710ca0f5050083a9f66",
+      "verified_blob_sha": "dc6e0ea6a331190e3e036710ca0f5050083a9f66",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-product-analytics",
+      "path": "skills/product-team/product-analytics/SKILL.md",
+      "sha": "23e8e11ff4f9b19fd930e2a4fa73856c6ee2348a",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Define product KPIs and dashboards, select AARRR/North Star/HEART frameworks, analyze cohorts and retention, and interpret feature adoption and funnel trends from CSV-style data.",
+      "findings": [
+        "Executive dashboard counts and stage-specific KPI lists are heuristics; suitable metrics depend on product model, decision cadence, audience and data maturity.",
+        "Retention definitions are ambiguous without event semantics, timezone, eligibility, inactivity windows, reactivation and denominator rules; cohort anchors can yield materially different curves.",
+        "Retention-curve interpretations map shapes directly to causes such as onboarding mismatch or healthy audience; these are hypotheses requiring qualitative or causal investigation.",
+        "CSV schemas and CLI commands omit deduplication, late events, identity stitching, bot/test traffic, timezone normalization, missing data and privacy controls.",
+        "The referenced calculator may process user identifiers and activity histories; data minimization, pseudonymization, access and retention policies are not specified."
+      ],
+      "required_controls": [
+        "Define every metric with numerator, denominator, eligibility, event semantics, attribution window, timezone, deduplication and owner; document changes and data quality checks.",
+        "Treat dashboard counts and curve shapes as diagnostic signals, not causal explanations; validate with segmentation, qualitative research and controlled analysis.",
+        "Use pseudonymous/minimized datasets, remove direct identifiers, restrict access and define retention/deletion controls before processing event-level data.",
+        "Validate CSV schemas, date ranges, duplicates, missingness, bot/test events, identity stitching and late-arriving events; test calculations against known fixtures.",
+        "Set targets and thresholds from product strategy and historical baselines; avoid vanity metrics and punitive individual performance assessment based on user-level analytics."
+      ],
+      "limitations": [
+        "Referenced metrics calculator, framework references and dashboard templates were not inspected or executed.",
+        "No CSV, analytics platform, product telemetry, customer identifiers or production dashboard was accessed.",
+        "No KPI calculation, cohort analysis or dashboard was produced; script correctness, provenance and license remain unverified."
+      ],
+      "source_blob_sha": "23e8e11ff4f9b19fd930e2a4fa73856c6ee2348a",
+      "verified_blob_sha": "23e8e11ff4f9b19fd930e2a4fa73856c6ee2348a",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    }
+  ]
+}

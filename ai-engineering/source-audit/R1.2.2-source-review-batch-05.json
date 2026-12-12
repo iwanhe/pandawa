@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review": "R1.2.2",
+  "batch": 5,
+  "reviewed_at": "2026-12-10",
+  "method": "Static source inspection only. Complete source blobs fetched from the named branch; selected code paths and CLI/output behavior inspected. No code executed and no cloud accounts, tenant, databases, external services, or repository secrets accessed.",
+  "files": [
+    {
+      "path": "skills/engineering-team/cloud-security/scripts/cloud_posture_check.py",
+      "blob_sha": "0bd7667ab66d175cda830036fed8c8da76373539",
+      "lines": 1181,
+      "findings": [
+        "SRC-030",
+        "SRC-031"
+      ]
+    },
+    {
+      "path": "skills/engineering-team/security-pen-testing/scripts/vulnerability_scanner.py",
+      "blob_sha": "e63fbe2288b4bc774d6b9306febfb6d49e265191",
+      "lines": 546,
+      "findings": [
+        "SRC-032",
+        "SRC-033"
+      ]
+    },
+    {
+      "path": "skills/engineering-team/gcp-cloud-architect/scripts/deployment_manager.py",
+      "blob_sha": "461364f13eb2edd039d547f413d96ca7ebe85611",
+      "lines": 836,
+      "findings": [
+        "SRC-034",
+        "SRC-035"
+      ]
+    },
+    {
+      "path": "skills/engineering/migration-architect/scripts/rollback_generator.py",
+      "blob_sha": "1bf78b34bc97f9f52f60c2306dfc007274ab0a8f",
+      "lines": 1109,
+      "findings": [
+        "SRC-036",
+        "SRC-037",
+        "SRC-038"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-030",
+      "severity": "high",
+      "file": "skills/engineering-team/cloud-security/scripts/cloud_posture_check.py",
+      "area": "IAM policy semantics",
+      "title": "IAM analyzer omits policy constructs that can materially change effective permissions",
+      "evidence": "_extract_actions reads only Action/action; analysis does not account for NotAction, NotResource, Condition, or policy variables. Wildcard matching is a small exact-value list rather than AWS action-pattern evaluation.",
+      "impact": "Can miss or mischaracterize effective IAM permissions and produce false assurance when reviewing real AWS policies.",
+      "recommendation": "Use a policy-aware parser/evaluator or explicitly reject unsupported constructs and mark the result incomplete. Add fixtures for NotAction, NotResource, conditions, wildcards, and policy variables."
+    },
+    {
+      "id": "SRC-031",
+      "severity": "medium",
+      "file": "skills/engineering-team/cloud-security/scripts/cloud_posture_check.py",
+      "area": "Provider and coverage claims",
+      "title": "Azure/GCP provider selection reuses AWS-shaped IAM checks without provider-specific semantics",
+      "evidence": "CLI accepts aws/azure/gcp; only S3/SG are gated to AWS, while IAM check modes are applied to the same AWS action-name model for other providers.",
+      "impact": "Users may interpret a report as Azure/GCP IAM posture analysis even though provider-specific role/action semantics are not implemented.",
+      "recommendation": "Until provider analyzers exist, reject Azure/GCP or emit an explicit unsupported/incomplete status and non-success exit code; expose per-provider coverage in report metadata."
+    },
+    {
+      "id": "SRC-032",
+      "severity": "medium",
+      "file": "skills/engineering-team/security-pen-testing/scripts/vulnerability_scanner.py",
+      "area": "Filesystem boundary",
+      "title": "Source scan follows file symlinks outside the requested source tree",
+      "evidence": "scan_source uses os.walk and passes matching Path(root)/fname to _scan_file without checking symlink status or resolved-path containment.",
+      "impact": "A scan of an untrusted repository can read files outside the selected root, including local configuration or secret-bearing files, and include matching line snippets in output.",
+      "recommendation": "Skip symlinks by default or resolve each candidate and enforce containment under the canonical scan root; add tests for symlink files and directories."
+    },
+    {
+      "id": "SRC-033",
+      "severity": "medium",
+      "file": "skills/engineering-team/security-pen-testing/scripts/vulnerability_scanner.py",
+      "area": "Finding quality and disclosure",
+      "title": "Regex-only scanner reports raw source snippets and can overstate security coverage",
+      "evidence": "Findings include code_snippet copied from the source line (up to 200 characters); detection is line-based regex matching and no parser/data-flow validation is present.",
+      "impact": "Secrets or sensitive literals may be copied into terminal/CI JSON reports; regex hits can be false positives while multi-line/data-flow vulnerabilities are missed.",
+      "recommendation": "Redact likely secrets before emitting snippets, offer snippet-free mode, and label output as heuristic triage rather than a complete vulnerability assessment. Add confidence and coverage metadata."
+    },
+    {
+      "id": "SRC-034",
+      "severity": "high",
+      "file": "skills/engineering-team/gcp-cloud-architect/scripts/deployment_manager.py",
+      "area": "Generated shell script injection",
+      "title": "Untrusted deployment parameters are interpolated into executable Bash without safe serialization",
+      "evidence": "app_name, project_id and region are interpolated into double-quoted shell assignments and subsequently expanded into gcloud/gsutil commands. app_name only lowercases and replaces spaces; project_id and region are not validated or escaped.",
+      "impact": "Quotes, command substitutions, backticks, or shell metacharacters in input can alter generated scripts when an operator executes them.",
+      "recommendation": "Validate project IDs, regions and resource names against provider-specific allowlists; serialize shell literals safely; use positional/environment parameters with strict validation. Add adversarial generation tests."
+    },
+    {
+      "id": "SRC-035",
+      "severity": "high",
+      "file": "skills/engineering-team/gcp-cloud-architect/scripts/deployment_manager.py",
+      "area": "Deployment security defaults",
+      "title": "Generated deployment grants public access and broad project-level permissions by default",
+      "evidence": "Serverless template deploys Cloud Run with --allow-unauthenticated, grants allUsers:objectViewer to a bucket, and adds project-level roles/datastore.user and roles/secretmanager.secretAccessor bindings.",
+      "impact": "A generated deployment can expose service or bucket content publicly and grant permissions broader than required if applied without review.",
+      "recommendation": "Default to private ingress/authentication and least-privilege resource-scoped IAM. Make public exposure an explicit opt-in with a security summary and deployment confirmation."
+    },
+    {
+      "id": "SRC-036",
+      "severity": "high",
+      "file": "skills/engineering/migration-architect/scripts/rollback_generator.py",
+      "area": "Destructive rollback command generation",
+      "title": "Generated rollback runbooks contain destructive database and infrastructure commands without safeguards",
+      "evidence": "Templates and generated steps include DROP TABLE/DROP PROCEDURE, pg_restore -c, terraform apply, and cloud/DNS mutation commands. The CLI writes or prints these scripts without environment binding, preflight, backup verification, or explicit destructive-operation acknowledgement.",
+      "impact": "Operators may execute generated rollback steps against the wrong environment or destroy data/resources; rollback may itself cause irreversible loss.",
+      "recommendation": "Mark destructive steps prominently, require reviewed environment-specific plans and explicit per-step approval, include backup/restore verification and recovery checkpoints, and never auto-execute generated commands."
+    },
+    {
+      "id": "SRC-037",
+      "severity": "medium",
+      "file": "skills/engineering/migration-architect/scripts/rollback_generator.py",
+      "area": "Automatic trigger semantics",
+      "title": "Runbook marks several rollback triggers auto_execute=true without an implemented execution controller",
+      "evidence": "_generate_trigger_conditions sets auto_execute=True for multiple conditions; this tool only generates and serializes runbook content and does not implement a monitoring/controller or guarded execution mechanism.",
+      "impact": "Consumers may mistake descriptive trigger metadata for an operationally implemented and safe automated rollback capability.",
+      "recommendation": "Rename the field to proposed_automation or set false by default; document that an external controller and approval policy are required."
+    },
+    {
+      "id": "SRC-038",
+      "severity": "medium",
+      "file": "skills/engineering/migration-architect/scripts/rollback_generator.py",
+      "area": "Input validation and command templates",
+      "title": "Migration-plan values are incorporated into generated command and SQL templates without validation",
+      "evidence": "The generator derives phase names and migration metadata from JSON input and constructs script/validation templates containing placeholders for table names, identifiers, URLs, resource names and file paths; no schema or identifier validation is visible in the inspected generation path.",
+      "impact": "Generated artifacts can be malformed or unsafe when operators substitute untrusted values or execute the resulting commands.",
+      "recommendation": "Define a strict JSON schema, validate identifiers/paths/URLs by command dialect, quote values with context-specific serializers, and add hostile-input tests. Keep generated scripts review-only."
+    }
+  ],
+  "summary": {
+    "files_reviewed": 4,
+    "findings": 9,
+    "severity_counts": {
+      "high": 4,
+      "medium": 5,
+      "low": 0
+    },
+    "execution_performed": false,
+    "external_access": false,
+    "original_skill_files_modified": false
+  }
+}

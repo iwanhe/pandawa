@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review": "R1.2.2",
+  "batch": 6,
+  "reviewed_at": "2026-12-11",
+  "method": "Static source inspection only. Four complete source blobs were fetched from the verified branch and inspected, including implementation, templates, validation and CLI paths. No script, generated artifact, cloud CLI, Vault CLI, Azure tenant, database, external service or repository secret was executed or accessed.",
+  "files": [
+    {
+      "path": "skills/engineering-team/senior-devops/scripts/terraform_scaffolder.py",
+      "blob_sha": "e27b5e357b24ace3a7de9814aa2c611754afaa4f",
+      "lines": 115,
+      "findings": [
+        "SRC-039"
+      ]
+    },
+    {
+      "path": "skills/engineering-team/azure-cloud-architect/scripts/bicep_generator.py",
+      "blob_sha": "9f040d3e99a480d9234c3ce959ee927d06dccce1",
+      "lines": 776,
+      "findings": [
+        "SRC-040",
+        "SRC-041"
+      ]
+    },
+    {
+      "path": "skills/engineering/secrets-vault-manager/scripts/vault_config_generator.py",
+      "blob_sha": "97abfc2195f8da9a444cf997b6b4a3b354332f47",
+      "lines": 303,
+      "findings": [
+        "SRC-042"
+      ]
+    },
+    {
+      "path": "skills/engineering/migration-architect/scripts/migration_planner.py",
+      "blob_sha": "23cc97653cfa2579a2fb31dc4404093dcd3c193a",
+      "lines": 661,
+      "findings": [
+        "SRC-043",
+        "SRC-044"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-039",
+      "severity": "medium",
+      "file": "skills/engineering-team/senior-devops/scripts/terraform_scaffolder.py",
+      "area": "Implementation completeness and reporting",
+      "title": "Terraform scaffolder reports successful analysis while implementing no Terraform analysis or scaffolding",
+      "evidence": "validate_target only checks that the path exists; analyze sets status='success' and findings=[] with a '# Main logic here' placeholder; generate_report then prints completion. No Terraform files are discovered, parsed, validated, or generated.",
+      "impact": "Users and automation can interpret an empty successful result as a clean Terraform assessment even though no assessment occurred.",
+      "recommendation": "Mark the command as scaffold/not_implemented and return a non-success or explicit incomplete status until real Terraform parsing and validation are implemented. Add fixture-based tests proving supported analysis."
+    },
+    {
+      "id": "SRC-040",
+      "severity": "high",
+      "file": "skills/engineering-team/azure-cloud-architect/scripts/bicep_generator.py",
+      "area": "Azure workload identity and secret handling",
+      "title": "Serverless Bicep template injects long-lived shared access keys into Function App settings",
+      "evidence": "The generated Function App appSettings constructs AzureWebJobsStorage using storageAccount.listKeys().keys[0].value and SERVICE_BUS_CONNECTION using the Service Bus RootManageSharedAccessKey primaryConnectionString.",
+      "impact": "Generated infrastructure stores high-privilege account/namespace credentials in application configuration, increasing exposure through deployment state, configuration access, diagnostics and accidental disclosure; RootManageSharedAccessKey is broader than a workload-specific permission.",
+      "recommendation": "Prefer managed identity with narrowly scoped Azure RBAC/data-plane roles for Storage and Service Bus. If a key is unavoidable, use a dedicated least-privilege authorization rule and a secure Key Vault reference; do not embed key material in generated settings."
+    },
+    {
+      "id": "SRC-041",
+      "severity": "medium",
+      "file": "skills/engineering-team/azure-cloud-architect/scripts/bicep_generator.py",
+      "area": "Secret parameterization and template readiness",
+      "title": "Data pipeline template contains a hard-coded password placeholder instead of a secure secret reference",
+      "evidence": "The Synapse workspace resource sets sqlAdministratorLoginPassword to the literal string 'REPLACE_WITH_KEYVAULT_REFERENCE'; the template does not define a secure parameter or Key Vault reference for this value.",
+      "impact": "The generated template is not deployment-ready and encourages manual editing of a credential-bearing field; replacing it with a plaintext value risks committing or exposing the secret.",
+      "recommendation": "Use a secure parameter or supported Key Vault secret reference, document secret provisioning and rotation, and add template validation that rejects placeholder values before deployment."
+    },
+    {
+      "id": "SRC-042",
+      "severity": "high",
+      "file": "skills/engineering/secrets-vault-manager/scripts/vault_config_generator.py",
+      "area": "Policy and command injection",
+      "title": "Unvalidated application, environment and namespace values are interpolated into Vault HCL paths and CLI commands",
+      "evidence": "app_name and environment are interpolated into HCL path strings and policy names; app_name is inserted into vault write/read commands; namespace is inserted into bound_service_account_namespaces without context-specific escaping. Inputs are accepted as arbitrary CLI strings.",
+      "impact": "Special characters, quotes, whitespace, newlines or Vault path metacharacters can change generated policy scope or alter commands when copied into a shell, potentially granting unintended secret access or executing unintended CLI arguments.",
+      "recommendation": "Validate app names, environment names and namespaces against strict provider-specific allowlists; use a correct HCL serializer and shell-safe argument representation (prefer argv arrays in any future executor); reject invalid values and add adversarial tests."
+    },
+    {
+      "id": "SRC-043",
+      "severity": "medium",
+      "file": "skills/engineering/migration-architect/scripts/migration_planner.py",
+      "area": "Input validation",
+      "title": "Migration specification validation checks only presence of three keys, not schema or value types",
+      "evidence": "The --validate path checks only that type, source and target keys exist. It does not validate that the root is an object, that values are non-empty strings, that type is supported, or that constraints and nested collections have expected types; later complexity and risk calculations compare values and call len() directly.",
+      "impact": "Malformed or adversarial JSON can pass the advertised validation step and then crash planning or produce misleading complexity, duration and risk outputs.",
+      "recommendation": "Define a versioned JSON Schema or equivalent strict validator; validate root and nested types, enumerations, ranges and required fields before planning. Make --validate exercise the same validation used by generation."
+    },
+    {
+      "id": "SRC-044",
+      "severity": "medium",
+      "file": "skills/engineering/migration-architect/scripts/migration_planner.py",
+      "area": "Rollback readiness and operational assurance",
+      "title": "Generated rollback plan is generic prose and is not tied to tested restore points or environment-specific recovery steps",
+      "evidence": "_generate_rollback_plan creates generic actions such as 'Revert changes' and 'Restore pre-phase state', with generic severity triggers and estimated times. It records no backup identifiers, restore-point verification, data-loss objective, dependency ordering, environment binding or tested recovery procedure.",
+      "impact": "The output can be mistaken for an executable or validated rollback runbook even though it does not establish that the target system can actually be restored within the stated expectations.",
+      "recommendation": "Label this section as a planning checklist rather than a verified rollback runbook. Require environment-specific backup/restore evidence, RPO/RTO, dependency order, named owners and rehearsal results before marking rollback readiness complete."
+    }
+  ],
+  "summary": {
+    "files_reviewed": 4,
+    "findings": 6,
+    "severity_counts": {
+      "high": 2,
+      "medium": 4,
+      "low": 0
+    },
+    "execution_performed": false,
+    "external_access": false,
+    "original_skill_files_modified": false
+  }
+}

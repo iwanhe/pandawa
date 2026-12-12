@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 33,
+  "date": "2026-12-10",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 6,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 226,
+  "remaining_pending_after": 0,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched complete SKILL.md documents from target branch and verified Git blob SHA against canonical registry. Reviewed standards/regulatory claims, thresholds, workflows, scripts, records, privacy, risk methodology and side effects; no scripts or integrations were executed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.ra-qm-team-quality-documentation-manager",
+      "path": "skills/ra-qm-team/quality-documentation-manager/SKILL.md",
+      "sha": "c461077f8eab1d14044cb2be98cd701cc056a9b4",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Manage controlled QMS documents, numbering, review/approval, change control, electronic records and signatures under ISO 13485 and FDA 21 CFR Part 11.",
+      "findings": [
+        "The Part 11 scope table and statements about what does/does not apply are oversimplified; applicability depends on predicate-rule records, electronic records/signatures and system use.",
+        "A user ID plus password is stated as a minimum two-component signature; Part 11 signature components and controls are more nuanced, and non-biometric signatures require at least two distinct identification components used in the prescribed sequence.",
+        "Fixed reviewer/approver matrices, review periods, numbering/revision schemes and document retention periods are organization-specific, not universal regulatory mandates.",
+        "The example assumes 7-year audit/CAPA retention and device-life-plus-two-year records without distinguishing applicable FDA, ISO, EU MDR, jurisdictional and product-specific requirements.",
+        "A metadata validator cannot demonstrate validated-system status, trustworthy audit trail, record integrity, signature linkage or procedural compliance."
+      ],
+      "required_controls": [
+        "Determine Part 11 applicability record-by-record against predicate rules and intended electronic record/signature use; verify current FDA guidance and applicable exemptions.",
+        "Implement validated systems with secure computer-generated time-stamped audit trails, authority checks, unique identity, signature manifestation/linkage and compliant signature components.",
+        "Set approval matrices, revision conventions, review cycles and retention from approved QMS procedures and applicable law/contract; retain legal holds and device-specific records.",
+        "Validate electronic systems across intended use, access, audit trail, backup/restore, change control and record retrieval; do not infer compliance from a checklist score.",
+        "Require QA/RA/legal review of controlled-document procedures and any regulatory retention or electronic-signature conclusion."
+      ],
+      "limitations": [
+        "document_validator.py and referenced Part 11/document-control guides were not inspected or executed.",
+        "No DMS, electronic signature system, quality records or production QMS was accessed.",
+        "No Part 11 validation or retention determination was performed; provenance and current regulatory mapping remain unverified."
+      ],
+      "source_blob_sha": "c461077f8eab1d14044cb2be98cd701cc056a9b4",
+      "verified_blob_sha": "c461077f8eab1d14044cb2be98cd701cc056a9b4",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-quality-manager-qmr",
+      "path": "skills/ra-qm-team/quality-manager-qmr/SKILL.md",
+      "sha": "5758133d08f0a1c8135ba601dfabcfe4a2926f19",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Lead QMR responsibilities, management review, quality KPIs/objectives, quality culture assessment and regulatory compliance oversight for medical-device QMS.",
+      "findings": [
+        "The QMR role and ISO 13485 clause references may be oversimplified or jurisdiction/organization-specific; authority and appointment must align with current standard and documented responsibility.",
+        "Fixed KPI targets (FPY, NC rate, CAPA effectiveness, complaint rate), review cadence and response bands are illustrative but may be misapplied as regulatory thresholds.",
+        "The quality-culture survey requires >60% response and analyzes by role/tenure; small cohorts can re-identify employees and create privacy or retaliation risks.",
+        "The quality investment scoring model uses arbitrary dollar bands and weighted factors; regulatory necessity, safety and risk should not be reduced to a compensatory score.",
+        "The skill includes management-review tracker scripts and quality records with complaint, personnel and regulatory data but lacks explicit access, confidentiality and retention controls."
+      ],
+      "required_controls": [
+        "Verify current ISO 13485 requirements and organizational appointment/authority; define responsibilities and escalation in controlled procedures.",
+        "Set KPI definitions, baselines, targets and thresholds from risk, product, process capability and historical data; label examples as illustrative.",
+        "Use voluntary/confidential culture surveys, aggregate small groups, suppress re-identifiable results and separate feedback from employment decisions.",
+        "Use non-compensatory safety/regulatory gates before weighted investment scoring; document rationale and decision authority.",
+        "Protect quality, complaint and employee data; inspect tracker before execution and preserve traceability and record controls."
+      ],
+      "limitations": [
+        "management_review_tracker.py and referenced management-review/KPI guides were not inspected or executed.",
+        "No management-review records, quality dashboards, employee survey, complaint or regulatory records were accessed.",
+        "No QMR appointment, management review or quality investment decision was made; provenance and license remain unverified."
+      ],
+      "source_blob_sha": "5758133d08f0a1c8135ba601dfabcfe4a2926f19",
+      "verified_blob_sha": "5758133d08f0a1c8135ba601dfabcfe4a2926f19",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-quality-manager-qms-iso13485",
+      "path": "skills/ra-qm-team/quality-manager-qms-iso13485/SKILL.md",
+      "sha": "4bc06b8841b01124044f283f3dd6b9cef9402ec1",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Implement and maintain ISO 13485:2016 QMS processes including document control, internal audit, process validation, supplier qualification, CAPA and certification readiness.",
+      "findings": [
+        "The document claims ISO 13485:2016 requirements but includes generic mandatory-document lists, exclusions, retention periods and response timelines that require clause-specific and jurisdictional validation.",
+        "Supplier qualification weights, score bands (>80 approved, 60–80 conditional), reject-rate thresholds and audit frequencies are arbitrary and may not reflect supplier risk or criticality.",
+        "The process validation guidance prescribes IQ/OQ/PQ and typical three-year revalidation; the applicable validation approach/frequency must be justified by process, change and risk rather than a universal cycle.",
+        "Record retention table includes device-life-plus-two-years and generic 7-year periods; applicable retention varies by jurisdiction, device, record and regulatory transition.",
+        "The audit checklist generator can create a checklist but cannot establish auditor competence, process effectiveness or regulatory conformity."
+      ],
+      "required_controls": [
+        "Map requirements to current applicable ISO edition, FDA QMSR/21 CFR Part 820 and target-market law; distinguish standard clauses from company best practice.",
+        "Risk-tier supplier qualification using product impact, process criticality, performance history, change notifications and ongoing monitoring; validate scorecard thresholds with evidence.",
+        "Select process validation lifecycle and revalidation triggers based on process capability, changes, risk and current standards; document protocol and objective evidence.",
+        "Set retention by applicable jurisdiction, device lifetime, record type and legal hold; do not use generic retention periods as compliance rules.",
+        "Use generated checklists as aids only; require qualified independent auditors and evidence-based review by QA/RA."
+      ],
+      "limitations": [
+        "qms_audit_checklist.py and referenced clause/template guides were not inspected or executed.",
+        "No supplier records, validation protocols, QMS documents, audit records or device history files were accessed.",
+        "No QMS implementation, supplier approval, validation or certification assessment was performed; provenance remains unverified."
+      ],
+      "source_blob_sha": "4bc06b8841b01124044f283f3dd6b9cef9402ec1",
+      "verified_blob_sha": "4bc06b8841b01124044f283f3dd6b9cef9402ec1",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-regulatory-affairs-head",
+      "path": "skills/ra-qm-team/regulatory-affairs-head/SKILL.md",
+      "sha": "dd0c3113338e09afbc15ed8cb789bf183ff33252",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Lead global medical-device regulatory strategy, FDA and EU MDR submissions, multi-market access, regulatory intelligence and agency/notified-body interactions.",
+      "findings": [
+        "Regulatory pathway decision tables and market-specific process descriptions are necessarily simplified; classification, predicate equivalence, clinical evidence and conformity routes are device- and jurisdiction-specific.",
+        "The skill's KPI targets for first-time approval, on-time submission and review-cycle compliance are business metrics, not regulatory acceptance criteria.",
+        "Global regulatory pathway and standards references are time-sensitive; no mandatory source dating or official-source verification workflow is embedded.",
+        "The regulatory tracker and submission-response workflows can affect high-consequence filings and agency communications, but there is no explicit qualified-review/sign-off gate for every submission or response.",
+        "Sample project names, markets, dates and status tables may be mistaken for actual submissions if copied without labeling."
+      ],
+      "required_controls": [
+        "Verify current official requirements and transition dates in each target market; maintain source URL, publication/effective date and impact assessment.",
+        "Make pathway and classification decisions from intended purpose, risk, evidence, current law and qualified regulatory/clinical review; document assumptions and alternatives.",
+        "Separate internal performance KPIs from statutory review clocks, acceptance criteria and approval requirements.",
+        "Require regulatory leadership, QA, clinical, engineering and legal sign-off before submission, agency response, labeling release or market claim.",
+        "Clearly mark example data as fictitious; protect confidential submissions and agency correspondence."
+      ],
+      "limitations": [
+        "regulatory_tracker.py and referenced FDA/EU/global pathway guides were not inspected or executed.",
+        "No regulatory submission, agency portal, technical file, clinical data or Notified Body correspondence was accessed.",
+        "No regulatory strategy, submission or compliance determination was produced; current market rules and provenance remain unverified."
+      ],
+      "source_blob_sha": "dd0c3113338e09afbc15ed8cb789bf183ff33252",
+      "verified_blob_sha": "dd0c3113338e09afbc15ed8cb789bf183ff33252",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-risk-management-specialist",
+      "path": "skills/ra-qm-team/risk-management-specialist/SKILL.md",
+      "sha": "4e78b9b451f371f02f8c579a4a114a23e6b2e624",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Implement ISO 14971 lifecycle risk management including hazard analysis, risk evaluation, control selection, residual risk and post-production monitoring.",
+      "findings": [
+        "The fixed 5×5 probability/severity matrix and frequency bands are not universal; ISO 14971 requires manufacturer-defined, justified risk acceptability criteria and probability-of-harm estimates where possible.",
+        "The statement that medium/high risk can be accepted when ALARP is demonstrated may not align with every organization's policy or applicable regulatory expectations; ALARP terminology is jurisdiction- and framework-dependent.",
+        "The example frequency bands (e.g. >10^-3 to <10^-6) can imply precise probabilities despite sparse data and unclear denominator/time horizon.",
+        "The risk acceptance table and benefit-risk triggers oversimplify the standard's requirement to evaluate overall residual risk and individual risks under the manufacturer's policy.",
+        "Risk calculator and FMEA RPN can encourage numeric prioritization that obscures severity and hazards; RPN is not a substitute for risk acceptability or safety justification."
+      ],
+      "required_controls": [
+        "Define and approve risk criteria in the risk management plan, including severity/probability scales, exposure denominator, uncertainty and acceptability rationale; tailor to device and lifecycle.",
+        "Use current ISO 14971 and applicable regulatory guidance; distinguish ALARP/AFAP terminology and requirements by jurisdiction and do not assume risk is acceptable solely by score.",
+        "Avoid false precision; document data sources, assumptions, uncertainty and rationale where probabilities cannot be estimated reliably.",
+        "Evaluate each risk and overall residual risk, benefit-risk, risk-control verification and new hazards; preserve traceability through production/post-production feedback.",
+        "Use RPN only as a prioritization aid; never allow a low RPN to mask catastrophic severity or bypass mandatory risk controls."
+      ],
+      "limitations": [
+        "risk_matrix_calculator.py and referenced ISO 14971/risk templates were not inspected or executed.",
+        "No device hazard file, clinical data, complaints, risk controls or post-market signals were accessed.",
+        "No risk acceptability or benefit-risk decision was made; standards mapping and provenance remain unverified."
+      ],
+      "source_blob_sha": "4e78b9b451f371f02f8c579a4a114a23e6b2e624",
+      "verified_blob_sha": "4e78b9b451f371f02f8c579a4a114a23e6b2e624",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-soc2-compliance",
+      "path": "skills/ra-qm-team/soc2-compliance/SKILL.md",
+      "sha": "8f41686236b45524066c4d78e6fad4553f5141dc",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Prepare SaaS organizations for SOC 2 Type I/II by mapping Trust Services Criteria, building control matrices, collecting evidence, analyzing gaps and monitoring continuous compliance.",
+      "findings": [
+        "The Type I/II duration and cost ranges, readiness timeline, scoring bands and audit preparation windows are market estimates and vary by auditor, scope, system boundaries and readiness.",
+        "The TSC description is a useful overview but criteria/control mappings and references may be version-sensitive; the 2017 Trust Services Criteria were revised and organizations must use applicable current criteria and points of focus.",
+        "A readiness score (90–100 audit ready) can imply assurance; SOC 2 reports are CPA examination opinions based on defined scope and criteria, not certification scores or guaranteed readiness.",
+        "Vendor requirements such as mandatory SOC 2 Type II for critical vendors and annual reassessment are prescriptive policies, not universal AICPA requirements; complementary user entity controls and subservice organization treatment need entity-specific assessment.",
+        "Automated evidence gathering, IaC snapshots, screenshots and continuous monitoring can expose secrets, customer data and privileged configurations; retention, integrity and auditor access controls are incomplete."
+      ],
+      "required_controls": [
+        "Use current AICPA Trust Services Criteria and applicable description criteria; document system boundary, selected categories, subservice method, CUECs and carve-outs with the CPA firm.",
+        "Treat cost, duration and readiness scores as planning estimates only; do not describe SOC 2 as certification or guarantee audit outcome.",
+        "Define evidence population, sampling, period, control owner, integrity, timestamp, retention and secure auditor access; avoid screenshots containing secrets or unrelated customer data.",
+        "Risk-tier vendor due diligence to the organization's policy, contract and actual data access; verify independent reports, scope, period, exceptions and bridge letters.",
+        "Require independent CPA auditor judgment; internal gap tools support preparation but do not provide an attestation opinion."
+      ],
+      "limitations": [
+        "control_matrix_builder.py, evidence_tracker.py, gap_analyzer.py and referenced TSC/evidence guides were not inspected or executed.",
+        "No control evidence, vendor reports, customer data, audit firm or production systems were accessed.",
+        "No SOC 2 readiness score or audit opinion was produced; current AICPA criteria and provenance remain unverified."
+      ],
+      "source_blob_sha": "8f41686236b45524066c4d78e6fad4553f5141dc",
+      "verified_blob_sha": "8f41686236b45524066c4d78e6fad4553f5141dc",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    }
+  ]
+}

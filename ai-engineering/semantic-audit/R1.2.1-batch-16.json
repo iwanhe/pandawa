@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0.0",
+  "batch": 16,
+  "generated_at": "2026-12-09",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review_method": "Full SKILL.md content review; source Git blob SHA matched canonical registry. Referenced scripts/hooks/assets, upstream provenance/license, and runtime behavior were not inspected or executed.",
+  "summary": {
+    "documents_reviewed": 6,
+    "remaining_semantic_pending": 102,
+    "promotion_eligible": 0,
+    "original_skill_files_modified": 0,
+    "skills_or_scripts_executed": 0
+  },
+  "entries": [
+    {
+      "path": "skills/engineering/interview-system-designer/SKILL.md",
+      "sha": "32f1c6640eeec3138ef294788f069167dc9c8cfb",
+      "name": "interview-system-designer",
+      "domain": "people-operations/hiring",
+      "risk": "R2-domain-expert-validation",
+      "purpose": "Design structured, role-specific interview loops, competency assessment, scoring rubrics and interviewer calibration.",
+      "capabilities": [
+        "Interview loop and round planning",
+        "Question banks and role/level competency mapping",
+        "Scoring rubric and panel calibration",
+        "Bias-reduction checklist and outcome-based review"
+      ],
+      "dependencies": [
+        "scripts/interview_planner.py",
+        "references/interview-frameworks.md",
+        "references/bias_mitigation_checklist.md",
+        "references/competency_matrix_templates.md",
+        "references/debrief_facilitation_guide.md"
+      ],
+      "overlap": [
+        "HR/talent acquisition and competency-framework skills: adjacent; keep this as interview-process design specialist",
+        "Product/project role advisors: role-specific question content may be reused, but not the hiring workflow"
+      ],
+      "findings": [
+        "A local Python planner is invoked but its implementation is not included in this SKILL.md review; treat its output as unverified until script review.",
+        "Hiring rubrics and outcome data can encode historical bias or proxy protected traits; require job-related criteria, structured evidence, accessibility and periodic adverse-impact review by qualified HR/legal experts.",
+        "The quarterly quality-of-hire feedback loop needs privacy, retention and access controls; do not ingest identifiable candidate/interviewer data into general LLM context without approved handling."
+      ],
+      "decision": "RETAIN AS SPECIALIZED HIRING-PROCESS DESIGN; R2 because decisions affect employment and fairness. Human HR/legal validation required; no autonomous candidate ranking or hiring decisions."
+    },
+    {
+      "path": "skills/engineering/karpathy-coder/SKILL.md",
+      "sha": "334460b191cfd12bbf28515ba7de8cbd7c5deda8",
+      "name": "karpathy-coder",
+      "domain": "engineering-quality/code-discipline",
+      "risk": "R3-external-integration-or-execution",
+      "purpose": "Enforce assumption disclosure, simplicity, surgical diffs and verifiable goals through instructions, analyzers, reviewer agent, slash command and pre-commit hook.",
+      "capabilities": [
+        "Assumption and ambiguity surfacing",
+        "Complexity and diff-noise analysis",
+        "Goal/test verification discipline",
+        "Sub-agent review and pre-commit warning gate",
+        "Cross-tool adaptation for Claude Code, Codex and other agent CLIs"
+      ],
+      "dependencies": [
+        "scripts/complexity_checker.py",
+        "scripts/diff_surgeon.py",
+        "scripts/assumption_linter.py",
+        "scripts/goal_verifier.py",
+        "hooks/karpathy-gate.sh",
+        "karpathy-reviewer agent",
+        "/karpathy-check command",
+        "Claude Code plugin or copied CLAUDE.md/AGENTS.md"
+      ],
+      "overlap": [
+        "code-reviewer: broad correctness/security review; Karpathy Coder targets LLM overcoding and assumption failures",
+        "self-eval: post-task quality reflection; complementary",
+        "focused-fix: implementation orchestration; Karpathy principles constrain change scope"
+      ],
+      "findings": [
+        "Pre-commit hook executes local scripts against staged changes; even a warning-only hook is executable code and needs static review before installation.",
+        "The skill describes tools as stdlib-only, but dependency and behavior claims must be confirmed from source; no scripts/hooks were executed.",
+        "The rule to avoid speculative work is useful but should not suppress necessary security, accessibility, reliability or maintainability requirements explicitly implied by the task.",
+        "The source quotes and social-post attribution should be checked against the cited upstream source and license/quotation obligations before redistribution."
+      ],
+      "decision": "RETAIN AS SPECIALIZED CODING-DISCIPLINE SKILL; R3 due hook and local script execution. Do not auto-install hooks or run analyzers on untrusted code without sandbox and user authorization."
+    },
+    {
+      "path": "skills/engineering/llm-cost-optimizer/SKILL.md",
+      "sha": "3dd225074759f1ac0a5814a3d08372434a2470db",
+      "name": "llm-cost-optimizer",
+      "domain": "ai-engineering/cost-observability",
+      "risk": "R1-advisory-or-local",
+      "purpose": "Measure and reduce LLM API spend using instrumentation, model routing, caching, output controls, batching, budgets and cost observability.",
+      "capabilities": [
+        "Per-request token/cost instrumentation plan",
+        "Workload classification and model-routing design",
+        "Prompt and semantic caching recommendations",
+        "Output-length controls and request batching",
+        "Budget envelopes, anomaly alerts and graceful degradation"
+      ],
+      "dependencies": [
+        "LLM provider pricing and API capabilities",
+        "Application telemetry and billing data",
+        "Potential GPTCache/LangChain/Redis/embedding infrastructure"
+      ],
+      "overlap": [
+        "senior-prompt-engineer: prompt quality; cost skill optimizes cost subject to quality floor",
+        "rag-architect: retrieval architecture explicitly excluded",
+        "observability-designer: broad telemetry; cost skill specializes cost dimensions",
+        "performance-profiler: latency/cost tradeoffs"
+      ],
+      "findings": [
+        "Savings percentages, cache hit-rate targets, cosine thresholds and claims such as 80% of requests being simple are presented as generic figures without workload evidence; label as hypotheses and benchmark on the actual provider, model, pricing and traffic.",
+        "Model examples and provider caching semantics/pricing can become stale; require date-stamped provider documentation and a current model/pricing matrix before recommendations.",
+        "Semantic-cache similarity alone is not a safety criterion: tenant/user isolation, authorization, freshness, prompt/context versioning and response privacy must be checked before serving cached output.",
+        "Cost logging should minimize or redact prompts, outputs, identifiers and sensitive payloads; token/cost observability must not become a content-exfiltration path."
+      ],
+      "decision": "RETAIN AS ADVISORY COST-ENGINEERING SPECIALIST; R1. All savings estimates are conditional, measured outcomes; refresh provider details before production design. No automatic model routing or budget changes."
+    },
+    {
+      "path": "skills/engineering/llm-wiki/SKILL.md",
+      "sha": "b1080ef2c5d21b3e5fe63339dfc86fe0341c7fbf",
+      "name": "llm-wiki",
+      "domain": "knowledge-management/llm",
+      "risk": "R3-external-integration-or-execution",
+      "purpose": "Maintain a persistent, cross-linked Obsidian knowledge base by ingesting immutable source files, updating wiki pages, querying and linting knowledge.",
+      "capabilities": [
+        "Incremental source ingestion and summaries",
+        "Entity/concept/source/comparison/synthesis pages",
+        "Index and append-only log maintenance",
+        "Wiki query and citation synthesis",
+        "Orphan, stale-page, broken-link and graph linting"
+      ],
+      "dependencies": [
+        "Obsidian vault and filesystem write access",
+        "scripts/init_vault.py",
+        "scripts/ingest_source.py",
+        "scripts/update_index.py",
+        "scripts/append_log.py",
+        "scripts/wiki_search.py",
+        "scripts/lint_wiki.py",
+        "scripts/graph_analyzer.py",
+        "scripts/export_marp.py",
+        "Slash commands and wiki agents"
+      ],
+      "overlap": [
+        "para-memory-files: personal knowledge organization; distinct PARA structure can feed wiki",
+        "obsidian-vault: lightweight vault helper; this is the ongoing knowledge-maintenance workflow",
+        "rag-design/rag-architect: retrieval augmentation may complement, not replace, curated wiki"
+      ],
+      "findings": [
+        "The raw/ immutable-source versus wiki/ writable separation is a strong integrity boundary, but the scripts and agent prompts must be checked to ensure it is enforced, not merely described.",
+        "Personal, health, psychology, journaling and business/team source examples may contain highly sensitive information; require vault encryption/access control, approved source scope, retention and redaction before ingestion.",
+        "LLM-generated synthesis and cross-links can introduce false claims or merge entities; retain source-level citations, provenance, contradiction handling and human review for consequential content.",
+        "The quick start and commands create/modify persistent files; use a user-designated vault, preview diffs, backups and explicit approval before bulk ingestion or edits."
+      ],
+      "decision": "RETAIN AS SPECIALIZED KNOWLEDGE-MANAGEMENT WORKFLOW; R3 due persistent filesystem writes and multi-agent file operations. Never write raw/; explicit vault scope and human-reviewed diffs required."
+    },
+    {
+      "path": "skills/engineering/mcp-server-builder/SKILL.md",
+      "sha": "3f7aad370de58587ccd3cc5832b27e070ab6f15e",
+      "name": "mcp-server-builder",
+      "domain": "ai-engineering/mcp-integration",
+      "risk": "R3-external-integration-or-execution",
+      "purpose": "Generate and validate Python or TypeScript MCP server scaffolds from OpenAPI contracts, with emphasis on schema quality, compatibility and safe tool evolution.",
+      "capabilities": [
+        "OpenAPI operation to MCP tool manifest transformation",
+        "Python/TypeScript server scaffolding",
+        "Tool naming and JSON schema validation",
+        "Auth, versioning and backward-compatibility design",
+        "Unit, contract, integration and resilience testing guidance"
+      ],
+      "dependencies": [
+        "scripts/openapi_to_mcp.py",
+        "scripts/mcp_validator.py",
+        "OpenAPI specs",
+        "Python or TypeScript MCP runtime",
+        "Target API credentials/network and staging API for integration testing"
+      ],
+      "overlap": [
+        "mcp-design: conceptual MCP architecture; builder focuses generated scaffold and contract validation",
+        "api-design/openapi skills: source contract preparation",
+        "agent-tooling/integration skills: runtime operations and deployment"
+      ],
+      "findings": [
+        "The allowlist and secret-redaction controls are useful but insufficient alone; generated handlers need SSRF-resistant URL resolution, DNS/IP checks, redirect controls, bounded response sizes/timeouts, auth-scope minimization and tenant isolation.",
+        "OpenAPI descriptions and examples are untrusted input; generated code must not embed instructions, credentials, arbitrary host access or unsafe deserialization.",
+        "Integration testing against staging still makes network/API calls and may mutate remote state; require explicit environment, scoped test credentials, disposable fixtures and confirmation for writes.",
+        "No arbitrary URL proxying is a strong baseline; generated tools should bind destinations to configured trusted origins rather than tool-call parameters."
+      ],
+      "decision": "RETAIN AS SPECIALIZED MCP IMPLEMENTATION SKILL; R3 due generated executable code and external API connectivity. Static review and sandbox tests required; no publish/deploy or production credentials by default."
+    },
+    {
+      "path": "skills/engineering/migration-architect/SKILL.md",
+      "sha": "3a547d8e23da76732e66d0e9a69f991f5641f057",
+      "name": "migration-architect",
+      "domain": "engineering/migration",
+      "risk": "R3-external-integration-or-execution",
+      "purpose": "Plan phased system, database, service and infrastructure migrations with compatibility analysis, data reconciliation, cutover and rollback strategies.",
+      "capabilities": [
+        "Expand-contract and parallel-schema planning",
+        "Bulk, incremental, dual-write and CDC strategy",
+        "Strangler, parallel-run and canary service migration",
+        "Data reconciliation and rollback runbook generation",
+        "Risk, stakeholder and success-metric planning"
+      ],
+      "dependencies": [
+        "scripts/migration_planner.py",
+        "scripts/compatibility_checker.py",
+        "scripts/rollback_generator.py",
+        "Database/API/infrastructure tooling referenced by future runbooks",
+        "CI/CD and monitoring platforms"
+      ],
+      "overlap": [
+        "database-migration skills: schema/data migration implementation; this skill is cross-system strategy and governance",
+        "cloud-migration/solution-architect skills: infrastructure planning overlap; retain as migration lifecycle specialist",
+        "release/deployment skills: execution/cutover coordination"
+      ],
+      "findings": [
+        "The sample feature-flag code uses Python's built-in hash(), which is process-randomized by default and therefore unsuitable for stable cross-process cohort assignment; use a stable cryptographic hash and deterministic rollout design.",
+        "Dual-write and distributed-transaction patterns are presented too broadly; require explicit consistency model, idempotency, outbox/CDC design, conflict handling and reconciliation semantics.",
+        "Rollback of schema/data changes is not always reversible; define forward-fix, restore point, write-freeze, data-loss window and tested recovery decision points rather than promising generic rollback.",
+        "The skill includes SQL repair examples, Terraform infrastructure snippets and rollback/data-recovery procedures; these must be treated as design examples, not executable production instructions. Production DB or infrastructure actions require R4 operational controls."
+      ],
+      "decision": "RETAIN AS SPECIALIZED MIGRATION-STRATEGY SKILL; R3 for tooling and operational runbooks, with R4 controls on production database/deployment/data-recovery actions. No automatic execution."
+    }
+  ],
+  "cross_skill_findings": [
+    "Interview System Designer belongs in an HR/hiring domain pack and is not a general engineering interview or technical test generator; employment/fairness outputs need HR/legal oversight.",
+    "Karpathy Coder complements code-reviewer and focused-fix rather than replacing them; its differentiator is LLM-specific assumption, overengineering and diff-discipline enforcement.",
+    "LLM Cost Optimizer should own cost instrumentation and model/caching economics, while senior-prompt-engineer owns prompt quality, rag-architect owns retrieval design and observability-designer owns broader telemetry.",
+    "LLM Wiki is a curated persistent knowledge-maintenance workflow, distinct from one-shot RAG and lightweight Obsidian vault helpers; privacy and source provenance are central.",
+    "MCP Server Builder is an implementation/scaffolding capability downstream of API/OpenAPI design; generated MCP tools need strict destination and auth boundaries.",
+    "Migration Architect is cross-system migration planning and governance, adjacent to database migration and cloud architecture skills; production data and infrastructure operations require R4 controls."
+  ],
+  "global_controls": [
+    "All six remain non-promotable; upstream provenance, license, referenced-code review and compatibility gates remain open.",
+    "No script, hook, MCP server, API integration, Obsidian vault, database migration, deployment or external service was executed.",
+    "Employment/candidate data requires privacy, fairness and qualified HR/legal validation.",
+    "Persistent wiki writes require a user-designated vault, immutable raw-source boundary, backup and reviewed diffs.",
+    "Generated MCP servers require SSRF-safe configured origins, least-privilege auth, redacted logs, sandbox tests and explicit deployment approval.",
+    "Migration examples are advisory; production database, data recovery and infrastructure changes require R4 controls, tested backup/restore and explicit human authorization."
+  ]
+}

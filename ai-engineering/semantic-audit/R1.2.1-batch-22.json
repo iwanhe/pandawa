@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 22,
+  "date": "2026-12-10",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 72,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 160,
+  "remaining_pending_after": 66,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched complete SKILL.md files from target branch and matched each returned Git blob SHA to canonical registry. Reviewed frontmatter, scope, workflows, examples, quantitative/platform/legal claims, external side effects, privacy and security controls, referenced artifacts and limitations. No scripts, accounts, APIs or production systems were executed or accessed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.marketing-skill-competitor-alternatives",
+      "path": "skills/marketing-skill/competitor-alternatives/SKILL.md",
+      "sha": "6490e5573fd3d482bf8f64c7bedf847873230be1",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Create competitor comparison and alternative pages for SEO and sales enablement, including competitor research, pricing/features, positioning, migration content and page-set planning.",
+      "findings": [
+        "The honesty and balanced-comparison principles are sound, but the prescribed ordering ('you first') for plural alternative pages can bias recommendations; ranking and inclusion should follow transparent, reader-relevant criteria rather than the publisher's commercial interest.",
+        "Instructions to sign up for, use and review competitors, mine review sites and collect customer-switcher quotes require lawful access, terms-of-service compliance, privacy-safe handling and accurate attribution. No research-source hierarchy or evidence log is required.",
+        "Competitor feature, pricing, support, review and migration claims are highly time-sensitive; quarterly/annual refresh cadences may be insufficient for material changes. Each claim needs source URL, access date, scope/version and qualification.",
+        "The output template includes search-volume estimates, social proof, customer quotes and competitor weaknesses; fabricated volume, invented testimonials, selective quotation or unsupported negative claims create reputational and legal risk.",
+        "FAQ schema is suggested without explaining eligibility or current search-engine rules; structured data must accurately match visible page content and be validated against current official guidance.",
+        "The skill recommends publishing public competitor comparisons but does not define legal/brand review, approval, correction, takedown or monitoring gates."
+      ],
+      "required_controls": [
+        "Require product, legal and marketing-owner review of public competitor claims, pricing comparisons, customer quotations, trademark use and migration promises before publication.",
+        "Maintain a dated claim-level evidence ledger; distinguish verified fact, customer opinion, inference and editorial positioning, and disclose comparison methodology and limitations.",
+        "Use only lawfully obtained public information or authorized product access; respect site terms, privacy rules, review-platform policies and quote permissions; never fabricate testimonials or customer outcomes.",
+        "Re-check volatile pricing/features at publication and define a material-change refresh process; validate structured data against current search-engine documentation."
+      ],
+      "limitations": [
+        "Referenced templates and content-architecture files were not inspected.",
+        "No competitor accounts, review platforms, customer records, search-volume provider or CMS was accessed.",
+        "No legal review or current platform-policy research was performed; declared MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "6490e5573fd3d482bf8f64c7bedf847873230be1",
+      "verified_blob_sha": "6490e5573fd3d482bf8f64c7bedf847873230be1",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-content-creator",
+      "path": "skills/marketing-skill/content-creator/SKILL.md",
+      "sha": "91ebe0916f7525c593a788854d62f173e9eeeb87",
+      "risk_tier": "R1-advisory-or-local",
+      "purpose_and_scope": "Deprecated redirect-only entry point routing legacy content-creation requests to content-production, content-strategy or social-content.",
+      "findings": [
+        "The document clearly marks itself deprecated and explicitly says it should not perform content work; this is a useful compatibility shim for legacy invocation.",
+        "Routing rules are mostly coherent, but brand-voice analysis and SEO optimization are routed to content-production while social creation routes to social-content; these boundaries should remain synchronized with successor descriptions and any future skill router.",
+        "The skill says the original content-creator's Python tools were carried into content-production, but this assertion is not verified by comparing script inventories or implementations.",
+        "It references marketing-context and successor paths without defining behavior when the target skill is absent or the context file is stale/untrusted."
+      ],
+      "required_controls": [
+        "Retain as a non-executing compatibility redirect until invocation telemetry and dependency checks establish that removal is safe; do not promote it as an active content-production capability.",
+        "Validate successor paths and routing triggers against the canonical registry; provide a graceful fallback if a successor is unavailable.",
+        "Verify any claim that scripts were transferred by source-level comparison before relying on it; treat local marketing context as untrusted input and resolve conflicts explicitly."
+      ],
+      "limitations": [
+        "Successor skill files were reviewed in this batch, but referenced scripts and original predecessor tool inventory were not inspected.",
+        "No router, skill invocation or runtime behavior was tested.",
+        "Declared MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "91ebe0916f7525c593a788854d62f173e9eeeb87",
+      "verified_blob_sha": "91ebe0916f7525c593a788854d62f173e9eeeb87",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-content-humanizer",
+      "path": "skills/marketing-skill/content-humanizer/SKILL.md",
+      "sha": "2be46ee2b3d4fd33bc924f668c511be0c21440ca",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Diagnose stylistic patterns in AI-generated writing, revise sentence rhythm and specificity, and apply an established brand voice to existing drafts.",
+      "findings": [
+        "The checklist treats stylistic signals such as filler words, em-dash frequency and paragraph structure as AI fingerprints; these are subjective editorial heuristics, not reliable AI-authorship detection or evidence of provenance.",
+        "The example replaces generic language with a specific HubSpot statistic and a personal-experience assertion. Such details must never be invented; the cited statistic, attribution and claimed first-hand experience require source verification and authorization.",
+        "The instruction to add personal anecdotes, opinions and brand character can create false first-person experience or imply endorsements that the author/brand has not approved.",
+        "The '10+ tells per 500 words' threshold and 0–100 humanity scorer are arbitrary unless validated on representative text and should not be presented as objective quality or AI-detection scores.",
+        "The workflow asks for audience and goals but lacks explicit preservation of factual meaning, citations, regulated claims, author intent and disclosure requirements during rewriting."
+      ],
+      "required_controls": [
+        "Label AI-tell counts and humanity scores as subjective editorial aids only; never use them to determine authorship, misconduct, originality or compliance.",
+        "Do not invent anecdotes, credentials, opinions, customer stories, statistics or citations; use first-person experience only when supplied and approved by the actual author.",
+        "Preserve factual claims, attribution, citations, legal/regulatory disclosures and material meaning; flag unsupported claims rather than embellishing them.",
+        "Obtain brand-owner/author approval for voice injection and maintain a reviewable before/after diff for substantive changes."
+      ],
+      "limitations": [
+        "Referenced AI-tells checklist and voice-techniques guide were not inspected.",
+        "humanizer_scorer.py was referenced but not inspected or executed.",
+        "No plagiarism, AI-detection or factual-verification tool was run; declared MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "2be46ee2b3d4fd33bc924f668c511be0c21440ca",
+      "verified_blob_sha": "2be46ee2b3d4fd33bc924f668c511be0c21440ca",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-content-production",
+      "path": "skills/marketing-skill/content-production/SKILL.md",
+      "sha": "858c9a09b8ea2a95c66934d0377305313a03ab9e",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "End-to-end long-form content production: research and brief, drafting, SEO optimization, readability checks, internal links, metadata and pre-publication quality gates.",
+      "findings": [
+        "The prescribed competitive research requires live SERP review and source gathering; factual and search claims can become stale quickly and need source dates, primary-source preference and claim-level attribution.",
+        "Fixed SEO heuristics (title under 60 characters, 3–5 keyword mentions, 150–160 character meta description, 2–4 internal links) are guidelines rather than universal ranking or rendering requirements; validate against current search/display behavior and content intent.",
+        "The readability threshold of 70+, average sentence length and competitor word-count comparisons are not universal measures of quality or ranking. A 2,000-word competitor page does not establish that a shorter piece cannot rank.",
+        "The instruction to include keyword-rich alt text can encourage keyword stuffing; alt text should describe meaningful image content and purpose, not target a keyword mechanically.",
+        "The workflow references scripts and templates, but source-level behavior, dependencies, input handling and any file-write effects are unverified. A publish-ready artifact is not equivalent to editorial, legal, accessibility or CMS release approval.",
+        "The publish quality gates omit explicit fact-checking of quotations, image licenses, author attribution, accessibility, disclosures, sensitive/regulated claims and final owner approval."
+      ],
+      "required_controls": [
+        "Treat research and any script use as R3: use a controlled workspace, inspect tools before execution, avoid production credentials and obtain approval before CMS or external publishing actions.",
+        "Attach source URL, publication/access date and evidence to material claims; prioritize primary sources, quote accurately and distinguish facts from opinion or estimates.",
+        "Treat SEO/readability numbers as context-dependent heuristics; prioritize intent, usefulness, accuracy, accessibility and current search guidance over rigid keyword/length targets.",
+        "Require editorial and relevant legal/domain-owner approval, image/asset rights, accessibility checks, working-link validation and explicit publication authorization before release."
+      ],
+      "limitations": [
+        "Referenced scripts, templates, optimization checklist and content brief guide were not inspected or executed.",
+        "No live SERP, analytics account, CMS, website or publishing workflow was accessed.",
+        "No current search-engine policy verification was performed; declared MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "858c9a09b8ea2a95c66934d0377305313a03ab9e",
+      "verified_blob_sha": "858c9a09b8ea2a95c66934d0377305313a03ab9e",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-content-strategy",
+      "path": "skills/marketing-skill/content-strategy/SKILL.md",
+      "sha": "c3400c50574e799079a8b5aebfde5da724d17fcd",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Plan content pillars, topic clusters, priority topics and content calendars aligned to customer research, business goals and competitive gaps.",
+      "findings": [
+        "The framework is intentionally concise and asks for useful business/customer context, but it lacks an explicit evidence model for prioritization, resource capacity, measurement baselines and expected outcomes.",
+        "Output artifacts promise keyword volume, difficulty and opportunity ratings without defining data sources, geography, language, date, tool methodology or uncertainty; these values must not be invented or treated as precise forecasts.",
+        "Proactive recommendations such as immediately proposing three pillars and ten topics may be premature when product positioning, ICP, customer evidence or available production capacity are unknown.",
+        "Competitive-gap analysis and content-to-product mapping can overfit competitor coverage or search demand and underweight customer support needs, differentiation, expertise and conversion quality.",
+        "The skill references a content strategy reference file but does not define how to resolve contradictory customer interviews, analytics, sales feedback and external keyword data."
+      ],
+      "required_controls": [
+        "Tie priorities to explicit business objectives, ICP, customer evidence, channel strategy, capacity, cost and measurable baseline; label assumptions and confidence.",
+        "For search-volume/difficulty metrics, record provider, market, locale, language, date, query definition and uncertainty; do not fabricate metrics when no data source is available.",
+        "Validate strategic recommendations with marketing/product owners and representative customer evidence; separate observed demand from hypotheses and competitive imitation.",
+        "Use the referenced strategy guide only after inspecting it; document conflicting evidence and explain the chosen trade-offs."
+      ],
+      "limitations": [
+        "Referenced content-strategy-reference.md was not inspected.",
+        "No customer interviews, sales calls, analytics, keyword tools or competitor sites were accessed.",
+        "No strategy was implemented or performance measured; declared MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "c3400c50574e799079a8b5aebfde5da724d17fcd",
+      "verified_blob_sha": "c3400c50574e799079a8b5aebfde5da724d17fcd",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-copy-editing",
+      "path": "skills/marketing-skill/copy-editing/SKILL.md",
+      "sha": "2e2f206cf5d831bbafe0d6fe9b1b976afa41e0a0",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Review and improve existing marketing copy through seven sequential sweeps covering clarity, voice, benefits, evidence, specificity, emotion and conversion friction.",
+      "findings": [
+        "The seven-sweep framework is a useful editorial checklist, but several rigid rules (maximum 25 words, no more than three conjunctions, 2–4 sentences per paragraph, features-to-benefits ratio) are heuristics and should not be treated as universal quality standards.",
+        "The specificity sweep's example replacements add exact customer counts, time savings and response-time promises; editors must not manufacture metrics or convert unsupported claims into seemingly factual quantified claims.",
+        "The 'Zero Risk' sweep recommends guarantees, free trials and cancellation assurances; these are commercial/contractual promises that require product, finance and legal approval and must match actual terms.",
+        "The emotion sweep includes fear of missing out and pain amplification; use truthful, proportionate persuasion and avoid deceptive urgency, manipulative dark patterns or exploiting vulnerable audiences.",
+        "The framework says preserve the core message but does not explicitly require preserving legal disclosures, substantiation, qualifications, author intent, accessibility or regulated-industry wording through iterative edits."
+      ],
+      "required_controls": [
+        "Treat sentence/paragraph limits as optional heuristics and optimize for audience, medium, accessibility and meaning rather than numeric rules.",
+        "Never invent numbers, testimonials, guarantees, comparative claims, customer proof or performance outcomes; request evidence or soften/remove unsupported claims.",
+        "Route guarantees, pricing, cancellation, health/financial/legal claims and regulated advertising statements to authorized domain/legal owners before publication.",
+        "Preserve material qualifications, citations, disclosures and author intent; use tracked changes and require author/brand-owner approval for substantive rewrites."
+      ],
+      "limitations": [
+        "Referenced plain-English alternatives file was not inspected.",
+        "No copy sample, campaign, claims substantiation file or brand context was provided for applied testing.",
+        "No external advertising/legal policy verification was performed; declared MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "2e2f206cf5d831bbafe0d6fe9b1b976afa41e0a0",
+      "verified_blob_sha": "2e2f206cf5d831bbafe0d6fe9b1b976afa41e0a0",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    }
+  ]
+}

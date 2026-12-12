@@ -1,0 +1,28 @@
+name: Skill Library Audit
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - "scripts/audit_skill_library.py"
+      - ".github/workflows/skill-library-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "scripts/audit_skill_library.py"
+      - ".github/workflows/skill-library-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  structural-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit skill metadata, archives and Python syntax
+        run: python scripts/audit_skill_library.py

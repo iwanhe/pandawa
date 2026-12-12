@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 29,
+  "date": "2026-12-10",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 30,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 202,
+  "remaining_pending_after": 24,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched each complete SKILL.md from target branch and verified Git blob SHA against canonical registry. Reviewed scope, workflows, quantitative claims, scripts, integrations, privacy, safety, dependencies and side effects; no scripts or integrations were executed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.product-team-product-discovery",
+      "path": "skills/product-team/product-discovery/SKILL.md",
+      "sha": "17265eec8bcc4c5e2b8554bfb8c7483c4fc3ab56",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Structure product discovery through outcome framing, opportunity-solution trees, assumption mapping, customer interviews, prototypes and time-boxed discovery sprints.",
+      "findings": [
+        "Minimum opportunity and experiment quotas are arbitrary; discovery quality depends on context and evidence saturation.",
+        "Interview repetition, workaround behavior and willingness-to-solve lack sampling, recruitment bias, consent, privacy and research ethics guidance.",
+        "Risk/certainty scoring is qualitative and may imply precision; assumptions may be correlated.",
+        "Fake-door and concierge tests can mislead or damage trust if users are deceived or exposed to unavailable functionality."
+      ],
+      "required_controls": [
+        "Treat quotas and sprint duration as heuristics; set evidence thresholds based on decision risk, segment diversity and saturation.",
+        "Use informed consent, data minimization, secure transcript handling and representative recruitment; avoid leading questions and disclose prototypes/limited availability where material.",
+        "Record evidence, counterevidence, sample limitations and confidence; distinguish observed behavior from stated preference and causal inference.",
+        "Predefine ethical guardrails, success/failure criteria and stop conditions for fake-door, beta and concierge experiments."
+      ],
+      "limitations": [
+        "assumption_mapper.py and discovery-frameworks.md were not inspected or executed.",
+        "No interviews, support tickets, analytics, prototype tests or user data were accessed.",
+        "No discovery decision or experiment was run; provenance and license remain unverified."
+      ],
+      "source_blob_sha": "17265eec8bcc4c5e2b8554bfb8c7483c4fc3ab56",
+      "verified_blob_sha": "17265eec8bcc4c5e2b8554bfb8c7483c4fc3ab56",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-product-manager-toolkit",
+      "path": "skills/product-team/product-manager-toolkit/SKILL.md",
+      "sha": "47747df0ea4070d171edb03d169e669511ac2e27",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Support product managers with RICE prioritization, interview synthesis, PRD creation, discovery workflows, roadmap planning and go-to-market preparation.",
+      "findings": [
+        "RICE inputs and confidence values are subjective; no calibration or sensitivity to uncertain estimates is guaranteed.",
+        "Five-to-eight interviews per segment and a three-mention pattern threshold are simplistic; frequency is not prevalence and qualitative samples are not statistically representative.",
+        "A fixed 20% capacity reserve and generic PRD timelines are heuristics without org-specific evidence.",
+        "NLP sentiment, pain-point extraction, JTBD and quote extraction can misclassify context or sensitive information; extracted quotes need source verification and consent.",
+        "CLI tools process transcripts/CSV but privacy, retention, redaction and dependency controls are unspecified."
+      ],
+      "required_controls": [
+        "Use RICE as a decision aid with documented assumptions, ranges and sensitivity analysis; do not treat rank as objective truth.",
+        "Recruit diverse participants based on research questions; report sample and selection bias, and avoid frequency thresholds as proof of prevalence.",
+        "Calibrate capacity buffers and PRD timelines using historical delivery data, dependencies and risk.",
+        "Human-verify NLP findings and quotes against source context; redact personal data and honor recording consent and retention policies.",
+        "Inspect and sandbox scripts; validate inputs/outputs and protect interview transcripts and customer data."
+      ],
+      "limitations": [
+        "Scripts, RICE guide, PRD templates and sample inputs were not inspected or executed.",
+        "No board, CRM, analytics, transcripts, customer records or integrations were accessed.",
+        "No prioritization, interview analysis, roadmap or PRD was produced; provenance and license remain unverified."
+      ],
+      "source_blob_sha": "47747df0ea4070d171edb03d169e669511ac2e27",
+      "verified_blob_sha": "47747df0ea4070d171edb03d169e669511ac2e27",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-product-strategist",
+      "path": "skills/product-team/product-strategist/SKILL.md",
+      "sha": "9afe4640826357f80f87426f00bf73a3519f116f",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Generate cascaded company, product and team OKRs, quarterly strategy choices, alignment scores, team configuration and strategic planning artifacts.",
+      "findings": [
+        "Fixed alignment targets and 3–5 objective/key-result limits are heuristics, not universal quality thresholds.",
+        "Example cascades proportionally allocate MAU and contribution percentages, risking false attribution and local optimization.",
+        "Sample metrics can look authoritative despite being illustrative or unsupported.",
+        "Alignment, coverage and balance scores are undefined and may reward structural linkage rather than outcome quality."
+      ],
+      "required_controls": [
+        "Treat scores, contribution percentages and objective-count guidance as configurable prompts, not compliance thresholds; publish scoring definitions.",
+        "Set outcome-based KRs with baseline, target, owner, timeframe, data source and controllability; avoid mechanical apportionment.",
+        "Clearly mark generated/sample metrics as illustrative and validate inputs with owners.",
+        "Review gaming, conflicting incentives, dependencies, capacity and local optimization before stakeholder adoption."
+      ],
+      "limitations": [
+        "okr_cascade_generator.py, strategy references and sample JSON were not inspected or executed.",
+        "No company strategy, KPI source, org chart, HR data or planning system was accessed.",
+        "No OKRs or strategic decisions were generated; provenance and license remain unverified."
+      ],
+      "source_blob_sha": "9afe4640826357f80f87426f00bf73a3519f116f",
+      "verified_blob_sha": "9afe4640826357f80f87426f00bf73a3519f116f",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-research-summarizer",
+      "path": "skills/product-team/research-summarizer/SKILL.md",
+      "sha": "158fa53ebb2a657d18433dd7990a314ae62363dc",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Summarize research sources, compare multiple sources, synthesize evidence, assess source quality and extract citations in common academic styles.",
+      "findings": [
+        "Credibility/evidence/recency/objectivity labels and aggregate source ratings are simplistic; quality is claim- and domain-specific.",
+        "A two-to-five source comparison can omit relevant evidence; agreement does not prove independent corroboration when sources share datasets or conflicts.",
+        "Regex citation extraction cannot reliably parse all styles, PDFs, author lists, DOI variants or reference structures.",
+        "Recommendations can overstate conclusions if limitations, publication bias, source dependence, uncertainty and counterevidence are omitted.",
+        "Installation instructions clone third-party skill code and invoke converter scripts; provenance, license compatibility and supply-chain safety need verification."
+      ],
+      "required_controls": [
+        "Assess methodology, directness, independence, conflicts, date, sample and claim relevance; do not use aggregate ratings as citation guarantees.",
+        "Distinguish source agreement from independent corroboration; state scope, disagreements, gaps, uncertainty and limitations.",
+        "Verify every citation against the original source; do not invent metadata or treat regex extraction as complete.",
+        "Separate evidence summary from recommendations and calibrate conclusions to evidence strength.",
+        "Verify provenance/license and inspect installation scripts/dependencies before copying or running."
+      ],
+      "limitations": [
+        "extract_citations.py, format_summary.py, references and converter.sh were not inspected or executed.",
+        "No documents, paywalled sources or reference managers were accessed.",
+        "No citations or summaries were generated; provenance/license and parser accuracy remain unverified."
+      ],
+      "source_blob_sha": "158fa53ebb2a657d18433dd7990a314ae62363dc",
+      "verified_blob_sha": "158fa53ebb2a657d18433dd7990a314ae62363dc",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-roadmap-communicator",
+      "path": "skills/product-team/roadmap-communicator/SKILL.md",
+      "sha": "f4501874b60b0712a209197b48cfad02812756fe",
+      "risk_tier": "R1-advisory-or-local",
+      "purpose_and_scope": "Create roadmap narratives, stakeholder updates, release notes, changelogs and feature announcements for executives, engineering teams and customers.",
+      "findings": [
+        "Timeline roadmaps lack explicit confidence, dependency, change-control and uncertainty language; customer timing can become an unintended commitment.",
+        "Changelog parsing of conventional commits can omit breaking changes, security fixes, user impact or release scope.",
+        "Stakeholder formats do not require verification of shipped status, feature flags, rollout cohorts or known issues.",
+        "External announcements need accessibility, privacy, legal, security and support review."
+      ],
+      "required_controls": [
+        "Label roadmap horizons and confidence; distinguish targets, forecasts and commitments and include dependencies and risks.",
+        "Verify changelog entries against release artifacts, merged changes, rollout state and actual behavior; review breaking changes manually.",
+        "Use approved source-of-truth status and metrics; never infer accomplishments or dates from Git history alone.",
+        "Require owner approval and audience-specific legal/security/support review before external publication."
+      ],
+      "limitations": [
+        "Roadmap/communication templates and changelog_generator.py were not inspected or executed.",
+        "No Git repository, release artifacts, stakeholder lists or channels were accessed; nothing was published.",
+        "No roadmap or changelog was created; provenance and license remain unverified."
+      ],
+      "source_blob_sha": "f4501874b60b0712a209197b48cfad02812756fe",
+      "verified_blob_sha": "f4501874b60b0712a209197b48cfad02812756fe",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-saas-scaffolder",
+      "path": "skills/product-team/saas-scaffolder/SKILL.md",
+      "sha": "2162d60d6cb65e1031116d0b0eff51a4f6f3dc76",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Scaffold a Next.js SaaS project with authentication, database schema, Stripe billing, API routes, dashboard UI, environment templates and validation workflow.",
+      "findings": [
+        "The scaffold is called production-ready despite incomplete examples: missing billing ownership checks, user-controlled priceId without allowlisting, and no webhook implementation despite checklist claims.",
+        "Auth examples use legacy NextAuth APIs and unpinned assumptions that may not match current framework/provider versions.",
+        "Provider tokens are stored without explicit encryption/rotation safeguards; session exposes subscription fields and middleware route coverage is incomplete.",
+        "Migration guidance lacks backup, approval, rollback, least-privilege and schema-drift controls.",
+        "Stripe customer creation lacks idempotency and race handling; webhook idempotency is claimed but implementation omitted.",
+        "Install/build/database/payment operations require stronger secret handling, dependency integrity and test/live separation."
+      ],
+      "required_controls": [
+        "Remove production-ready claims unless version-pinned security, billing, migration, webhook and test gates pass; label snippets illustrative.",
+        "Pin and verify compatible framework/provider versions against current official docs.",
+        "Authorize billing server-side: allowlist price IDs, bind customer to authenticated user, validate user existence, use idempotency keys and verify signed webhooks with replay protection.",
+        "Protect OAuth tokens/secrets; use least-privilege DB credentials, secure session settings, CSRF/origin checks, rate limits and route-level authorization.",
+        "Require backups, staged migrations, rollback plans and explicit approval before database/payment operations; isolate test/live credentials.",
+        "Run dependency, SAST, secret, authorization, webhook and integration tests in isolated environments before production."
+      ],
+      "limitations": [
+        "Generated templates and external framework/provider documentation were not inspected.",
+        "No code was generated, dependencies installed, database connected, Stripe account accessed, migration applied or deployment performed.",
+        "Sample code was not compiled or executed; provenance and license remain unverified."
+      ],
+      "source_blob_sha": "2162d60d6cb65e1031116d0b0eff51a4f6f3dc76",
+      "verified_blob_sha": "2162d60d6cb65e1031116d0b0eff51a4f6f3dc76",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    }
+  ]
+}

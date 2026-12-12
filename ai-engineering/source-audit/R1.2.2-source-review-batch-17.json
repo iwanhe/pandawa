@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review": {
+    "audit": "R1.2.2",
+    "batch": 17,
+    "reviewed_at": "2026-12-12",
+    "scope": "Enterprise integration runtime and data exchange security: ORDS AutoREST exposure defaults, webhook signature/idempotency/event ordering, application idempotency-key handling, migration reconciliation correction safety, watermark handling and concurrency controls.",
+    "method": "Static inspection of five complete files at branch HEAD db49c7e2f8fc10431a626a8b3bc24f9960820b0c. Git blob SHAs recorded. No webhook was sent, no Stripe account or API was accessed, no SQL/PLSQL/ORDS configuration was executed, and no source code was run."
+  },
+  "files": [
+    {
+      "path": "skills/oracle-db/ords/ords-auto-rest.md",
+      "blob_sha": "7a03d1616d53bb57313cf840a6d44c097376a15c",
+      "reviewed": "complete"
+    },
+    {
+      "path": "skills/engineering-team/stripe-integration-expert/SKILL.md",
+      "blob_sha": "a436b232c9b4a28eebdbf633f1e8f6d2fe8d4b9e",
+      "reviewed": "complete"
+    },
+    {
+      "path": "skills/oracle-db/agent/idempotency-patterns.md",
+      "blob_sha": "b3c7f13d0ea49f44d0234143944d4cce52590049",
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/08-nestjs/examples/benar-app/src/umum/kunci-idempotensi.ts",
+      "blob_sha": "96e0a21816de1288c0bc9e0d3de5a1728a61ede4",
+      "reviewed": "complete"
+    },
+    {
+      "path": "skills/engineering/migration-architect/references/data_reconciliation_strategies.md",
+      "blob_sha": "9f506e7119c79b0ce7ef1ac5b1f9b6ca216bf7f5",
+      "reviewed": "complete"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-102",
+      "severity": "high",
+      "area": "ords-autorest-public-schema-and-object-defaults",
+      "file": "skills/oracle-db/ords/ords-auto-rest.md",
+      "finding": "The schema and object enablement examples explicitly set p_auto_rest_auth => FALSE and the guide states this means endpoints are public unless a privilege is attached. The sample exposes HR.EMPLOYEES directly, whose demonstrated response includes salary and personal employment fields, and AutoREST generates collection/item GET plus POST/PUT/DELETE for the table. The same guide warns all columns are exposed by default, but its first 'enable schema/object' examples still use the public setting.",
+      "impact": "Following the example as written can publish employee data and permit row creation/update/deletion without authentication if no independent privilege or network control is applied. This is a concrete unsafe default in the documented setup, not a claim that a live endpoint was found.",
+      "recommendation": "Change all non-public examples to p_auto_rest_auth => TRUE and attach a least-privilege ORDS privilege/role. Never AutoREST-enable HR base tables directly for general consumers; expose purpose-built views with column and row filtering, preferably read-only, or custom handlers with explicit authorization and business validation. Add an explicit anonymous-access negative test and a checklist to verify effective privilege mappings."
+    },
+    {
+      "id": "SRC-103",
+      "severity": "high",
+      "area": "stripe-webhook-idempotency-check-then-act-race",
+      "file": "skills/engineering-team/stripe-integration-expert/SKILL.md",
+      "finding": "The webhook handler performs hasProcessedEvent(event.id) as a separate read, executes business side effects, then inserts the processed-event row via markEventProcessed(). There is no atomic claim/unique-conflict handling or transaction tying the event claim to the business updates. Two concurrent deliveries can both pass the read and execute the same side effects. A crash after a side effect but before markEventProcessed also causes a retry to repeat that side effect.",
+      "impact": "Duplicate billing state changes, repeated dunning emails or other downstream effects are possible under concurrent delivery or partial failure. A unique primary key on stripeEvent.id alone would make one later insert fail but would not prevent both handlers from already executing side effects.",
+      "recommendation": "Use an atomic event inbox/claim with a unique event ID and explicit PROCESSING/PROCESSED/FAILED states; claim before side effects. Make all DB effects transactional with the event state where possible, and dispatch external effects through a transactional outbox with their own idempotency keys. Handle unique conflicts as duplicate delivery and add concurrent duplicate/retry/crash-window tests."
+    },
+    {
+      "id": "SRC-104",
+      "severity": "medium",
+      "area": "stripe-webhook-event-ordering-guidance-contradicted-by-handler",
+      "file": "skills/engineering-team/stripe-integration-expert/SKILL.md",
+      "finding": "The guide correctly warns that webhook delivery order is not guaranteed and recommends re-fetching current state from Stripe. However, handleSubscriptionUpdated writes subscription status, price and period end directly from the delivered event object without re-fetching the latest subscription. A delayed older event can therefore overwrite newer local state. The customer-ID fallback lookup also does not update using the fallback customer's ID; the subsequent update still filters by stripeSubscriptionId, so the fallback path can fail to repair a missing subscription mapping.",
+      "impact": "Subscription state can regress or remain inconsistent after out-of-order events or when a subscription-to-user mapping is incomplete. The code is a reference example; no live Stripe behavior was tested.",
+      "recommendation": "Treat the event as a notification, fetch the canonical current subscription/invoice state before applying it, and enforce monotonic version/event-time or updated-at rules. If resolving by customer ID, persist the verified subscription mapping and update the resolved user explicitly. Add out-of-order, duplicate and mapping-recovery tests."
+    },
+    {
+      "id": "SRC-105",
+      "severity": "medium",
+      "area": "reconciliation-auto-correct-mutates-target-and-swallows-failures",
+      "file": "skills/engineering/migration-architect/references/data_reconciliation_strategies.md",
+      "finding": "The ParallelReconciler example automatically inserts missing source rows into the target and overwrites mismatched target fields with calculated source values. There is no dry-run, approval, conflict policy or backup gate in the shown implementation. Both correction paths catch Exception and pass, so failed repairs disappear from the report while the routine still returns a normal result. This conflicts with the same guide's stated non-destructive and audit-trail principles.",
+      "impact": "A reconciliation run can overwrite valid target-side changes with source values, and failed repairs can be silently omitted from the correction/error counts. In migration or dual-write environments this can cause data loss or a false sense of consistency.",
+      "recommendation": "Default reconciliation to read-only detection and produce a deterministic change plan. Require explicit approval and conflict-resolution policy before applying updates; preserve before/after values and actor/job IDs. Record every failed operation with structured diagnostics and fail or mark the chunk partial rather than swallowing exceptions. Provide rollback/replay support."
+    },
+    {
+      "id": "SRC-106",
+      "severity": "medium",
+      "area": "incremental-reconciliation-watermark-advances-with-unresolved-mismatches",
+      "file": "skills/engineering/migration-architect/references/data_reconciliation_strategies.md",
+      "finding": "incremental_reconciliation updates last_reconciliation_time after scanning, regardless of whether inconsistencies were found or whether they were resolved. The next run starts after that timestamp, so unresolved records may not be revisited unless they change again or a separate full reconciliation is performed. The code also takes separate UTC timestamps for watermark and result without showing a source/target consistent snapshot or overlap window.",
+      "impact": "A one-time mismatch may fall behind the incremental watermark and be missed by subsequent incremental runs, weakening the stated eventual-consistency guarantee.",
+      "recommendation": "Advance a durable watermark only after the entire window has been successfully reconciled and all required corrections/exception records are committed. Persist unresolved record IDs in a retry queue, use an overlap window and deterministic ordering, and use source change sequence/CDC offsets or a consistent snapshot rather than wall-clock timestamps alone."
+    },
+    {
+      "id": "SRC-107",
+      "severity": "medium",
+      "area": "reconciliation-semaphore-does-not-limit-per-task-concurrency",
+      "file": "skills/engineering/migration-architect/references/data_reconciliation_strategies.md",
+      "finding": "parallel_table_reconciliation enters one `async with asyncio.Semaphore(self.max_workers)` block around the entire gather, but the individual reconcile_table_async tasks do not acquire the semaphore. This acquires only one permit for the parent coroutine and does not constrain the number of concurrently running tasks.",
+      "impact": "The method may launch all table reconciliations at once despite max_workers, overloading source/target databases or connection pools and causing timeouts or resource exhaustion.",
+      "recommendation": "Wrap each task body in its own semaphore acquisition, or use a bounded worker queue/task group. Add a test that tracks peak in-flight reconciliations and proves it never exceeds max_workers."
+    },
+    {
+      "id": "SRC-108",
+      "severity": "medium",
+      "area": "nestjs-idempotency-decorator-validates-key-but-does-not-enforce-idempotency",
+      "file": "standardization/high-code-dev/08-nestjs/examples/benar-app/src/umum/kunci-idempotensi.ts",
+      "finding": "The decorator validates that an Idempotency-Key header is present and syntactically valid, then returns the string. It does not persist the key, bind it to authenticated principal/route/request payload, serialize concurrent requests, store the original response, or reject reuse with a different payload. The comment says the key is mandatory for data-creating POSTs, but the code alone is only header validation, not an idempotency implementation.",
+      "impact": "If treated as the complete control, retries and concurrent requests can still create duplicate business records or payments despite supplying the same key.",
+      "recommendation": "Rename/document this as a header validator only, and pair it with a database-backed idempotency service. Enforce a unique key scoped to tenant/principal and operation, store a canonical request hash and response/status, atomically claim processing, replay completed responses, reject payload mismatch, and define retention/retry semantics."
+    },
+    {
+      "id": "SRC-109",
+      "severity": "medium",
+      "area": "oracle-idempotency-guidance-overstates-merge-and-check-then-act-safety",
+      "file": "skills/oracle-db/agent/idempotency-patterns.md",
+      "finding": "The guide labels a MERGE using a natural key as safe to run repeatedly and describes existence-check DDL patterns as idempotent without addressing concurrent callers. Concurrent MERGE operations can still race on the unique key and raise ORA-00001; check-then-create DDL can race between the dictionary check and DDL execution. The example also updates updated_at to SYSTIMESTAMP on every retry, so it is not state-identical even though it avoids duplicate logical rows.",
+      "impact": "An orchestrator retry or concurrent worker may still fail or produce repeated side effects; consumers may interpret 'idempotent' as exactly-once or concurrency-safe when the examples do not provide those guarantees.",
+      "recommendation": "Clarify the distinction between repeatable state, duplicate prevention and concurrency-safe idempotency. Enforce a unique business key, handle duplicate-key races with bounded re-read/retry, use atomic request-key records for external operations, and make timestamps/side effects deterministic or explicitly excluded from idempotency guarantees. Add concurrency tests."
+    }
+  ],
+  "positive_observations": [
+    "The Stripe example verifies the raw request body using Stripe's webhook signature constructor before processing event content.",
+    "The ORDS AutoREST guide includes a warning to prefer views/custom handlers, enable authentication for non-public data, restrict exposed columns, and avoid exposing sensitive tables; the initial examples need to be brought into alignment with those safeguards.",
+    "The NestJS Idempotency-Key decorator uses a Zod allowlist-style regular expression and returns HTTP 400 for missing or malformed keys.",
+    "The reconciliation guide states non-destructive correction, audit trail and idempotent operations as design principles; the executable sample needs to enforce them."
+  ],
+  "coverage_gaps": [
+    "No ORDS 24.x instance, effective schema/object privilege mapping, network policy, OAuth client, database grant or HR endpoint was inspected at runtime.",
+    "No Stripe account, webhook delivery, event log, API credential or payment state was accessed; concurrency and event ordering findings are based on source code only.",
+    "The NestJS file is a header decorator, not the full service/controller implementation; no claim is made about other idempotency middleware elsewhere in the repository.",
+    "The reconciliation document contains reference implementations with placeholder database adapters; actual source/target database behavior and transaction boundaries were not available.",
+    "No SFTP, SOAP, message broker, EBS interface table or Concurrent Program implementation was present in the selected batch files; these remain coverage gaps for a later focused review."
+  ],
+  "summary": {
+    "files_reviewed": 5,
+    "findings": 8,
+    "severity_counts": {
+      "high": 2,
+      "medium": 6,
+      "low": 0
+    },
+    "scripts_executed": false,
+    "sql_executed": false,
+    "plsql_executed": false,
+    "ords_accessed": false,
+    "stripe_accessed": false,
+    "webhooks_sent": false,
+    "payments_created_or_modified": false,
+    "databases_accessed": false,
+    "credentials_used": false,
+    "original_repository_files_modified": false,
+    "promotion_eligible": 0
+  },
+  "constraints": {
+    "scripts_executed": false,
+    "sql_executed": false,
+    "plsql_executed": false,
+    "ords_accessed": false,
+    "stripe_accessed": false,
+    "webhooks_sent": false,
+    "external_services_accessed": false,
+    "databases_accessed": false,
+    "credentials_used": false,
+    "original_skill_files_modified": false,
+    "original_skill_files_deleted": false,
+    "original_skill_files_moved": false,
+    "original_skill_files_renamed": false
+  }
+}

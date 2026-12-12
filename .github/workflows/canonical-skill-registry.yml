@@ -1,0 +1,32 @@
+name: Canonical Skill Registry Validation
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - "ai-engineering/SKILL-INVENTORY.json"
+      - "ai-engineering/CANONICAL-SKILL-REGISTRY.json"
+      - "scripts/validate_canonical_skill_registry.py"
+      - ".github/workflows/canonical-skill-registry.yml"
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "ai-engineering/SKILL-INVENTORY.json"
+      - "ai-engineering/CANONICAL-SKILL-REGISTRY.json"
+      - "scripts/validate_canonical_skill_registry.py"
+      - ".github/workflows/canonical-skill-registry.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  canonical-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate canonical registry coverage and immutable source SHAs
+        run: python scripts/validate_canonical_skill_registry.py
