@@ -79,7 +79,7 @@
     },
     "provenance_reviewed": 10,
     "license_reviewed": 4,
-    "source_reviewed": 81,
+    "source_reviewed": 91,
     "dependency_reviewed": 17,
     "promotion_eligible": 0,
     "notes": [
@@ -118,17 +118,19 @@
       "Batch 14 reviewed ten complete APEX export/install SQL files across Incident Tracking and Project Tracking. It recorded four findings (1 high, 3 medium): disabling ACCESS_CONTROL_ENABLED returns highest privilege in both applications; Incident Tracking uses application-wide roles and no tenant/customer row boundary was found in reviewed detail queries (conditional on multi-tenant intent); Project Tracking's secured view makes ACL levels 1/2 globally visible without per-user/tenant checks; and project_report_by_cat aggregates directly from the base table without the view's project ACL predicate.",
       "Batch 14 was static-only. No Oracle database, APEX workspace, ORDS endpoint, SQL or PL/SQL was executed. The Incident Tracking tenant-isolation finding is explicitly conditional because the repository does not establish that CUSTOMER_ID represents a security tenant; effective page/region authorization, view grants and runtime settings remain unverified.",
       "Batch 15 reviewed 17 complete files spanning ORDS file API guidance, ORDS CRUD API guidance, PL/SQL security and safe/unsafe dynamic SQL examples, Next.js session identity, NestJS migration schema, React Native HTTP client, and Frits APEX authorization schemes/ACL roles/pages. It recorded four findings (2 high, 2 medium): file API examples omit row-level employee/tenant ownership checks; the published CRUD example omits an explicit ORDS module privilege boundary despite exposing employee/payroll fields and write methods; upload/download examples accept client-controlled MIME types and do not safely constrain response filenames; and a Next.js 'good app' auth stub trusts an unsigned raw cookie as the user identity. Frits APEX role schemes and admin page requirement were positive observations; the public feedback page appears intentionally public.",
-      "Batch 15 was static-only. No scripts, SQL, PL/SQL, APEX, ORDS, database, external identity provider or service was executed or accessed; no credentials used and no original skill files modified. ORDS privilege mappings and runtime deployment controls remain unverified; the file ownership and auth-stub findings include conditional deployment/reuse risk."
+      "Batch 15 was static-only. No scripts, SQL, PL/SQL, APEX, ORDS, database, external identity provider or service was executed or accessed; no credentials used and no original skill files modified. ORDS privilege mappings and runtime deployment controls remain unverified; the file ownership and auth-stub findings include conditional deployment/reuse risk.",
+      "Batch 16 reviewed 10 complete files covering Oracle EBS AP bank-account setup/assignment, single-invoice payment documentation, payment reversal/void, Fixed Assets retirement, EBS apps_initialize/MOAC context helper, and FNDLOAD/WFLOAD deployment guidance. Seven findings recorded (2 high, 5 medium): AP void script directly updates AP_CHECKS_ALL after the supported reversal API and commits unconditionally; FA retirement compares API return status to G_FALSE rather than requiring G_RET_STS_SUCCESS and suppresses per-row exceptions; bank assignment commits regardless of return status and swallows diagnostics; EBS context helper lacks demonstrated caller/config authorization; FNDLOAD guidance expands APPS credentials into process arguments and recommends force upload without adequate safeguards; bank-account example contains sensitive-looking account/owner literals and companion query displays full account numbers; intentionally bad EBS DML example contains a credential-like literal.",
+      "Batch 16 was static-only. No SQL, PL/SQL, FNDLOAD, EBS API, database, payment, bank-account operation, concurrent request, or external service was executed/accessed; no credentials used and no original repository files modified. Findings concerning literal bank/credential values, context-helper exposure and FNDLOAD process visibility require owner/environment verification."
     ],
-    "source_review_batches": 14,
-    "focused_source_files_reviewed": 81,
-    "findings_recorded": 94,
+    "source_review_batches": 15,
+    "focused_source_files_reviewed": 91,
+    "findings_recorded": 101,
     "finding_severity_counts": {
-      "high": 29,
-      "medium": 62,
+      "high": 31,
+      "medium": 67,
       "low": 3
     },
-    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-15.json",
+    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-16.json",
     "provenance_metadata_documents_inspected": 10,
     "license_files_inspected": 4,
     "license_matrix_findings": 5,
@@ -149,6 +151,8 @@
     "data_access_reviewed": 10,
     "data_access_review_batches": 1,
     "api_application_security_reviewed": 17,
-    "api_application_security_review_batches": 1
+    "api_application_security_review_batches": 1,
+    "ebs_enterprise_integration_reviewed": 10,
+    "ebs_enterprise_integration_review_batches": 1
   }
 }
