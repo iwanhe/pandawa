@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review": {
+    "audit": "R1.2.2",
+    "batch": 15,
+    "reviewed_at": "2026-12-12",
+    "scope": "API, application and database security review covering ORDS CRUD design, file upload/download/list/delete authorization and validation, PL/SQL security patterns, dynamic SQL examples, Next.js session identity handling, React Native API client behavior, and Frits APEX application authorization/page exports.",
+    "method": "Static inspection of 17 complete repository files at the branch HEAD 3fd820abc8d2c65614547cfe586ef958333d4479. Git blob SHAs recorded. No scripts, SQL, PL/SQL, APEX application, ORDS endpoint, database, or external service was executed or accessed."
+  },
+  "files": [
+    {
+      "path": "skills/oracle-db/ords/ords-file-upload-download.md",
+      "blob_sha": "9b874b798075e3f508e4f9c38e2bb151d61467cb",
+      "type": "ords-file-api-security-guidance",
+      "reviewed": "complete"
+    },
+    {
+      "path": "skills/oracle-db/ords/ords-rest-api-design.md",
+      "blob_sha": "dfc3e1fb7f6f7e62bc41d659231d562c38c14bce",
+      "type": "ords-crud-api-design-guidance",
+      "reviewed": "complete"
+    },
+    {
+      "path": "skills/oracle-db/plsql/plsql-security.md",
+      "blob_sha": "35f669babaaff68e1ab8f8d98cc3085c5958fa54",
+      "type": "plsql-security-guidance",
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/01-plsql/examples/benar/PLS-801_sql_dinamis_bind.sql",
+      "blob_sha": "6dc7ac25aca2ab60f345eec01ae3d9e8ac190016",
+      "type": "plsql-safe-dynamic-sql-example",
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/01-plsql/examples/salah/PLS-801_sql_dinamis_konkatenasi.sql",
+      "blob_sha": "b88f43fca7c5ebc40200ea822a12def4b6aef630",
+      "type": "plsql-vulnerable-dynamic-sql-example",
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/04-nextjs/examples/benar-app/src/lib/auth.ts",
+      "blob_sha": "4dabf620c79cda27f020baeaef1dc28f8a4ee3ed",
+      "type": "nextjs-session-auth-example",
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/08-nestjs/examples/benar-app/db/migrasi/V1__supplier.sql",
+      "blob_sha": "4ddc5ea3a0efb692e024692c576e6023eb02f209",
+      "type": "postgres-schema-migration",
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/09-react-native/template/src/shared/api/httpClient.ts",
+      "blob_sha": "b3a5740019635d2e66828141839bc428ac0514fc",
+      "type": "react-native-authenticated-http-client",
+      "reviewed": "complete"
+    },
+    {
+      "path": "frits/f216180/application/shared_components/security/authorizations/administration_rights.sql",
+      "blob_sha": "8a4121dfe1958985117eb5800cd3e7fdb1aa7369",
+      "type": "apex-administrator-authorization-scheme",
+      "reviewed": "complete"
+    },
+    {
+      "path": "frits/f216180/application/shared_components/security/authorizations/contribution_rights.sql",
+      "blob_sha": "0f57715b0bc44d1571e34a813b284310f02d9ba7",
+      "type": "apex-contributor-authorization-scheme",
+      "reviewed": "complete"
+    },
+    {
+      "path": "frits/f216180/application/shared_components/security/authorizations/reader_rights.sql",
+      "blob_sha": "974940eb5cada95b0ea2801a8966c048eaff56ba",
+      "type": "apex-reader-authorization-scheme",
+      "reviewed": "complete"
+    },
+    {
+      "path": "frits/f216180/application/pages/page_10020.sql",
+      "blob_sha": "cbcafa5e36c71a2eb756ac895264b6585694cbb7",
+      "type": "apex-admin-application-settings-page",
+      "reviewed": "complete"
+    },
+    {
+      "path": "frits/f216180/application/pages/page_10050.sql",
+      "blob_sha": "92cb719d455e07f07cbb9eb562d9eea0c56b4c5e",
+      "type": "apex-public-feedback-page",
+      "reviewed": "complete"
+    },
+    {
+      "path": "frits/f216180/application/pages/page_10060.sql",
+      "blob_sha": "77eba7d406756dd607a61492f8eb255eb0bde14d",
+      "type": "apex-about-page",
+      "reviewed": "complete"
+    },
+    {
+      "path": "frits/f216180/application/shared_components/security/app_access_control/administrator.sql",
+      "blob_sha": "e8b36d3bb3bd5ed7d358f76513d82172e1a87523",
+      "type": "apex-acl-administrator-role",
+      "reviewed": "complete"
+    },
+    {
+      "path": "frits/f216180/application/shared_components/security/app_access_control/contributor.sql",
+      "blob_sha": "2579d9f80b6254005f487e1a7f9b4dc2767662a6",
+      "type": "apex-acl-contributor-role",
+      "reviewed": "complete"
+    },
+    {
+      "path": "frits/f216180/application/shared_components/security/app_access_control/reader.sql",
+      "blob_sha": "dd28c33927ee2815df65bf0145cd503a3ffdeb6b",
+      "type": "apex-acl-reader-role",
+      "reviewed": "complete"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-091",
+      "severity": "high",
+      "area": "ords-file-api-missing-row-level-authorization",
+      "file": "skills/oracle-db/ords/ords-file-upload-download.md",
+      "finding": "The documented upload, list, download and delete handlers select or mutate documents using caller-supplied employee_id and filename, but do not demonstrate a row-level authorization predicate tying that employee/document to :current_user or a trusted tenant membership. The upload uses :current_user only as uploaded_by metadata; this does not itself authorize access. The listing, media download and DELETE examples likewise omit an ownership check. A module-level ORDS privilege could restrict callers to authenticated users, but it would not by itself establish per-employee/tenant ownership.",
+      "impact": "If copied into a shared HR/document API without an additional trusted ownership check, an authenticated user who can change employee_id or filename may enumerate, download, replace or delete another employee's documents. Impact depends on the deployment's ORDS privilege configuration and data ownership model, neither of which is specified in this guide.",
+      "recommendation": "Add an authorization-aware package/view or mandatory predicate deriving the caller identity from a verified ORDS principal and checking employee/tenant membership for every operation. Do not trust employee_id supplied in the URI as proof of ownership. Protect the module with explicit ORDS privileges and test cross-user and cross-tenant negative cases for upload, list, download, replace and delete."
+    },
+    {
+      "id": "SRC-092",
+      "severity": "high",
+      "area": "ords-crud-example-omits-module-privilege-boundary",
+      "file": "skills/oracle-db/ords/ords-rest-api-design.md",
+      "finding": "The guide labels its employee CRUD sample a complete working API. The sample enables the schema with p_auto_rest_auth => FALSE, publishes a custom module, and defines GET/POST/PUT/DELETE handlers including employee salary fields, but does not define or attach an ORDS privilege/role to protect the custom module. The schema AutoREST flag is not, by itself, a substitute for module-level authorization on custom handlers; the guide leaves that critical deployment step absent.",
+      "impact": "If deployed as written without a separately configured ORDS privilege, the API may expose employee personal/payroll fields and allow unauthenticated or over-broad modification/deletion. Actual exposure depends on the effective ORDS privilege configuration and deployment grants, which were not runtime-verified.",
+      "recommendation": "Do not present the CRUD sample as production-complete until it includes an explicit ORDS role/privilege definition and module mapping, least-privilege OAuth client assignment, and per-row authorization checks. Add negative tests for anonymous callers, authenticated non-privileged callers, cross-department access and unauthorized writes. Clearly label the current sample as an unsecured teaching scaffold."
+    },
+    {
+      "id": "SRC-093",
+      "severity": "medium",
+      "area": "file-upload-content-type-and-header-validation",
+      "file": "skills/oracle-db/ords/ords-file-upload-download.md",
+      "finding": "The upload example sets p_mimes_allowed to an empty string with the comment 'Accept any content type', stores the client-supplied :content_type as the document MIME type, and later returns it as the download Content-Type. The download example also concatenates the stored filename directly into Content-Disposition without demonstrating CR/LF rejection, safe quoting or RFC 5987 encoding. The guide's later best-practice section recommends an allowlist and filename encoding, but those controls are absent from the executable examples and conflict with the earlier permissive pattern.",
+      "impact": "A caller may store active or unexpected content under a trusted document endpoint and cause it to be served with a client-selected MIME type. Unvalidated filenames may also produce malformed or unsafe response headers depending on input normalization and gateway behavior. No runtime exploit was attempted.",
+      "recommendation": "Use an explicit server-side MIME allowlist and verify file signatures where appropriate; do not treat the client Content-Type as authoritative. Normalize and constrain filenames, reject control characters, encode Content-Disposition according to the relevant standards, and default untrusted content to attachment with nosniff and private cache policy. Align the code sample with the stated best practices."
+    },
+    {
+      "id": "SRC-094",
+      "severity": "medium",
+      "area": "nextjs-example-trusts-unsigned-cookie-as-user-identity",
+      "file": "standardization/high-code-dev/04-nextjs/examples/benar-app/src/lib/auth.ts",
+      "finding": "penggunaSaatIni() reads the raw value of the 'sesi' cookie and returns it directly as userId without signature/MAC verification, session lookup, expiry, revocation or OIDC token validation. It hardcodes the role to 'staf'. The comments explicitly call this a mock session and say a real project must verify OIDC, but the file resides in the 'benar-app' example and its exported function looks like a usable authentication guard.",
+      "impact": "If this stub is reused as production authentication, a caller can forge the cookie value and impersonate arbitrary user IDs. The hardcoded staf role limits direct role escalation in this function, but forged identity can still undermine ownership checks and audit attribution in downstream services.",
+      "recommendation": "Keep the mock behind an unmistakable demo-only interface and prevent production builds from using it. Replace it with a server-side OIDC/session library that validates issuer, audience, signature, expiry and nonce as applicable, resolves a stable subject from trusted claims, supports revocation/rotation, and derives roles from a trusted authorization source. Add forged-cookie and expired-session tests."
+    }
+  ],
+  "positive_observations": [
+    "The PL/SQL safe dynamic SQL example uses DBMS_ASSERT validation for the identifier and a bind variable for the status value; the paired intentionally bad example demonstrates direct concatenation.",
+    "The React Native HTTP client centralizes bearer-token attachment and 401 handling and provides an interceptor cleanup function. Token authenticity and storage implementation were outside this file's scope.",
+    "Frits APEX defines separate Administrator, Contributor and Reader authorization schemes and corresponding ACL roles.",
+    "The reviewed Frits Application Appearance page explicitly requires the Administrator authorization scheme.",
+    "The Frits Feedback page has no page-level role requirement in the export, consistent with its feedback-to-IT purpose; its hidden application/page/user-agent items use session-state protection. Runtime page and process authorization still require verification."
+  ],
+  "coverage_gaps": [
+    "ORDS privilege mappings, OAuth clients/scopes, schema grants, network restrictions and effective endpoint accessibility were not available in the repository review and require controlled environment verification.",
+    "The file API guide does not define whether documents are single-tenant, employee-owned, department-owned or shared; SRC-091 is a high-risk missing control in the example, with exploitability conditional on the deployed ownership model and other uninspected controls.",
+    "The Next.js authentication file explicitly describes a mock; the finding concerns unsafe reuse and example labeling, not a claim that this mock was deployed.",
+    "No APEX page/region authorization assignments, application runtime settings, ORDS runtime, database grants or external identity provider configuration were queried.",
+    "Only the 17 listed files were reviewed; this is not a complete audit of all API handlers, APEX pages, database packages, reports, exports, integrations or deployments."
+  ],
+  "summary": {
+    "files_reviewed": 17,
+    "source_implementations_reviewed": 17,
+    "findings": 4,
+    "severity_counts": {
+      "high": 2,
+      "medium": 2,
+      "low": 0
+    },
+    "execution_performed": false,
+    "sql_executed": false,
+    "plsql_executed": false,
+    "database_accessed": false,
+    "apex_accessed": false,
+    "ords_accessed": false,
+    "credentials_used": false,
+    "original_skill_files_modified": false,
+    "promotion_eligible": 0
+  },
+  "constraints": {
+    "scripts_executed": false,
+    "sql_executed": false,
+    "plsql_executed": false,
+    "database_accessed": false,
+    "apex_accessed": false,
+    "ords_accessed": false,
+    "external_services_accessed": false,
+    "credentials_used": false,
+    "original_skill_files_modified": false,
+    "original_skill_files_deleted": false,
+    "original_skill_files_moved": false,
+    "original_skill_files_renamed": false
+  }
+}
