@@ -16,7 +16,7 @@
   "evidence": {
     "baseline_inventory": "ai-engineering/SKILL-INVENTORY.json",
     "baseline_commit": "068a6f44b9db795f1864c4bb8de64d36a3b47939",
-    "branch_head": "718fcd4756b242b7c3893c049b781148b9817749"
+    "branch_head": "a6c029e7969c439ef72b75b887d25e64ce197565"
   },
   "verified": [
     "Git tree is complete and includes 241 active SKILL.md paths and 2 backup SKILL.md paths.",
@@ -79,7 +79,7 @@
     },
     "provenance_reviewed": 10,
     "license_reviewed": 4,
-    "source_reviewed": 43,
+    "source_reviewed": 49,
     "dependency_reviewed": 17,
     "promotion_eligible": 0,
     "notes": [
@@ -110,17 +110,19 @@
       "Batch 10 static review only. No scripts or generated commands were executed, no SQL/PLSQL/MCP servers started, no credentials used, no database/Vault/tenant/external service accessed, and no original skill files modified.",
       "Cumulative source-review totals after Batch 10: 43 source implementations reviewed across 10 batches; 73 findings (24 high, 46 medium, 3 low).",
       "Batch 11 reviewed 8 npm manifests, 6 npm lockfiles and 3 GitHub Actions workflows (17 files). It recorded three medium findings: JS/TS package manifest-lockfile drift including decimal.js being classified as production in the manifest but development in the lockfile; missing lockfiles and broad dependency ranges in BrowserStack/TestRail MCP integrations; and mutable major-version GitHub Actions tags rather than immutable commit SHA pins.",
-      "Batch 11 static-only review: all six inspected npm lockfiles use lockfileVersion 3, have integrity metadata for registry tarballs, and showed no Git or non-registry resolved dependencies in the parsed entries. No vulnerability feed, package manager, npm audit, install, workflow, build, SBOM or provenance verification was run. Promotion remains blocked."
+      "Batch 11 static-only review: all six inspected npm lockfiles use lockfileVersion 3, have integrity metadata for registry tarballs, and showed no Git or non-registry resolved dependencies in the parsed entries. No vulnerability feed, package manager, npm audit, install, workflow, build, SBOM or provenance verification was run. Promotion remains blocked.",
+      "Batch 12 reviewed six complete runtime/execution-boundary implementations: Karpathy shell hook, APEX Component Modifier PowerShell updater, skill-library audit script, two registry validators, and Netlify OAuth token function. It recorded four findings (2 high, 2 medium): destructive updater replacement before validating staged source and mutable upstream/temp-path trust; unauthenticated client_credentials token issuance and bearer-token return to browser (conditional on public reachability); hook trigger mismatch and unsafe whitespace/newline path iteration; and ZIP CRC validation before resource bounds with no aggregate decompression budget.",
+      "Batch 12 was static-only. No scripts, hooks, PowerShell, serverless functions, archives, external services, OAuth provider, Netlify site or ORDS endpoint were executed or accessed; no credentials were used and no original skill files modified. Runtime behavior and deployment controls remain unverified."
     ],
-    "source_review_batches": 10,
-    "focused_source_files_reviewed": 43,
-    "findings_recorded": 76,
+    "source_review_batches": 11,
+    "focused_source_files_reviewed": 49,
+    "findings_recorded": 80,
     "finding_severity_counts": {
-      "high": 24,
-      "medium": 49,
+      "high": 26,
+      "medium": 51,
       "low": 3
     },
-    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-10.json",
+    "latest_source_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-12.json",
     "provenance_metadata_documents_inspected": 10,
     "license_files_inspected": 4,
     "license_matrix_findings": 5,
@@ -133,6 +135,8 @@
     },
     "latest_provenance_license_review": "ai-engineering/provenance-license/R1.2.2-provenance-license-batch-01.json",
     "dependency_review_batches": 1,
-    "latest_dependency_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-11.json"
+    "latest_dependency_review": "ai-engineering/source-audit/R1.2.2-source-review-batch-11.json",
+    "runtime_reviewed": 6,
+    "runtime_review_batches": 1
   }
 }
