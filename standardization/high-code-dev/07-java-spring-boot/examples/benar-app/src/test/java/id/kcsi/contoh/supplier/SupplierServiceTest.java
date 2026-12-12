@@ -52,7 +52,8 @@ class SupplierServiceTest {
 
     assertThat(hasil)
         .isEqualTo(
-            new SupplierDto(7L, "SUP-001", "PT Sumber Makmur", "Kudus", new BigDecimal("1250000.50")));
+            new SupplierDto(
+                7L, "SUP-001", "PT Sumber Makmur", "Kudus", new BigDecimal("1250000.50")));
     verify(outbox).tambah(eq("supplier.dibuat"), eq("7"), anyString());
     verify(idempotensi).selesaikan(eq("kunci-uji-0001"), eq(201), anyString());
   }
@@ -63,7 +64,8 @@ class SupplierServiceTest {
 
     assertThatThrownBy(() -> service.tambah(DATA, "kunci-uji-0002"))
         .isInstanceOfSatisfying(
-            GalatDomain.class, galat -> assertThat(galat.kode()).isEqualTo(KodeGalat.SUPPLIER_DUPLIKAT));
+            GalatDomain.class,
+            galat -> assertThat(galat.kode()).isEqualTo(KodeGalat.SUPPLIER_DUPLIKAT));
     verify(supplier, never()).save(any());
   }
 
