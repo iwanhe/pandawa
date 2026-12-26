@@ -10,7 +10,7 @@ Dipakai reviewer bersama [checklist PR umum](../templates/checklist-pr-umum.md).
 | `npm run lint` (`--max-warnings 0`) dan `npm run format` lulus | |
 | `npm test` dan `npm run test:e2e` lulus (e2e mencakup 401, 403, 400, sukses, idempotensi, error bisnis) | |
 | `npm audit --omit=dev --audit-level=high` dan pemindaian Trivy image lulus | |
-| `examples/rls/cek-akun.sql` lulus sebagai akun aplikasi; `cek-rls.sql` juga lulus bila data multi-tenant | |
+| `examples/rls/cek-akun.sql` lulus sebagai akun aplikasi (aplikasi baru); `cek-rls.sql` lulus bila data multi-tenant | |
 | Checklist standar 02 (JS/TS) juga sudah diperiksa | |
 
 ## Aturan yang Diperiksa Manual

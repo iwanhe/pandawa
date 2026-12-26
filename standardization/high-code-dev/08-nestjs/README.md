@@ -35,7 +35,7 @@ Standar backend NestJS untuk Tim PANDAWA, dengan aplikasi contoh (API supplier) 
 |---|---|---|
 | Validasi input | `StandardSchemaValidationPipe` global + skema Zod (`@Body({ schema })`) | class-validator + `ValidationPipe` untuk proyek yang sudah memakainya (NST-305) |
 | ORM dan migrasi | TypeORM, `synchronize: false`, migrasi Flyway (K-02) | ORM lain lewat ADR (NST-408) |
-| Akun database | Akun migrasi dan akun aplikasi terpisah (NST-412) | — |
+| Akun database | Aplikasi baru: akun migrasi dan akun aplikasi terpisah (NST-412) | Aplikasi yang sudah berjalan: tidak diwajibkan |
 | Data multi-tenant | Row Level Security di setiap tabel tenant, konteks per transaksi (NST-413 s.d. NST-415) | Database atau skema terpisah per tenant lewat ADR |
 | Autentikasi | Guard global, verifikasi token OIDC dengan `jose` + JWKS | — (tidak bisa dimatikan, NST-602) |
 | Idempotensi dan outbox | Tabel PostgreSQL sendiri (lihat contoh) | `@nestjs/idempotency`, `@nestjs/outbox` (pra-1.0) dengan versi dikunci + ADR (NST-409) |
@@ -87,7 +87,7 @@ Aturan berikut lahir dari temuan [spike NestJS vs Spring Boot](https://github.co
 3. Mekanisme pengirim outbox (job terjadwal di aplikasi, pekerja terpisah, atau paket `@nestjs/outbox`).
 4. Lapis rate limiting: Kong saja atau juga `@nestjs/throttler` (NST-605).
 5. Nama klaim tenant di token (NST-609), sesuai IdP yang dipilih.
-6. Enkripsi kolom dan audit pembacaan untuk data sangat rahasia. Polanya sudah diuji di spike (S9), tetapi belum menjadi aturan.
+6. Enkripsi kolom dan audit pembacaan untuk data sangat rahasia. Ditunda (26 Desember 2026) sampai ada hasil dari aplikasi pertama yang memakainya. Polanya sudah diuji di spike (S9).
 
 ## Daftar Aturan
 
@@ -143,7 +143,7 @@ Ringkasan dari [`Standar_NestJS.xlsx`](Standar_NestJS.xlsx). Alasan, contoh bena
 | `NST-409` | BOLEH | Paket resmi NestJS yang masih pra-1.0 (@nestjs/outbox, @nestjs/idempotency, @nestjs/resilience, @nestjs/locks) boleh dipakai dengan versi dikunci tepat dan ADR. Implementasi tabel sendiri seperti contoh tetap sah. | review |
 | `NST-410` | DILARANG | DILARANG query di dalam perulangan (N+1). Ambil data terkait dengan join, IN, atau relasi yang dimuat dalam satu query. | no-await-in-loop (JS-403), sebagian |
 | `NST-411` | WAJIB | Nama kolom dan arah urut yang dipilih pengguna (orderBy, groupBy, distinctOn) dipetakan dari whitelist di kode. DILARANG meneruskan input langsung sebagai nama kolom. | no-restricted-syntax (orderBy/groupBy/distinctOn dengan variabel atau properti input) |
-| `NST-412` | WAJIB | Akun database migrasi (pemilik tabel) dipisah dari akun aplikasi. Akun aplikasi hanya mendapat hak DML yang diperlukan, tanpa DDL, SUPERUSER, atau BYPASSRLS. | cek-akun.sql (CI) |
+| `NST-412` | WAJIB | Pada aplikasi baru, akun database migrasi (pemilik tabel) dipisah dari akun aplikasi. Akun aplikasi hanya mendapat hak DML yang diperlukan, tanpa DDL, SUPERUSER, atau BYPASSRLS. | cek-akun.sql (CI) |
 | `NST-413` | WAJIB | Bila satu database memuat data beberapa tenant atau unit yang tidak boleh saling melihat, setiap tabel berisi data itu (termasuk tabel anak dan audit) memakai ENABLE dan FORCE ROW LEVEL SECURITY dengan policy sendiri. | cek-rls.sql (CI); uji e2e dua tenant |
 | `NST-414` | WAJIB | Konteks tenant untuk RLS dipasang dengan set_config(..., true) di awal transaksi yang sama dengan query-nya, lewat satu fungsi bersama. DILARANG set_config(..., false) atau SET tanpa LOCAL. | review |
 | `NST-415` | WAJIB | Foreign key antartabel yang memakai RLS memuat kolom tenant (foreign key gabungan). | review |

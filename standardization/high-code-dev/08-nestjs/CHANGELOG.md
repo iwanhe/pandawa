@@ -7,7 +7,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Ve
 ## [0.3.0] - 2026-12-26
 
 ### Ditambahkan
-- Aturan NST-411 (whitelist kolom dinamis), NST-412 (akun migrasi dan aplikasi terpisah), NST-413 s.d. NST-415 (Row Level Security, konteks per transaksi, foreign key gabungan), dan NST-609 (tenant hanya dari token). Total 63 aturan.
+- Aturan NST-411 (whitelist kolom dinamis), NST-412 (akun migrasi dan aplikasi terpisah, wajib untuk aplikasi baru), NST-413 s.d. NST-415 (Row Level Security, konteks per transaksi, foreign key gabungan), dan NST-609 (tenant hanya dari token). Total 63 aturan.
 - `examples/rls`: migrasi contoh, serta `cek-akun.sql` dan `cek-rls.sql` sebagai gate CI.
 - Endpoint daftar supplier menerima `urut` dari whitelist, dengan uji e2e.
 

@@ -1,4 +1,4 @@
--- Gate CI untuk NST-412, berlaku untuk semua aplikasi. Jalankan sebagai akun aplikasi setelah migrasi:
+-- Gate CI untuk NST-412, wajib untuk aplikasi baru. Jalankan sebagai akun aplikasi setelah migrasi:
 --   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f cek-akun.sql
 do $$
 begin
