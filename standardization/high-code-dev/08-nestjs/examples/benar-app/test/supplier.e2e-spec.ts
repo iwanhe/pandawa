@@ -146,6 +146,14 @@ describe('Supplier API', () => {
     expect(duplikat.body.errors[0].code).toBe('SUP-0409');
   });
 
+  it('mengurutkan hanya dengan pilihan di whitelist (NST-411)', async () => {
+    const daftar = (urut: string) =>
+      http().get('/api/v1/supplier').query({ urut }).auth(tokenPembaca, { type: 'bearer' });
+    await daftar('nama').expect(200);
+    await daftar('batas_kredit').expect(400);
+    await daftar('kode; drop table supplier').expect(400);
+  });
+
   it('membatasi ukuran halaman dan mengembalikan 404 bila supplier tidak ada', async () => {
     await http()
       .get('/api/v1/supplier?ukuran=500')

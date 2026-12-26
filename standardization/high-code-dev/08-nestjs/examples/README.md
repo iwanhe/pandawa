@@ -2,7 +2,7 @@
 
 ```
 examples/
-├── benar-app/                    API supplier NestJS 12; tsc, ESLint, dan 16 test lulus
+├── benar-app/                    API supplier NestJS 12; tsc, ESLint, dan 17 test lulus
 │   ├── db/migrasi/V1__supplier.sql   tabel supplier, outbox, idempotensi (format Flyway)
 │   ├── src/
 │   │   ├── main.ts                   bootstrap, log JSON
@@ -16,6 +16,7 @@ examples/
 │   ├── test/                         unit (*.spec.ts) dan e2e (*.e2e-spec.ts)
 │   ├── Dockerfile, .dockerignore     image multi-stage non-root
 │   └── env.contoh                   daftar variabel lingkungan
+├── rls/                          migrasi contoh RLS, cek-akun.sql dan cek-rls.sql (gate CI)
 └── salah/
     └── src/                          controller gemuk, SQL dari string, guard yang bisa dimatikan, barrel, forwardRef
 ```
@@ -39,6 +40,13 @@ Uji e2e butuh PostgreSQL 16 kosong dengan migrasi dijalankan:
 createdb standar_nestjs
 psql -d standar_nestjs -f examples/benar-app/db/migrasi/V1__supplier.sql
 DATABASE_URL=postgres://postgres@localhost:5432/standar_nestjs npm run test:e2e
+```
+
+Periksa akun database setelah migrasi, sebagai akun aplikasi. Baris kedua hanya untuk data multi-tenant:
+
+```bash
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f examples/rls/cek-akun.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f examples/rls/cek-rls.sql
 ```
 
 Test e2e membuat pasangan kunci RSA sendiri dan mengganti provider `KUNCI_JWKS`, sehingga tidak butuh IdP sungguhan.

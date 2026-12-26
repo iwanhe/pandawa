@@ -10,6 +10,7 @@ Dipakai reviewer bersama [checklist PR umum](../templates/checklist-pr-umum.md).
 | `npm run lint` (`--max-warnings 0`) dan `npm run format` lulus | |
 | `npm test` dan `npm run test:e2e` lulus (e2e mencakup 401, 403, 400, sukses, idempotensi, error bisnis) | |
 | `npm audit --omit=dev --audit-level=high` dan pemindaian Trivy image lulus | |
+| `examples/rls/cek-akun.sql` lulus sebagai akun aplikasi; `cek-rls.sql` juga lulus bila data multi-tenant | |
 | Checklist standar 02 (JS/TS) juga sudah diperiksa | |
 
 ## Aturan yang Diperiksa Manual
@@ -53,6 +54,10 @@ Dipakai reviewer bersama [checklist PR umum](../templates/checklist-pr-umum.md).
 | `NST-408` | WAJIB | Satu ORM per proyek: TypeORM dengan versi dikunci. ORM lain (Prisma, MikroORM, Drizzle) hanya lewat ADR. | |
 | `NST-409` | BOLEH | Paket resmi NestJS yang masih pra-1.0 (@nestjs/outbox, @nestjs/idempotency, @nestjs/resilience, @nestjs/locks) boleh dipakai dengan versi dikunci tepat dan ADR. Implementasi tabel sendiri seperti contoh tetap sah. | |
 | `NST-410` | DILARANG | DILARANG query di dalam perulangan (N+1). Ambil data terkait dengan join, IN, atau relasi yang dimuat dalam satu query. | |
+| `NST-411` | WAJIB | Nama kolom dan arah urut yang dipilih pengguna (orderBy, groupBy, distinctOn) dipetakan dari whitelist di kode. DILARANG meneruskan input langsung sebagai nama kolom. | |
+| `NST-413` | WAJIB | Bila satu database memuat data beberapa tenant atau unit yang tidak boleh saling melihat, setiap tabel berisi data itu (termasuk tabel anak dan audit) memakai ENABLE dan FORCE ROW LEVEL SECURITY dengan policy sendiri. | |
+| `NST-414` | WAJIB | Konteks tenant untuk RLS dipasang dengan set_config(..., true) di awal transaksi yang sama dengan query-nya, lewat satu fungsi bersama. DILARANG set_config(..., false) atau SET tanpa LOCAL. | |
+| `NST-415` | WAJIB | Foreign key antartabel yang memakai RLS memuat kolom tenant (foreign key gabungan). | |
 
 ### Error
 
@@ -69,6 +74,7 @@ Dipakai reviewer bersama [checklist PR umum](../templates/checklist-pr-umum.md).
 | `NST-606` | WAJIB | Rahasia (password database, client secret) hanya dari variabel lingkungan atau secret store. Tidak di repo, tidak di log. .env masuk .gitignore; env.contoh berisi nama variabel tanpa nilai asli. | |
 | `NST-607` | WAJIB | Upload file: batas ukuran (limits.fileSize), daftar tipe yang diizinkan diperiksa dari isi file (magic bytes), dan file disimpan di S3 (K-01), bukan di disk container. | |
 | `NST-608` | WAJIB | Bila aplikasi terpaksa menyimpan password lokal (tanpa IdP), password di-hash dengan scrypt (node:crypto) atau argon2id. DILARANG plaintext, MD5, atau SHA tanpa salt. | |
+| `NST-609` | WAJIB | Tenant, unit, dan identitas pengguna hanya diambil dari token yang sudah diverifikasi. DILARANG mengambilnya dari body, query, path, atau header lain. | |
 | `NST-703` | DILARANG | Perbedaan DEV, UAT, dan PROD hanya lewat nilai konfigurasi. DILARANG percabangan logika bisnis berdasarkan NODE_ENV. | |
 
 ### Operasional

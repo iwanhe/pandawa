@@ -32,8 +32,9 @@ function sidikDari(data: SupplierBaru): string {
 export class SupplierService {
   constructor(private readonly repo: SupplierRepository) {}
 
-  async daftar({ halaman, ukuran }: QueryDaftarSupplier): Promise<HalamanDto<SupplierDto>> {
-    const [baris, total] = await this.repo.daftar(halaman, ukuran);
+  async daftar(query: QueryDaftarSupplier): Promise<HalamanDto<SupplierDto>> {
+    const [baris, total] = await this.repo.daftar(query);
+    const { halaman, ukuran } = query;
     return { data: baris.map(keDto), halaman, ukuran, total };
   }
 

@@ -4,6 +4,18 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Ve
 
 ## [Belum dirilis]
 
+## [0.3.0] - 2026-12-26
+
+### Ditambahkan
+- Aturan NST-411 (whitelist kolom dinamis), NST-412 (akun migrasi dan aplikasi terpisah), NST-413 s.d. NST-415 (Row Level Security, konteks per transaksi, foreign key gabungan), dan NST-609 (tenant hanya dari token). Total 63 aturan.
+- `examples/rls`: migrasi contoh, serta `cek-akun.sql` dan `cek-rls.sql` sebagai gate CI.
+- Endpoint daftar supplier menerima `urut` dari whitelist, dengan uji e2e.
+
+### Diubah
+- ESLint: pemeriksaan NST-402 mencakup `addOrderBy`, `groupBy`, `addGroupBy`, `distinctOn`, dan join; pemeriksaan baru untuk NST-411.
+- TypeORM contoh dari 1.1.2 ke 1.1.4, dan `cross-spawn` (dev) dinaikkan karena celah kritis di Windows.
+- Urutan bawaan daftar supplier menjadi yang terbaru lebih dulu.
+
 ## [0.2.0] - 2026-11-12
 
 ### Ditambahkan

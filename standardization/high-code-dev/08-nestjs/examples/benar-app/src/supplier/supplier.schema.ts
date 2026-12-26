@@ -1,4 +1,4 @@
-// NST-301, NST-302, NST-305: skema Zod untuk semua input; daftar dipaginasi dengan batas.
+// NST-301, NST-302, NST-305, NST-411: skema Zod untuk semua input; daftar dipaginasi dengan batas.
 import { z } from 'zod';
 
 export const skemaSupplierBaru = z.strictObject({
@@ -20,6 +20,7 @@ export type SupplierBaru = z.infer<typeof skemaSupplierBaru>;
 export const skemaDaftarSupplier = z.object({
   halaman: z.coerce.number().int().min(1).default(1),
   ukuran: z.coerce.number().int().min(1).max(100).default(20),
+  urut: z.enum(['kode', 'nama', 'terbaru']).default('terbaru'), // NST-411: pilihan tetap
 });
 export type QueryDaftarSupplier = z.infer<typeof skemaDaftarSupplier>;
 
