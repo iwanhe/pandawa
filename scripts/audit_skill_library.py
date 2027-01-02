@@ -7,6 +7,9 @@ scripts are never imported or executed by this tool.
 from __future__ import annotations
 
 import ast
+import bz2
+import lzma
+import zlib
 import json
 import re
 import stat
@@ -28,7 +31,7 @@ MAX_MEMBER_UNCOMPRESSED = 100 * 1024 * 1024
 MAX_ARCHIVE_UNCOMPRESSED = 500 * 1024 * 1024
 MAX_COMPRESSION_RATIO = 1_000
 CRC_CHUNK_SIZE = 1024 * 1024
-ALLOWED_COMPRESSION = {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED}
+ALLOWED_COMPRESSION = {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED, zipfile.ZIP_BZIP2, zipfile.ZIP_LZMA}
 
 
 def _safe_member_name(raw_name: str) -> bool:
@@ -115,7 +118,7 @@ def _audit_archive(archive: Path, root: Path, errors: list[str]) -> bool:
                     if actual_member != info.file_size:
                         errors.append(f"{rel}: size mismatch for {info.filename!r}: metadata={info.file_size}, streamed={actual_member}")
                         return False
-                except (OSError, RuntimeError, EOFError, zipfile.BadZipFile, NotImplementedError) as exc:
+                except (OSError, RuntimeError, EOFError, zipfile.BadZipFile, NotImplementedError, zlib.error, lzma.LZMAError, EOFError) as exc:
                     errors.append(f"{rel}: CRC/read failure at {info.filename!r}: {exc}")
                     return False
             return True
