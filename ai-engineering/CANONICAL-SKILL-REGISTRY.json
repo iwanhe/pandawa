@@ -40,7 +40,10 @@
     "records": 241,
     "focused_semantic_reviews": 15,
     "semantic_review_pending": 0,
-    "initial_content_reviewed": 226
+    "initial_content_reviewed": 226,
+    "initial_content_review_pending": 0,
+    "deep_semantic_review_pending": 226,
+    "semantic_review_pending_definition": "Legacy field semantic_review_pending is the initial-content queue only; zero is not deep semantic or security clearance."
   },
   "entries": [
     {
