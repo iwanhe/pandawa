@@ -37,7 +37,7 @@ ALLOWED_COMPRESSION = {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED, zipfile.ZIP_BZI
 def _safe_member_name(raw_name: str) -> bool:
     if not raw_name or "\x00" in raw_name:
         return False
-    normalized = raw_name.replace("\\\\", "/")
+    normalized = raw_name.replace("\\", "/")
     if normalized.endswith("/"):
         normalized = normalized[:-1]
     if not normalized:
