@@ -1,12 +1,13 @@
 from __future__ import annotations
 
+import hashlib
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
 
 from scripts.audit_skill_library import _audit_archive
-from scripts.validate_canonical_skill_registry import _resolve_repo_file
+from scripts.validate_canonical_skill_registry import _resolve_repo_file, _tree_drift
 
 
 class ArchiveAuditTests(unittest.TestCase):
@@ -61,6 +62,51 @@ class RegistryPathTests(unittest.TestCase):
             external.write_text("outside", encoding="utf-8")
             (root / "escape.txt").symlink_to(external)
             self.assertIsNone(_resolve_repo_file(root, "escape.txt"))
+
+
+class RegistryTreeDriftTests(unittest.TestCase):
+    CONTENT = b"---\nname: sample\n---\n"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.skill = self._write("skills/sample/SKILL.md", self.CONTENT)
+        header = f"blob {len(self.CONTENT)}\0".encode()
+        self.entries = [{
+            "path": "skills/sample/SKILL.md",
+            "blob_sha": hashlib.sha1(header + self.CONTENT).hexdigest(),
+        }]
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _write(self, relative, content):
+        target = self.root / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+        return target
+
+    def test_accepts_unchanged_skill(self):
+        self.assertEqual([], _tree_drift(self.root, self.entries))
+
+    def test_rejects_edited_skill_content(self):
+        self.skill.write_bytes(self.CONTENT + b"tampered\n")
+        errors = _tree_drift(self.root, self.entries)
+        self.assertEqual(1, len(errors))
+        self.assertIn("content SHA mismatch", errors[0])
+
+    def test_rejects_unregistered_skill(self):
+        self._write("skills/new-skill/SKILL.md", b"new")
+        errors = _tree_drift(self.root, self.entries)
+        self.assertEqual(["unregistered active skill: skills/new-skill/SKILL.md"], errors)
+
+    def test_ignores_backup_snapshots(self):
+        self._write("skills/_backup_old/sample/SKILL.md", b"old")
+        self.assertEqual([], _tree_drift(self.root, self.entries))
+
+    def test_accepts_windows_crlf_checkout(self):
+        self.skill.write_bytes(self.CONTENT.replace(b"\n", b"\r\n"))
+        self.assertEqual([], _tree_drift(self.root, self.entries))
 
 
 if __name__ == "__main__":

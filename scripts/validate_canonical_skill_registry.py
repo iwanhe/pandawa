@@ -2,6 +2,7 @@
 """Strict, non-destructive validation of PANDAWA's canonical skill registry."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -41,6 +42,40 @@ def _resolve_repo_file(root: Path, relative: str) -> Path | None:
     if not resolved.is_relative_to(resolved_root) or not resolved.is_file():
         return None
     return resolved
+
+
+def _git_blob_sha(content: bytes) -> str:
+    return hashlib.sha1(b"blob %d\0" % len(content) + content).hexdigest()
+
+
+def _tree_drift(root: Path, entries: list) -> list[str]:
+    """Compare registry entries with the SKILL.md files that are actually on disk."""
+    errors: list[str] = []
+    registered: set[str] = set()
+    for item in entries:
+        path = item.get("path") if isinstance(item, dict) else None
+        if not isinstance(path, str):
+            continue
+        registered.add(path)
+        target = _resolve_repo_file(root, path)
+        if target is None:
+            continue  # reported by the per-entry path check
+        content = target.read_bytes()
+        # Git on Windows may check text out as CRLF; the recorded blob is LF.
+        accepted = {_git_blob_sha(content), _git_blob_sha(content.replace(b"\r\n", b"\n"))}
+        if item.get("blob_sha") not in accepted:
+            errors.append(
+                f"content SHA mismatch: {path} (file={_git_blob_sha(content)}, bytes={len(content)}); "
+                "review the change, then update the inventory and canonical registry"
+            )
+
+    for doc in sorted((root / "skills").rglob("SKILL.md")):
+        relative = doc.relative_to(root)
+        if any(part.startswith("_backup_") for part in relative.parts):
+            continue
+        if relative.as_posix() not in registered:
+            errors.append(f"unregistered active skill: {relative.as_posix()}")
+    return errors
 
 
 def main() -> int:
@@ -132,6 +167,8 @@ def main() -> int:
 
         if _resolve_repo_file(ROOT, path) is None:
             errors.append(f"{prefix}: unsafe, missing, non-file, or symlink-escaping path: {path!r}")
+
+    errors.extend(_tree_drift(ROOT, actual))
 
     missing = sorted(set(expected) - paths)
     if missing:
