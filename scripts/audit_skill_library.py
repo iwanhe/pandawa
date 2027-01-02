@@ -17,9 +17,9 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
-FRONTMATTER = re.compile(r"^---\\s*\\n(.*?)\\n---\\s*(?:\\n|$)", re.S)
-NAME = re.compile(r"^name:\\s*[\\\"']?([a-zA-Z0-9._-]+)", re.M)
-DESCRIPTION = re.compile(r"^description:\\s*(.+)", re.M)
+FRONTMATTER = re.compile(r"^---\s*\n(.*?)\n---\s*(?:\n|$)", re.S)
+NAME = re.compile(r"^name:\s*[\\\"']?([a-zA-Z0-9._-]+)", re.M)
+DESCRIPTION = re.compile(r"^description:\s*(.+)", re.M)
 SAFE_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 # Resource budgets are deliberately conservative for a CI metadata audit.
@@ -32,9 +32,9 @@ ALLOWED_COMPRESSION = {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED}
 
 
 def _safe_member_name(raw_name: str) -> bool:
-    if not raw_name or "\\x00" in raw_name:
+    if not raw_name or "\x00" in raw_name:
         return False
-    normalized = raw_name.replace("\\\\", "/")
+    normalized = raw_name.replace("\\", "/")
     path = PurePosixPath(normalized)
     if path.is_absolute() or re.match(r"^[A-Za-z]:", normalized):
         return False
@@ -60,7 +60,7 @@ def _audit_archive(archive: Path, root: Path, errors: list[str]) -> bool:
                     errors.append(f"{rel}: unsafe archive path {name!r}")
                     invalid = True
                     continue
-                normalized = name.replace("\\\\", "/").casefold()
+                normalized = name.replace("\\", "/").casefold()
                 if normalized in normalized_names:
                     errors.append(f"{rel}: duplicate/case-colliding archive path {name!r}")
                     invalid = True
