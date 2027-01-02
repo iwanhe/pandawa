@@ -29,6 +29,15 @@ For non-trivial changes:
 6. Run the narrowest relevant checks, then broader checks when practical.
 7. Report changed paths, commands run, results, limitations, and residual risks.
 
+## Risk-based execution authorization
+
+- Classify each skill/tool/action as R1–R4 using `ai-engineering/EXECUTION-RISK-POLICY.md` before execution.
+- R3 hooks, MCP, network, browser, filesystem-write and cloud integrations are disabled by default until source, dependencies, permissions and destinations are reviewed and task-scoped approval is recorded.
+- R4 production Oracle/EBS/ERP writes, DDL/DML, grants, imports, deployments and secrets/identity administration are denied to agents. Use read-only discovery; authorized human operators follow an approved runbook.
+- Missing or ambiguous risk metadata, target environment, approval or tool provenance means deny.
+- Registry risk labels and this policy are not a runtime sandbox. Never claim runtime enforcement unless the actual host/tool boundary has been implemented and negatively tested.
+- Keep production credentials and personal/confidential data out of agent context, logs, fixtures and PRs.
+
 ## Oracle-specific safeguards
 
 - Never assume direct writes to Oracle EBS base tables are acceptable. Prefer supported APIs, interfaces, public views and documented extension points.

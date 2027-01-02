@@ -46,7 +46,11 @@ class ArsitekturTest {
   /** JSB-203: transaksi dibuka di service, bukan di controller. */
   @ArchTest
   static final ArchRule CONTROLLER_TANPA_TRANSAKSI =
-      noClasses().that().areAnnotatedWith(RestController.class).should().beAnnotatedWith(Transactional.class);
+      noClasses()
+          .that()
+          .areAnnotatedWith(RestController.class)
+          .should()
+          .beAnnotatedWith(Transactional.class);
 
   @ArchTest
   static final ArchRule METHOD_CONTROLLER_TANPA_TRANSAKSI =
@@ -59,16 +63,20 @@ class ArsitekturTest {
 
   /** JSB-105: tidak ada siklus antar paket fitur. */
   @ArchTest
-  static final ArchRule TANPA_SIKLUS = slices().matching("id.kcsi.contoh.(*)..").should().beFreeOfCycles();
+  static final ArchRule TANPA_SIKLUS =
+      slices().matching("id.kcsi.contoh.(*)..").should().beFreeOfCycles();
 
   /** JSB-201: dependency lewat constructor, bukan @Autowired pada field. */
   @ArchTest
-  static final ArchRule TANPA_INJEKSI_FIELD = GeneralCodingRules.NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
+  static final ArchRule TANPA_INJEKSI_FIELD =
+      GeneralCodingRules.NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
 
   /** JSB-801: log lewat SLF4J. */
   @ArchTest
-  static final ArchRule TANPA_STANDARD_STREAM = GeneralCodingRules.NO_CLASSES_SHOULD_ACCESS_STANDARD_STREAMS;
+  static final ArchRule TANPA_STANDARD_STREAM =
+      GeneralCodingRules.NO_CLASSES_SHOULD_ACCESS_STANDARD_STREAMS;
 
   @ArchTest
-  static final ArchRule TANPA_JAVA_UTIL_LOGGING = GeneralCodingRules.NO_CLASSES_SHOULD_USE_JAVA_UTIL_LOGGING;
+  static final ArchRule TANPA_JAVA_UTIL_LOGGING =
+      GeneralCodingRules.NO_CLASSES_SHOULD_USE_JAVA_UTIL_LOGGING;
 }

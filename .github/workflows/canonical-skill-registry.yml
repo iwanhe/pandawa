@@ -7,6 +7,7 @@ on:
       - "ai-engineering/SKILL-INVENTORY.json"
       - "ai-engineering/CANONICAL-SKILL-REGISTRY.json"
       - "scripts/validate_canonical_skill_registry.py"
+      - "tests/**"
       - ".github/workflows/canonical-skill-registry.yml"
   push:
     branches: [main]
@@ -15,6 +16,7 @@ on:
       - "ai-engineering/SKILL-INVENTORY.json"
       - "ai-engineering/CANONICAL-SKILL-REGISTRY.json"
       - "scripts/validate_canonical_skill_registry.py"
+      - "tests/**"
       - ".github/workflows/canonical-skill-registry.yml"
 
 permissions:
@@ -23,10 +25,13 @@ permissions:
 jobs:
   canonical-registry:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate canonical registry coverage and immutable source SHAs
+      - name: Run registry path and archive regression tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Validate canonical registry schema, coverage and immutable source SHAs
         run: python scripts/validate_canonical_skill_registry.py

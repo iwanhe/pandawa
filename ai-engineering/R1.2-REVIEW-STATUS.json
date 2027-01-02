@@ -11,7 +11,10 @@
     "zip_archives": 46,
     "python_scripts": 345,
     "backup_entries": 90,
-    "initial_content_reviewed": 226
+    "initial_content_reviewed": 226,
+    "initial_content_review_pending": 0,
+    "deep_semantic_review_pending": 226,
+    "semantic_review_pending_definition": "Legacy field: number of initial-content documents not yet reviewed. Zero does not mean all active skills passed deep semantic, provenance, license, source-security, runtime or evaluation review."
   },
   "evidence": {
     "baseline_inventory": "ai-engineering/SKILL-INVENTORY.json",
@@ -79,7 +82,7 @@
     },
     "provenance_reviewed": 10,
     "license_reviewed": 4,
-    "source_reviewed": 103,
+    "source_reviewed": 134,
     "dependency_reviewed": 17,
     "promotion_eligible": 0,
     "notes": [
@@ -124,7 +127,9 @@
       "Batch 17 reviewed five complete files covering ORDS AutoREST, Stripe checkout/subscription/webhook integration, Oracle idempotency patterns, NestJS Idempotency-Key validation, and migration data reconciliation/concurrency. Eight findings recorded (2 high, 6 medium): ORDS AutoREST examples default schema/object exposure to public and include HR CRUD/salary fields; Stripe webhook check-then-act idempotency is race-prone and non-atomic; subscription handlers consume potentially stale out-of-order event state and have a defective customer fallback; reconciliation sample auto-mutates target data and swallows failures; incremental reconciliation advances watermark despite unresolved mismatches; semaphore is not acquired per task and fails to bound concurrency; NestJS decorator validates header only and does not implement idempotency; Oracle MERGE/existence-check guidance overstates concurrency/retry safety.",
       "Batch 17 was static-only. No SQL/PLSQL, ORDS configuration, Stripe API/account, webhook, payment, database, or external service was executed/accessed; no credentials used and no original repository files modified. SFTP/SOAP/message broker/EBS interface/Concurrent Program implementation were not found in this selected batch and remain coverage gaps.",
       "Batch 18 reviewed seven complete files: the EBS external application gateway Java/JSP implementation and five NTI process specifications covering HRIS AP invoice interface, Marketing Program CSV upload, physical-inventory custom interface, OPC concurrent/scheduled transfers, and custom Miscellaneous Receipt/Issue. Four medium findings recorded: raw inbound request-parameter logging without redaction; the JSP calls doForward(..., false), bypassing the manager's explicit validateSession call (other EBS security-context/accessor checks remain, so unauthenticated access is not established); constructor catches Throwable and suppresses all but SecurityException; and process specifications omit detailed technical control contracts for file/interface/concurrent processing (documentation gap, not proof deployed code is vulnerable).",
-      "Batch 18 was static-only. No EBS instance, Oracle database, interface table, concurrent request, SQL/PLSQL, SFTP/file transfer, payroll source, scheduler or external service was accessed or executed; no credentials used and no original source files modified. Actual EBS interface implementations, concurrent program code, file-transfer adapter, request groups, program parameters and runtime security controls remain unreviewed."
+      "Batch 18 was static-only. No EBS instance, Oracle database, interface table, concurrent request, SQL/PLSQL, SFTP/file transfer, payroll source, scheduler or external service was accessed or executed; no credentials used and no original source files modified. Actual EBS interface implementations, concurrent program code, file-transfer adapter, request groups, program parameters and runtime security controls remain unreviewed.",
+      "R1.2.2 reconciliation correction: all 18 source-review batches contain 135 reviewed-file records across 134 unique repository paths (one duplicate path); 113 findings aggregate to 36 high, 74 medium and 3 low. The earlier source_reviewed=103 and severity split were stale/incomplete roll-ups.",
+      "R1.2.2 reconciliation correction: all 18 source-review batches contain 135 reviewed-file records across 134 unique repository paths (one duplicate path); 113 findings aggregate to 36 high, 74 medium and 3 low. The earlier source_reviewed=103 and severity split were stale/incomplete."
     ],
     "source_review_batches": 17,
     "focused_source_files_reviewed": 103,
@@ -159,6 +164,22 @@
     "ebs_enterprise_integration_reviewed": 17,
     "ebs_enterprise_integration_review_batches": 2,
     "enterprise_integration_runtime_reviewed": 5,
-    "enterprise_integration_runtime_review_batches": 1
+    "enterprise_integration_runtime_review_batches": 1,
+    "reviewed_file_records": 135,
+    "unique_reviewed_paths": 134,
+    "duplicate_review_path_records": 1,
+    "audit_summary": {
+      "source_review_batches": 18,
+      "reviewed_file_records": 135,
+      "unique_reviewed_paths": 134,
+      "findings": 113,
+      "severity_counts": {
+        "high": 36,
+        "medium": 74,
+        "low": 3
+      },
+      "latest_evidence": "ai-engineering/source-audit/R1.2.2-source-review-batch-18.json",
+      "aggregation_method": "Aggregated from each batch's reviewed_files/files and findings arrays; one path appears in two batches."
+    }
   }
 }

@@ -13,7 +13,11 @@ import base from './eslint.base.js';
 
 // Method TypeORM/driver yang menerima teks SQL.
 const SQL_API =
-  '/^(query|where|andWhere|orWhere|having|andHaving|orHaving|orderBy|select|addSelect)$/';
+  '/^(query|where|andWhere|orWhere|having|andHaving|orHaving|orderBy|addOrderBy|groupBy|addGroupBy|distinctOn|select|addSelect|innerJoin|leftJoin|innerJoinAndSelect|leftJoinAndSelect)$/';
+
+// Method TypeORM yang menerima nama kolom. Nama kolom tidak bisa dijadikan parameter.
+const KOLOM_API = '/^(orderBy|addOrderBy|groupBy|addGroupBy)$/';
+const PESAN_KOLOM = 'Nama kolom dinamis wajib dari whitelist, mis. KOLOM_URUT[urut] (NST-411).';
 
 export default [
   { ignores: ['**/dist/**', '**/coverage/**'] },
@@ -44,6 +48,21 @@ export default [
         {
           selector: `CallExpression[callee.property.name=${SQL_API}] > BinaryExpression.arguments[operator='+']`,
           message: 'SQL disusun dengan penyambungan string; pakai parameter $1, $2 (NST-402).',
+        },
+        // Boleh: teks tetap ('s.kode') dan pencarian whitelist (KOLOM_URUT[urut]).
+        // Ditolak: variabel (kolom) dan properti input (query.urut).
+        {
+          selector: `CallExpression[callee.property.name=${KOLOM_API}] > Identifier.arguments:first-child`,
+          message: PESAN_KOLOM,
+        },
+        {
+          selector: `CallExpression[callee.property.name=${KOLOM_API}] > MemberExpression.arguments[computed=false]:first-child`,
+          message: PESAN_KOLOM,
+        },
+        {
+          selector:
+            "CallExpression[callee.property.name='distinctOn'] > ArrayExpression > :matches(Identifier, MemberExpression[computed=false])",
+          message: PESAN_KOLOM,
         },
       ],
       // Konfigurasi hanya dibaca lewat ConfigService yang sudah divalidasi.

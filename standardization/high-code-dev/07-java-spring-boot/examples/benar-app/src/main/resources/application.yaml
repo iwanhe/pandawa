@@ -9,7 +9,7 @@ spring:
     password: ${DATABASE_PASSWORD}
     hikari:
       maximum-pool-size: ${DATABASE_POOL_MAKS:10}
-      connection-timeout: 5s
+      connection-timeout: 5000 # milidetik; HikariCP tidak menerima format durasi seperti 5s
   jpa:
     open-in-view: false # JSB-404
     hibernate:
