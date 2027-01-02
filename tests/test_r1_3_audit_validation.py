@@ -53,12 +53,16 @@ class R13AuditValidationTests(unittest.TestCase):
         audit, status, registry = valid_payload()
         self.assertEqual([], validate_payload(audit, status, registry, True))
 
-    def test_rejects_missing_repository_and_invalid_sha(self):
+    def test_rejects_missing_repository(self):
         audit, status, registry = valid_payload()
-        audit["external_repositories"][0]["commit"] = "not-a-sha"
         audit["external_repositories"].pop()
         errors = validate_payload(audit, status, registry, True)
         self.assertTrue(any("exactly ten" in error for error in errors))
+
+    def test_rejects_invalid_sha(self):
+        audit, status, registry = valid_payload()
+        audit["external_repositories"][0]["commit"] = "not-a-sha"
+        errors = validate_payload(audit, status, registry, True)
         self.assertTrue(any("40-character SHA" in error for error in errors))
 
     def test_rejects_rollup_drift(self):
