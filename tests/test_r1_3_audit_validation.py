@@ -78,6 +78,29 @@ class R13AuditValidationTests(unittest.TestCase):
         self.assertTrue(any("promotion-ineligible" in error for error in errors))
         self.assertTrue(any("technical deep-review" in error for error in errors))
 
+    def test_accepts_registry_growth(self):
+        audit, status, registry = valid_payload()
+        registry["entries"].append({"promotion_eligible": False})
+        self.assertEqual([], validate_payload(audit, status, registry, True))
+
+    def test_rejects_empty_registry(self):
+        audit, status, registry = valid_payload()
+        registry["entries"] = []
+        errors = validate_payload(audit, status, registry, True)
+        self.assertTrue(any("canonical registry" in error for error in errors))
+
+    def test_accepts_truthful_merge_status(self):
+        audit, status, registry = valid_payload()
+        audit["safety"]["main_modified"] = True
+        audit["safety"]["merge_performed"] = True
+        self.assertEqual([], validate_payload(audit, status, registry, True))
+
+    def test_rejects_missing_merge_status(self):
+        audit, status, registry = valid_payload()
+        del audit["safety"]["merge_performed"]
+        errors = validate_payload(audit, status, registry, True)
+        self.assertEqual(["safety.merge_performed must be true or false"], errors)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -54,18 +54,21 @@ def validate_payload(audit: dict, status: dict, registry: dict, technical_review
         errors.append("R1.2 status finding/severity roll-up does not match R1.3 audit results")
 
     records = registry.get("entries", [])
-    if not isinstance(records, list) or len(records) != 241:
-        errors.append("canonical registry must contain 241 records")
+    if not isinstance(records, list) or not records:
+        errors.append("canonical registry must contain at least one record")
     elif any(not isinstance(item, dict) or item.get("promotion_eligible") is not False for item in records):
         errors.append("all canonical skill records must remain promotion-ineligible")
 
     safety = audit.get("safety", {})
     for key in ("upstream_code_copied", "upstream_scripts_executed", "upstream_hooks_enabled",
                 "external_dependencies_installed", "existing_pandawa_skill_files_modified",
-                "backup_or_archive_files_modified", "production_systems_accessed",
-                "main_modified", "merge_performed"):
+                "backup_or_archive_files_modified", "production_systems_accessed"):
         if safety.get(key) is not False:
             errors.append(f"safety.{key} must remain false")
+    # Delivery status changes legitimately once the PR is merged.
+    for key in ("main_modified", "merge_performed"):
+        if not isinstance(safety.get(key), bool):
+            errors.append(f"safety.{key} must be true or false")
 
     technical = audit.get("external_repository_technical_review", {})
     if technical.get("tree_and_entrypoint_reviews") != 10 or technical_review_exists is not True:
