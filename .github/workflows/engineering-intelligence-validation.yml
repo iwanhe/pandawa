@@ -1,0 +1,39 @@
+name: Engineering Intelligence Validation
+
+on:
+  pull_request:
+    paths:
+      - "ai-engineering/R1.3-*.md"
+      - "ai-engineering/R1.3-*.json"
+      - "ai-engineering/R1.2-REVIEW-STATUS.json"
+      - "ai-engineering/CANONICAL-SKILL-REGISTRY.json"
+      - "scripts/validate_r1_3_audit.py"
+      - "tests/test_r1_3_audit_validation.py"
+      - ".github/workflows/engineering-intelligence-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ai-engineering/R1.3-*.md"
+      - "ai-engineering/R1.3-*.json"
+      - "ai-engineering/R1.2-REVIEW-STATUS.json"
+      - "ai-engineering/CANONICAL-SKILL-REGISTRY.json"
+      - "scripts/validate_r1_3_audit.py"
+      - "tests/test_r1_3_audit_validation.py"
+      - ".github/workflows/engineering-intelligence-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  engineering-intelligence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run engineering intelligence regression tests
+        run: python -m unittest discover -s tests -p "test_r1_3_*.py" -v
+      - name: Validate ten-repository audit and cross-document evidence
+        run: python scripts/validate_r1_3_audit.py
