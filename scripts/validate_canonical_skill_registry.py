@@ -28,7 +28,7 @@ LIFECYCLES = {"retain-pending-review"}
 
 def _resolve_repo_file(root: Path, relative: str) -> Path | None:
     """Resolve a POSIX repository path and reject traversal or symlink escape."""
-    if not isinstance(relative, str) or not relative or "\\\\" in relative or "\\x00" in relative:
+    if not isinstance(relative, str) or not relative or "\\" in relative or "\x00" in relative:
         return None
     posix = PurePosixPath(relative)
     if posix.is_absolute() or any(part in {"", ".", ".."} for part in relative.split("/")):
@@ -149,7 +149,7 @@ def main() -> int:
             errors.append("registry.counts.inventory_active_skill_markdown does not match inventory")
 
     if errors:
-        print("\\n".join("ERROR: " + error for error in errors))
+        print("\n".join("ERROR: " + error for error in errors))
         return 1
     print(f"OK: {len(actual)} active paths; schema, IDs, hashes, sizes, risk/lifecycle, containment and promotion gates valid.")
     return 0
