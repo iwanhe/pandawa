@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 19,
+  "date": "2026-12-09",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 90,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 142,
+  "remaining_pending_after": 84,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched each complete SKILL.md from the target branch and matched returned Git blob SHA to the canonical registry. Reviewed frontmatter, intended use, complete workflow and examples, operational side effects, referenced artifacts, data handling and risk controls. No referenced scripts, Terraform plans, SQL, integrations or external systems were executed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.engineering-sql-database-assistant",
+      "path": "skills/engineering/sql-database-assistant/SKILL.md",
+      "sha": "26b17b489fbeb637693001f3b6318815b47f3d2f",
+      "domain": "engineering",
+      "risk_tier": "R4-privileged-data-or-deployment",
+      "purpose_and_scope": "Day-to-day SQL/database assistance across PostgreSQL, MySQL, SQLite and SQL Server: query generation, schema introspection, optimization, ORM patterns, migration generation, integrity, backup and restore.",
+      "findings": [
+        "Documented workflows include EXPLAIN ANALYZE, live schema introspection, migration/backfill, DDL/DML, pg_dump/pg_restore, mysqldump and restore commands. These can read sensitive data, acquire locks, alter schemas or overwrite/restore databases; R4 is appropriate for any real database operation.",
+        "EXPLAIN ANALYZE executes the statement; it is not a harmless explain-only operation. Run only against approved non-production or controlled replicas unless an authorized operator approves a bounded production diagnostic.",
+        "Migration examples overstate reversibility: dropping a column, backfills, data transformations and restore --clean can lose data or cannot be undone by a simple down script. Require tested backups/PITR, expand-contract, recovery objectives and explicit forward/rollback plan.",
+        "Generic recommendations such as batch sizes 1,000–10,000, index ordering, isolation-level behavior, and universal retention windows are context-dependent. The isolation table's phantom-read simplification is not portable across engines; validate against the exact engine/version and workload.",
+        "Some dialect snippets are version-sensitive or potentially misleading (for example MySQL VALUES() upsert syntax deprecation, SQL Server MERGE concurrency caveats, and ORM CLI syntax). Validate generated SQL against target engine/version and test plan/locking impact.",
+        "Referenced query_optimizer.py, migration_generator.py and schema_explorer.py plus reference files were not inspected or executed."
+      ],
+      "required_controls": [
+        "No production SQL, DDL/DML, migration, backfill, backup restore, or database introspection without explicit authorization, least-privilege credentials, environment confirmation and human approval.",
+        "Treat generated SQL and down migrations as drafts; test on disposable/staging clone with representative data and verify restore/PITR before change.",
+        "Redact query literals, bind values, schema metadata and backup artifacts that may contain confidential data; do not expose credentials or production dumps.",
+        "Use engine/version-specific documentation and query plans; distinguish EXPLAIN from EXPLAIN ANALYZE."
+      ],
+      "source_blob_sha": "26b17b489fbeb637693001f3b6318815b47f3d2f",
+      "verified_blob_sha": "26b17b489fbeb637693001f3b6318815b47f3d2f",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched registry SHA; complete body, commands/examples, references, data handling and side effects reviewed.",
+      "limitations": [
+        "Referenced scripts, schemas, templates, workflows and dependencies were not independently inspected or executed.",
+        "No runtime, integration, security, numerical validation or production tests were performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-statistical-analyst",
+      "path": "skills/engineering/statistical-analyst/SKILL.md",
+      "sha": "1437deb6d9fc6369c8c419896919d12823fda6b5",
+      "domain": "engineering",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Statistical analysis for A/B tests and other experiments: hypothesis tests, confidence intervals, effect sizes, sample-size/power planning and interpretation.",
+      "findings": [
+        "Test-selection guidance is useful but simplified: a two-proportion z-test, Welch t-test and chi-square test require assumptions about independence, sampling/design, expected cell counts and outcome definitions. Clustered, repeated, stratified or sequential experiments need design-aware methods.",
+        "The stopping-rule and peeking warnings are sound, but the decision table's 'p >= alpha -> extend if underpowered or kill' is not a sufficient decision rule. Extension must be pre-specified and use valid sequential/information monitoring; do not extend opportunistically after seeing results.",
+        "The stated multiple-comparison example (~40% family-wise chance for 10 independent tests at alpha .05) depends on independence and is not a universal rate. Apply a pre-specified family-wise/FDR strategy to the actual metric family.",
+        "Effect-size labels (Cohen d/h and Cramer's V), n<30 warning and fixed thresholds are heuristics, not universal validity criteria. Consider distribution, baseline rate, practical MDE, confidence intervals, multiplicity and domain context.",
+        "Recommendations such as 'ship' based on significance/effect size alone can be misleading; guardrail metrics, experiment randomization, sample-ratio mismatch, missingness, novelty, interference, heterogeneous treatment effects and business impact need review.",
+        "Python scripts for tests, confidence intervals and sample-size calculations are invoked, but their implementations, numerical stability, edge cases and tests were not inspected or executed."
+      ],
+      "required_controls": [
+        "Treat outputs as analytical support, not autonomous launch decisions; require experiment owner/domain expert review.",
+        "Pre-register primary metrics, MDE, alpha, power, sample-size method, stopping rule and multiplicity handling before launch.",
+        "Validate randomization, instrumentation, data quality, independence/interference and assumptions; report uncertainty and practical effect alongside p-values.",
+        "Do not use experimental results for consequential people decisions without appropriate governance and review."
+      ],
+      "source_blob_sha": "1437deb6d9fc6369c8c419896919d12823fda6b5",
+      "verified_blob_sha": "1437deb6d9fc6369c8c419896919d12823fda6b5",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched registry SHA; complete body, commands/examples, references, data handling and side effects reviewed.",
+      "limitations": [
+        "Referenced scripts, schemas, templates, workflows and dependencies were not independently inspected or executed.",
+        "No runtime, integration, security, numerical validation or production tests were performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-tc-tracker",
+      "path": "skills/engineering/tc-tracker/SKILL.md",
+      "sha": "5c5bfcc5f9b4ff66998b5f73aa6f134998b5405b",
+      "domain": "engineering",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Structured technical-change records, JSON registry, lifecycle/state-machine validation, change evidence, session handoff and slash-command dispatch backed by local Python scripts.",
+      "findings": [
+        "The documented init/create/update/export/dashboard flows create directories and write/update JSON files in a target project; the scripts are described as atomic and schema-validated, but those claims are documentation assertions until source/tests are inspected.",
+        "The /tc close dispatcher says it transitions to deployed and sets approval; this risks conflating workflow status with authorization. Deployment approval must be independently granted and evidenced by an authorized person, not inferred from command invocation.",
+        "The state machine and ID/revision rules are strict conventions; validate the actual transition table, concurrent updates, locking, crash recovery and registry consistency before relying on it as an audit control.",
+        "Evidence directories may capture command output, logs and screenshots; records can inadvertently commit secrets, personal data, tokens or sensitive architecture details.",
+        "The skill recommends background subagents and append-only history, but actual agent availability and immutable enforcement are not guaranteed by prose.",
+        "Python scripts, JSON schemas, command dispatcher and reference documents were not inspected or executed."
+      ],
+      "required_controls": [
+        "Run only within an explicitly selected repository/worktree; preview file changes and preserve existing user data.",
+        "Require independent human authorization for approval/deployment; never let /tc close self-approve or deploy.",
+        "Redact secrets and sensitive data from records/evidence; validate schema, state transitions and concurrency in tests.",
+        "Review scripts for path traversal, symlinks, overwrite behavior, atomicity, race conditions and safe handling of malformed JSON."
+      ],
+      "source_blob_sha": "5c5bfcc5f9b4ff66998b5f73aa6f134998b5405b",
+      "verified_blob_sha": "5c5bfcc5f9b4ff66998b5f73aa6f134998b5405b",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched registry SHA; complete body, commands/examples, references, data handling and side effects reviewed.",
+      "limitations": [
+        "Referenced scripts, schemas, templates, workflows and dependencies were not independently inspected or executed.",
+        "No runtime, integration, security, numerical validation or production tests were performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-tech-debt-tracker",
+      "path": "skills/engineering/tech-debt-tracker/SKILL.md",
+      "sha": "2253031dcb97b45aaf1aa54517d49d6c8540d805",
+      "domain": "engineering",
+      "risk_tier": "R1-advisory-or-local",
+      "purpose_and_scope": "Conceptual framework for scanning, classifying, prioritizing and reporting technical debt, with a phased adoption roadmap and suggested outcome metrics.",
+      "findings": [
+        "The fetched skill is primarily advisory and does not provide concrete script commands or executable implementation details; scanner, prioritizer and dashboard are described at capability level only.",
+        "Success targets (25% debt-interest reduction, 15% velocity improvement, 30% fewer production defects and 20% faster reviews in six months) are unsupported generic targets. Establish baselines, definitions, measurement windows and attribution before adopting KPIs.",
+        "Cost-of-delay and debt scoring require local calibration; avoid treating a single aggregate score as objective truth or using it to rank teams/individual engineers.",
+        "Roadmap timelines of 1–2, 3–4 and 5–6 weeks are illustrative and depend on codebase size, ownership, telemetry and remediation capacity.",
+        "Referenced debt-frameworks.md was not inspected; no scanner, prioritizer, dashboard, CI integration or external system was executed."
+      ],
+      "required_controls": [
+        "Label targets as hypotheses and set baselines before setting commitments.",
+        "Prioritize by business impact, risk, operational cost and remediation effort with transparent assumptions and owner review.",
+        "Do not use debt scores as individual performance measures; protect code and vulnerability metadata."
+      ],
+      "source_blob_sha": "2253031dcb97b45aaf1aa54517d49d6c8540d805",
+      "verified_blob_sha": "2253031dcb97b45aaf1aa54517d49d6c8540d805",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched registry SHA; complete body, commands/examples, references, data handling and side effects reviewed.",
+      "limitations": [
+        "Referenced scripts, schemas, templates, workflows and dependencies were not independently inspected or executed.",
+        "No runtime, integration, security, numerical validation or production tests were performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-terraform-patterns",
+      "path": "skills/engineering/terraform-patterns/SKILL.md",
+      "sha": "4aa2d259e480c86fa04de4da37243ce3c9a4b26c",
+      "domain": "engineering",
+      "risk_tier": "R4-privileged-data-or-deployment",
+      "purpose_and_scope": "Terraform/OpenTofu infrastructure-as-code patterns covering modules, providers, state, CI/CD plan/apply, drift, security scanning, import and Terragrunt.",
+      "findings": [
+        "The document includes terraform apply, apply -auto-approve, terraform import, state mv/rm/pull, remote-state/backend setup and scheduled drift workflows. These can mutate or expose cloud infrastructure/state; R4 is required for actual infrastructure and production operations.",
+        "The example production apply -auto-approve on main bypasses an interactive confirmation and must not be copied as a default. Require protected environments, reviewed plans, approval gates, policy checks, scoped credentials and explicit blast-radius controls.",
+        "Terraform state can contain credentials and sensitive attributes even when variables/outputs are marked sensitive; state backends, plans, generated JSON, logs and artifacts need encryption, access control, retention and redaction.",
+        "The drift-detection shell pipeline captures `$?` after `tee` without `set -o pipefail` or PIPESTATUS handling, so it may report tee's exit code rather than Terraform's. The sample also does not robustly handle plan errors separately from drift.",
+        "Claims about state locking, workspace isolation, Terraform/OpenTofu compatibility, provider versions and feature parity are version/backend-specific. Validate against pinned Terraform/OpenTofu/provider versions and the actual backend.",
+        "Security scanner checks are heuristic and incomplete; absence of a finding is not proof of secure IAM, network exposure, encryption, public access or safe state handling.",
+        "Referenced tf_module_analyzer.py, tf_security_scanner.py, workflows and conversion scripts were not inspected or executed."
+      ],
+      "required_controls": [
+        "No terraform/tofu apply, destroy, import, state mutation, backend migration or cloud IAM/network/resource change without explicit approval and authorized identity.",
+        "Require reviewed saved plan, policy/security checks, protected environment approval, state backup/recovery and separate dev/staging/prod state.",
+        "Protect state, plan files and logs as sensitive data; use least privilege and short-lived credentials.",
+        "Pin tool/provider versions and test generated plans in isolated environments; treat scanners and drift jobs as advisory until validated."
+      ],
+      "source_blob_sha": "4aa2d259e480c86fa04de4da37243ce3c9a4b26c",
+      "verified_blob_sha": "4aa2d259e480c86fa04de4da37243ce3c9a4b26c",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched registry SHA; complete body, commands/examples, references, data handling and side effects reviewed.",
+      "limitations": [
+        "Referenced scripts, schemas, templates, workflows and dependencies were not independently inspected or executed.",
+        "No runtime, integration, security, numerical validation or production tests were performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.finance-business-investment-advisor",
+      "path": "skills/finance/business-investment-advisor/SKILL.md",
+      "sha": "0b51dd81f5c076ee6ae02234b38998c93ed6dbd9",
+      "domain": "domain-optional",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Business capital allocation and CAPEX decision support for equipment, hiring, software, real estate, vendor contracts and new business opportunities using ROI, payback, NPV, IRR and scenario analysis.",
+      "findings": [
+        "The skill explicitly excludes personal securities advice and focuses on business investment decisions, but its recommendations can materially influence capital allocation; require finance/management validation and transparent assumptions.",
+        "Fixed hurdle rates (8–15% discount rate, 10–15% stable-business IRR, 20–25% growth IRR, 30%+ high-risk), payback targets and the $25K/12-month NPV trigger are generic heuristics, not standards. Derive discount rate and hurdle rate from company WACC/cost of capital, risk, currency, tax and governance.",
+        "The 1–5 scoring rubric and cutoffs (6–12/13–20/21–30), 80% vendor feature parity at less than 50% build cost, 60% useful-life lease threshold and fixed downside/upside assumptions are arbitrary screening aids, not decision rules.",
+        "Ranking projects solely by IRR until budget is exhausted can misallocate capital where projects are indivisible, mutually exclusive, constrained, correlated or have different risk/duration. Compare incremental NPV, equivalent annual value, strategic dependencies and capital rationing.",
+        "Simple ROI/payback/NPV examples can omit tax, working capital, depreciation, residual value, inflation, FX, financing structure, ramp-up, capacity constraints and terminal cash flows. Define cash-flow convention, period, discount timing and sensitivity before recommending.",
+        "All projections and scoring require source provenance, confidence ranges and sensitivity analysis; a polished recommendation must not imply certainty."
+      ],
+      "required_controls": [
+        "Use as decision support only; require CFO/finance owner and accountable business sponsor approval before capital commitment.",
+        "Use company-specific hurdle rates, cash-flow assumptions and approved financial models; show sensitivity, scenario and break-even analysis.",
+        "Distinguish business CAPEX analysis from personal securities advice; do not invent market data or guaranteed returns.",
+        "Document opportunity cost, strategic rationale, downside exposure and approval authority."
+      ],
+      "source_blob_sha": "0b51dd81f5c076ee6ae02234b38998c93ed6dbd9",
+      "verified_blob_sha": "0b51dd81f5c076ee6ae02234b38998c93ed6dbd9",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched registry SHA; complete body, commands/examples, references, data handling and side effects reviewed.",
+      "limitations": [
+        "Referenced scripts, schemas, templates, workflows and dependencies were not independently inspected or executed.",
+        "No runtime, integration, security, numerical validation or production tests were performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "promotion_eligible": false
+    }
+  ]
+}

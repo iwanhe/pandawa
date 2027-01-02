@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review": {
+    "audit": "R1.2.2",
+    "batch": 13,
+    "reviewed_at": "2026-12-12",
+    "scope": "Secrets, identity and authorization audit focused on the KCSI Access Vault Portal implementation: frontend token handling, OAuth2/ORDS client and privilege setup, PL/SQL identity/role enforcement, audit attribution, cryptographic key management and encrypted-field coverage.",
+    "method": "Static inspection of six complete files from the current branch. Blob SHAs recorded. No Oracle database, ORDS instance, Netlify function, OAuth provider, frontend, credential, or deployment was accessed or executed."
+  },
+  "files": [
+    {
+      "path": "KCSI_Access_Vault_Portal_Code/README.md",
+      "blob_sha": "d49168b65a79a4815eea54f6855246e1eb00c7c9",
+      "type": "security-architecture-document",
+      "reviewed": "complete"
+    },
+    {
+      "path": "KCSI_Access_Vault_Portal_Code/frontend/src/api/client.js",
+      "blob_sha": "65cbd9c94b58282aeb5fce139550c4386e63210c",
+      "type": "frontend-auth-client",
+      "reviewed": "complete"
+    },
+    {
+      "path": "KCSI_Access_Vault_Portal_Code/backend/01_schema.sql",
+      "blob_sha": "311aa6f8d9c2c87aad5c55b59c59a6b1e8d6af0d",
+      "type": "oracle-schema-ddl",
+      "reviewed": "complete"
+    },
+    {
+      "path": "KCSI_Access_Vault_Portal_Code/backend/02_apx_vault_crypto_pkg.sql",
+      "blob_sha": "bc56f73a6863f7b66ea7b514bbf970d7e17e34d0",
+      "type": "plsql-cryptography-package",
+      "reviewed": "complete"
+    },
+    {
+      "path": "KCSI_Access_Vault_Portal_Code/backend/03_apx_vault_access_pkg.sql",
+      "blob_sha": "ae59b2abd9bde7341116aecbe6529286d59c7b6a",
+      "type": "plsql-authorization-and-data-access-package",
+      "reviewed": "complete"
+    },
+    {
+      "path": "KCSI_Access_Vault_Portal_Code/backend/04_ords_rest_setup.sql",
+      "blob_sha": "72ed94d8d1ca4efe09a440f0d1d0122cbe97f70d",
+      "type": "ords-oauth-and-privilege-setup",
+      "reviewed": "complete"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-081",
+      "severity": "high",
+      "area": "user-identity-spoofing-and-authorization-bypass",
+      "file": "KCSI_Access_Vault_Portal_Code/backend/03_apx_vault_access_pkg.sql; KCSI_Access_Vault_Portal_Code/backend/04_ords_rest_setup.sql; KCSI_Access_Vault_Portal_Code/frontend/src/api/client.js",
+      "finding": "The ORDS OAuth client uses the client_credentials grant, which authenticates the application rather than an end user. The PL/SQL package nevertheless treats caller-supplied p_username as the user identity for whoami, reveal_password, save_access and delete_access. is_admin() checks that supplied value against apx_vault_user_role. The frontend sends username in request bodies, but the backend does not derive it from a verified user session, signed identity token or trusted ORDS principal. whoami also accepts an arbitrary username and returns its role when present. A caller possessing the shared application bearer token can therefore claim another user's username, including an ADMIN username, unless a separate uninspected control prevents access.",
+      "impact": "The ADMIN check is not an authentication boundary. If the shared client token is obtainable, a caller may impersonate a registered ADMIN and invoke reveal or mutation endpoints. This is especially serious for a portal containing database, EBS, SSH, VPN and API access information.",
+      "recommendation": "Do not use client_credentials as a substitute for end-user authentication. Integrate enterprise SSO/OIDC with Authorization Code + PKCE or a backend-for-frontend session; derive the subject from a cryptographically verified identity claim or trusted ORDS context, never from request JSON. Enforce authorization server-side for every endpoint, bind role lookup to immutable identity/tenant identifiers, and add negative tests proving a caller cannot change username to another principal."
+    },
+    {
+      "id": "SRC-082",
+      "severity": "high",
+      "area": "hardcoded-placeholder-master-encryption-key",
+      "file": "KCSI_Access_Vault_Portal_Code/backend/02_apx_vault_crypto_pkg.sql",
+      "finding": "get_master_key() returns a literal `REPLACE_WITH_32_BYTE_SECRET_KEY`. The comments correctly label this as a DEV-only placeholder and say it must be replaced before production, but the package contains no fail-closed guard that prevents compilation/deployment or encrypt/decrypt operations while the placeholder remains. The literal is also 31 ASCII bytes, not the 32-byte key length required by AES-256.",
+      "impact": "If the placeholder implementation is deployed, the key is predictable and does not provide confidentiality. The length mismatch may also cause DBMS_CRYPTO encryption/decryption failures. A source comment is not an enforceable production safety control.",
+      "recommendation": "Remove the placeholder implementation from deployable code. Retrieve a 32-byte key from an approved Oracle Wallet or OCI Vault integration with least-privilege access and rotation/versioning. Fail closed when no valid key is available, validate key length at startup/use, and add deployment checks that reject placeholder markers. Never store the master key alongside ciphertext or in source control."
+    },
+    {
+      "id": "SRC-083",
+      "severity": "high",
+      "area": "unauthenticated-ciphertext-integrity",
+      "file": "KCSI_Access_Vault_Portal_Code/backend/02_apx_vault_crypto_pkg.sql",
+      "finding": "The package encrypts using AES-256-CBC with PKCS5 padding and a random IV prepended to ciphertext, but stores no authentication tag and computes no MAC. CBC encryption alone does not authenticate ciphertext or detect tampering.",
+      "impact": "Modified ciphertext may be malleable and decryption does not have a cryptographic integrity guarantee. Depending on how decryption errors are exposed and consumed, tampering can also create padding-oracle-style risk. Confidentiality alone is insufficient for a credential vault.",
+      "recommendation": "Use an authenticated-encryption design supported and approved for the target Oracle version, or implement encrypt-then-MAC with independent keys, constant-time tag verification and strict failure handling. Version the ciphertext format to support migration, and test tamper detection before returning plaintext."
+    },
+    {
+      "id": "SRC-084",
+      "severity": "medium",
+      "area": "overbroad-ords-client-role",
+      "file": "KCSI_Access_Vault_Portal_Code/backend/04_ords_rest_setup.sql",
+      "finding": "The setup grants the OAuth client the ORDS role `SQL Developer` and also uses that role in the custom privilege protecting `/api/vault/*`. The script does not document or demonstrate why this broad predefined role is required for the portal's narrow business API, nor does it define a dedicated minimal application role.",
+      "impact": "If the predefined role conveys capabilities beyond the vault API, a compromised shared client credential may inherit unnecessary ORDS privileges. The effective role permissions are environment/version dependent and were not verified in this static review.",
+      "recommendation": "Replace the predefined role with a dedicated narrowly scoped ORDS role for the vault API. Grant only the custom privilege needed by the intended module, inspect effective role mappings on the target ORDS version, and test that the client cannot access unrelated ORDS features or SQL execution endpoints."
+    },
+    {
+      "id": "SRC-085",
+      "severity": "medium",
+      "area": "oauth-client-destructive-recreation",
+      "file": "KCSI_Access_Vault_Portal_Code/backend/04_ords_rest_setup.sql",
+      "finding": "The OAuth setup block calls oauth.drop_client for VAULT_PORTAL_FRONTEND before recreating the client, describing this as idempotent. It drops the existing client on every rerun rather than reconciling configuration. The script then creates a new client and grants a role, but no controlled secret handoff or synchronized Netlify environment-variable rotation is included.",
+      "impact": "Rerunning setup can invalidate an existing client credential and interrupt all consumers that still hold the old secret. Broad exception handling around drop_client also suppresses errors other than a confirmed not-found condition.",
+      "recommendation": "Use a non-destructive create-or-reconcile process. Separate intentional credential rotation into an approved operation with dual-client overlap where supported, secure one-time secret delivery, synchronized Netlify secret update, verification and rollback. Catch only the expected not-found condition and fail on other errors."
+    },
+    {
+      "id": "SRC-086",
+      "severity": "medium",
+      "area": "sensitive-connection-data-at-rest",
+      "file": "KCSI_Access_Vault_Portal_Code/backend/01_schema.sql; KCSI_Access_Vault_Portal_Code/backend/03_apx_vault_access_pkg.sql",
+      "finding": "Only password_enc is explicitly encrypted by the application package. Other potentially sensitive connection material such as tns_entry and extra_json is stored directly as CLOB, and save_access writes these fields without encryption. The schema comment says TNS may optionally be encrypted together with the connection string, but the implementation passes p_tns_entry straight into the table. The schema also allows flexible extra_json values that may contain API tokens or other secrets.",
+      "impact": "Credentials embedded in a TNS descriptor or extra_json, if supplied, may be stored in plaintext and exposed through database backups, privileged SQL access or data exports. The current protection claim can therefore be broader than the actual field-level implementation.",
+      "recommendation": "Classify every field by sensitivity and prohibit secrets in free-form notes/JSON unless protected. Encrypt sensitive connection payloads using the same authenticated, managed-key design; separate metadata from secret material; restrict direct table/view access; and document exactly which fields are encrypted, masked, searchable or returned by each endpoint."
+    }
+  ],
+  "observations": [
+    "The frontend keeps the OAuth client secret out of Vite/browser source and requests a token from a Netlify function; however, Batch 12 already recorded that the function returns the shared bearer token to the caller.",
+    "The README explicitly states that client_credentials authenticates the application rather than individual users and that the current user identity is sent from a simple login screen. The implementation's ADMIN check therefore depends on caller-provided identity.",
+    "The schema stores a password ciphertext column and a separate role table, but this does not compensate for missing trusted user authentication.",
+    "The access package's write_audit helper derives performed_by from apex$session app_user or the fixed fallback oauth-app-client, rather than from the p_username passed to privileged procedures. For client_credentials requests this may record the shared application identity, not the actual human actor; detail strings containing caller-supplied usernames are not independently trustworthy."
+  ],
+  "coverage_gaps": [
+    "No Oracle DB/ORDS runtime or metadata was queried; effective predefined SQL Developer role permissions and endpoint privilege enforcement remain unverified.",
+    "No Netlify deployment, OAuth provider, identity provider, browser session or network endpoint was accessed.",
+    "No key rotation, crypto test vectors, ciphertext tampering tests, authorization negative tests or audit-log integration tests were run.",
+    "The referenced Word design document was not part of this six-file batch; any additional controls described there were not treated as implemented evidence."
+  ],
+  "summary": {
+    "files_reviewed": 6,
+    "source_implementations_reviewed": 5,
+    "findings": 6,
+    "severity_counts": {
+      "high": 3,
+      "medium": 3,
+      "low": 0
+    },
+    "execution_performed": false,
+    "database_accessed": false,
+    "ords_accessed": false,
+    "netlify_accessed": false,
+    "oauth_provider_accessed": false,
+    "credentials_used": false,
+    "original_skill_files_modified": false,
+    "promotion_eligible": 0
+  },
+  "constraints": {
+    "scripts_executed": false,
+    "sql_executed": false,
+    "database_accessed": false,
+    "ords_accessed": false,
+    "netlify_accessed": false,
+    "external_services_accessed": false,
+    "credentials_used": false,
+    "original_skill_files_modified": false,
+    "original_skill_files_deleted": false,
+    "original_skill_files_moved": false,
+    "original_skill_files_renamed": false
+  }
+}

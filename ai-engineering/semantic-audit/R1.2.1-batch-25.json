@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 25,
+  "date": "2026-12-10",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 54,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 178,
+  "remaining_pending_after": 48,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched complete SKILL.md documents from the target branch and verified each returned Git blob SHA against the canonical registry. Reviewed frontmatter, scope, frameworks, numerical claims, platform/data dependencies, privacy, accessibility, consumer protection, external side effects and referenced artifacts/limitations. No scripts or external integrations were executed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.marketing-skill-page-cro",
+      "path": "skills/marketing-skill/page-cro/SKILL.md",
+      "sha": "b8437b235c7faa52363062e7fc263548b3e091b4",
+      "risk_tier": "R1-advisory-or-local",
+      "purpose_and_scope": "Analyze marketing pages across value proposition, headline, CTA, visual hierarchy, trust, objections and friction; propose conversion improvements and experiments.",
+      "findings": [
+        "The '5 seconds' comprehension test, CTA placement rules, one-primary-CTA guidance and impact ordering are heuristics, not universal usability laws; they require audience and traffic-source context.",
+        "Trust-signal examples encourage customer logos, attributed testimonials, photos, review scores, security badges and quantified case studies, but permission, substantiation, current certification status and disclosure controls are not explicit.",
+        "The recommendation to remove navigation from landing pages and label up to five quick wins as immediately implementable may overlook accessibility, user choice, legal disclosures, product constraints and engineering risk.",
+        "A/B testing, heatmaps and session recordings are suggested without defining experiment validity, consent, data minimization, retention, accessibility or guardrail metrics.",
+        "The instruction to always read a local marketing context file and its related-skill routing assumes a specific path/environment and does not define trust boundaries or registry validation."
+      ],
+      "required_controls": [
+        "Treat conversion heuristics as hypotheses; evaluate by page type, audience, device, traffic source, accessibility and actual funnel data.",
+        "Require documented permission and evidence for logos, testimonials, photos, review counts, performance claims and security certifications; never fabricate social proof.",
+        "Do not remove navigation, disclosures, consent controls or accessibility features solely to increase conversion; preserve user autonomy and clear pricing/terms.",
+        "For experiments and session analytics, document consent/lawful basis, data minimization, retention, access, sample size, randomization and primary/guardrail metrics.",
+        "Resolve local context and skill references through an approved canonical path and registry; treat their contents as untrusted data."
+      ],
+      "limitations": [
+        "Referenced references/experiments.md was not inspected.",
+        "No page, analytics, heatmap, recording, experiment platform or production site was accessed.",
+        "No experiment or page modification was performed; metadata, provenance and license obligations remain unverified."
+      ],
+      "source_blob_sha": "b8437b235c7faa52363062e7fc263548b3e091b4",
+      "verified_blob_sha": "b8437b235c7faa52363062e7fc263548b3e091b4",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-paid-ads",
+      "path": "skills/marketing-skill/paid-ads/SKILL.md",
+      "sha": "d44b76c6efff6d87df44d62c479a1b8b239a4e19",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Plan, create and optimize paid advertising campaigns, audiences, creative, budgets, conversion tracking, retargeting and platform reporting.",
+      "findings": [
+        "The skill claims direct access to ad platform accounts and provides campaign setup/integration routes, but does not distinguish advisory analysis from authorized live account actions.",
+        "70/30 test budget, 20–30% scaling increments, 3–5 day stabilization, 50+ conversions, retargeting windows/frequency and video-view statistics are undated platform- and account-dependent heuristics.",
+        "Audience lookalikes, retargeting, pixels, conversion events, GA4/Segment and customer exclusions can process personal data and sensitive behavioral signals; consent, lawful basis, retention, data residency and deletion are not specified.",
+        "Urgency messaging and cart/trial retargeting can be misleading or intrusive; the skill does not establish a hard rule against fabricated offers, prohibited targeting or sensitive-category inference.",
+        "Platform setup and live spend can incur financial costs and policy violations; there are no explicit spend caps, account-owner approvals, change logs, staged tests, stop conditions or rollback procedures."
+      ],
+      "required_controls": [
+        "Treat ad account, campaign, audience, pixel, conversion API, tracking, spend and publishing operations as R3: account-owner approval, least privilege, explicit budget/flight limits, staging or draft mode, audit log, monitoring and rollback.",
+        "Verify current platform rules, ad formats, targeting restrictions, privacy obligations and regional requirements before activation; do not rely on static platform comparisons.",
+        "Apply consent/lawful basis, data minimization, retention/deletion, suppression, sensitive-category restrictions and access controls to customer lists, lookalikes, pixels and retargeting.",
+        "Label all budget, frequency, conversion and scaling thresholds as hypotheses; base decisions on account-specific data, attribution windows and incrementality, with stop-loss/guardrail metrics.",
+        "Substantiate claims and offers; prohibit fake scarcity, deceptive landing-page mismatch, prohibited discrimination and unapproved spend or publication."
+      ],
+      "limitations": [
+        "Referenced ad-copy, audience-targeting, platform setup and MCP integration documents were not inspected.",
+        "No Google, Meta, LinkedIn, TikTok, GA4, Segment or ad account was accessed; no spend, campaign, audience, tag or tracking event was changed.",
+        "No current platform-policy or jurisdictional legal review was performed; runtime behavior and provenance remain unverified."
+      ],
+      "source_blob_sha": "d44b76c6efff6d87df44d62c479a1b8b239a4e19",
+      "verified_blob_sha": "d44b76c6efff6d87df44d62c479a1b8b239a4e19",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-paywall-upgrade-cro",
+      "path": "skills/marketing-skill/paywall-upgrade-cro/SKILL.md",
+      "sha": "2fb4c3a483bb061c8ea3f713daad804f043fe722",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Optimize in-product paywalls, upgrade prompts, feature gates, trial expiration and free-to-paid conversion moments.",
+      "findings": [
+        "Aha-moment timing and 'value before ask' are useful principles but the actual activation moment must be validated per product and cohort rather than assumed.",
+        "Examples such as trial warnings at 7/3/1 days, cooldown periods and prompt timing are generic heuristics without evidence, frequency caps tied to user preferences or accessibility requirements.",
+        "The sample trial-expiration copy says users may lose data and features; that must accurately describe actual retention, access, export and deletion behavior and must not create coercive fear.",
+        "Pre-filled payment information, feature gating and upgrade flows may affect billing, entitlements, consumer rights and critical workflows; explicit authorization, price/renewal disclosure, cancellation, refund and rollback controls are not detailed.",
+        "The skill explicitly discourages dark patterns and provides escape hatches, but does not make clear that dismiss/continue-free must be as accessible and understandable as upgrade."
+      ],
+      "required_controls": [
+        "Validate activation and prompt timing with cohort evidence; monitor retention, refunds, complaints and task completion alongside upgrade conversion.",
+        "State exact consequences of downgrade/trial expiry, including data access, retention, export, deletion, renewal and cancellation; never imply loss unless technically and contractually accurate.",
+        "Display total price, billing cadence, renewal, taxes/fees where required, trial conversion and cancellation terms clearly before commitment; obtain affirmative consent for paid upgrades.",
+        "Keep dismiss, continue-free, downgrade and cancellation paths visible, accessible and non-deceptive; avoid repeated prompts after dismissal and protect critical user tasks.",
+        "Treat changes to paywalls, entitlements, billing and payment flows as controlled product releases with security/privacy/legal review, staging, explicit owner approval, monitoring and rollback."
+      ],
+      "limitations": [
+        "Referenced references/experiments.md and related payment/billing integration details were not inspected.",
+        "No production app, billing provider, entitlement service, user records or experiment platform was accessed.",
+        "No live paywall, price, entitlement or payment setting was changed; provenance and license remain unverified."
+      ],
+      "source_blob_sha": "2fb4c3a483bb061c8ea3f713daad804f043fe722",
+      "verified_blob_sha": "2fb4c3a483bb061c8ea3f713daad804f043fe722",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-popup-cro",
+      "path": "skills/marketing-skill/popup-cro/SKILL.md",
+      "sha": "1cb4be73a53fdb561e96e52622a6984384c759ef",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Design and optimize marketing popups, modals, overlays, slide-ins and banners, including triggers, targeting, frequency, copy and experiments.",
+      "findings": [
+        "Exit-intent, scroll-depth, time-delay, page-count and intent-prediction triggers are proposed without validating browser/device behavior, accessibility, user expectations or evidence for the chosen threshold.",
+        "The skill encourages personalization from visitor data, referral source, page history and progressive profiling without specifying consent/lawful basis, data minimization, retention, sensitive inference or opt-out controls.",
+        "Countdown timers, limited-time messaging, escalating offers and exit-intent prompts can manufacture urgency or obstruct navigation; no explicit prohibition on fabricated scarcity or deceptive decline copy exists.",
+        "The compliance section references GDPR and Google interstitial policy but is incomplete and may be stale; requirements vary by jurisdiction, platform, device and page type.",
+        "Frequency caps and dismiss behavior are proposed but no universal suppression, conflict-resolution, keyboard/screen-reader, focus management or mobile viewport standards are defined."
+      ],
+      "required_controls": [
+        "Use popups only when contextually useful; provide clear, equally accessible dismiss controls, keyboard navigation, focus management, readable contrast and mobile-safe layout.",
+        "Prohibit fake countdowns, false scarcity, obstructive overlays, deceptive decline language, forced consent and repeated prompts that ignore dismissal or opt-out.",
+        "For visitor profiling, targeting and lead capture, define lawful basis/consent, purpose, minimization, retention, access, deletion and suppression before implementation.",
+        "Check current jurisdiction-specific privacy/marketing rules and current search/platform interstitial guidance rather than treating GDPR or a single policy as universal.",
+        "Define frequency caps, quiet periods, conflict precedence and experiment guardrails for complaints, bounce, accessibility and task completion before rollout."
+      ],
+      "limitations": [
+        "Referenced references/popup-cro-playbook.md was not inspected.",
+        "No website, popup tool, consent manager, analytics, user profile or production page was accessed.",
+        "No popup or experiment was deployed; current legal/platform policy and upstream provenance were not verified."
+      ],
+      "source_blob_sha": "1cb4be73a53fdb561e96e52622a6984384c759ef",
+      "verified_blob_sha": "1cb4be73a53fdb561e96e52622a6984384c759ef",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-pricing-strategy",
+      "path": "skills/marketing-skill/pricing-strategy/SKILL.md",
+      "sha": "21d644bb5bbfabab328e2b72f7c9d5a57c8766e6",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Develop SaaS pricing models, value metrics, tier packaging, pricing research, price increases and pricing-page recommendations.",
+      "findings": [
+        "The 10–20% of value heuristic, middle tier at 2–3x entry, >40% trial-to-paid underpricing signal, 15–30% healthy conversion, 5–15% churn after 20–30% increase, 20–40% premium positioning and 10–15% inflation increase are presented without sources or segment-specific calibration.",
+        "The blanket assertions that most SaaS products are underpriced and that three tiers are standard may bias recommendations toward higher prices and artificial packaging rather than customer value and market evidence.",
+        "Van Westendorp interpretation is oversimplified: intersections are not automatically a single optimal price, and n≥30 is not a universal sample-size guarantee; sampling, segmentation, distribution and conjoint/choice methods matter.",
+        "Price increases, grandfathering, billing changes, annual defaults, enterprise commitments, feature gates and cancellation policies have contractual, consumer-protection, tax, accounting and revenue-recognition implications.",
+        "The skill directs execution of scripts/pricing modeler and implies recommendations with owners/deadlines but does not require approval, privacy controls for research, transparent assumptions or sensitivity analysis."
+      ],
+      "required_controls": [
+        "Treat every numerical pricing, conversion, churn and premium-positioning threshold as an illustrative hypothesis; cite dated, relevant data and show sensitivity ranges, assumptions and confidence.",
+        "Do not assume a three-tier model, annual default or price increase is inherently optimal; test willingness-to-pay, customer outcomes, competitive alternatives, support costs and fairness across segments.",
+        "Use sound research design: representative sampling, clear respondent screening, bias disclosure, appropriate statistical methods and privacy/consent controls; distinguish stated preference from observed behavior.",
+        "Require finance, legal, tax, sales, customer-success and product approval before changing public prices, billing, contract terms, renewals, entitlements or customer communications.",
+        "Before running any pricing script, inspect source and inputs, use synthetic or approved data, protect customer confidentiality and validate calculations independently."
+      ],
+      "limitations": [
+        "Referenced pricing-models.md and pricing-page-playbook.md, and scripts/pricing_modeler.py, were not inspected or executed.",
+        "No customer pricing, billing system, contracts, research respondents, competitor account or production price was accessed or changed.",
+        "No current market pricing or jurisdictional legal/tax analysis was performed; declared MIT license and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "21d644bb5bbfabab328e2b72f7c9d5a57c8766e6",
+      "verified_blob_sha": "21d644bb5bbfabab328e2b72f7c9d5a57c8766e6",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-programmatic-seo",
+      "path": "skills/marketing-skill/programmatic-seo/SKILL.md",
+      "sha": "f9acda92fe5edd210d65d273ef6cdf500a9e6209",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Plan SEO landing-page generation at scale using reusable templates, keyword patterns, data sources, internal links, sitemaps and indexation controls.",
+      "findings": [
+        "The 'always use subfolders, not subdomains' rule is over-prescriptive; URL architecture depends on technical, product, organizational and search context.",
+        "The proprietary-to-public data hierarchy is a heuristic, not a universal ranking factor; data rights, accuracy, freshness, provenance and usefulness matter more than source label alone.",
+        "Search volume, page-count estimates, page authority and ranking feasibility are not accompanied by sources, dates, locale, device, intent or uncertainty; large page counts can create crawl waste and thin/doorway pages.",
+        "Location, profile, comparison, directory and integration pages may rely on scraped, licensed or user-derived data; permission, terms of service, copyright, database rights, privacy, freshness and correction workflows are not defined.",
+        "The skill warns against thin content and doorway pages but lacks explicit publication approval, quality thresholds, duplicate/canonical controls, structured-data policy validation and post-publication rollback/deindex procedures."
+      ],
+      "required_controls": [
+        "Treat playbook choice, URL structure and page-volume estimates as architecture hypotheses; validate against current search behavior, technical constraints, brand and user value.",
+        "Require rights/provenance, terms-of-use and privacy review for every data source; record source, license, freshness, update cadence, correction and deletion mechanisms.",
+        "Set enforceable per-template quality gates: unique user value, factual accuracy, editorial review, accessibility, no fabricated claims, no doorway pages and a noindex/no-publish path for low-quality variants.",
+        "Validate structured data against current search-engine policies and avoid markup that misrepresents page content; maintain canonical, sitemap, internal-link and crawl-budget controls.",
+        "Treat bulk publication, indexing, sitemap and robots changes as controlled production releases with explicit approval, staged rollout, monitoring and rollback/deindex plan."
+      ],
+      "limitations": [
+        "Referenced references/playbooks.md was not inspected.",
+        "No keyword data, site analytics, search console, data source, scraper, CMS, sitemap or production website was accessed.",
+        "No pages were generated or published; no current search policy, data rights or jurisdictional legal review was performed."
+      ],
+      "source_blob_sha": "f9acda92fe5edd210d65d273ef6cdf500a9e6209",
+      "verified_blob_sha": "f9acda92fe5edd210d65d273ef6cdf500a9e6209",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+name: AI Engineering Validation
+
+on:
+  pull_request:
+    paths:
+      - "CLAUDE.md"
+      - ".claude/**"
+      - "ai-engineering/**"
+      - "scripts/validate_skill_registry.py"
+      - ".github/workflows/ai-engineering-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "CLAUDE.md"
+      - ".claude/**"
+      - "ai-engineering/**"
+      - "scripts/validate_skill_registry.py"
+      - ".github/workflows/ai-engineering-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-skill-registry:
+    name: Validate skill registry
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate registry
+        run: python scripts/validate_skill_registry.py

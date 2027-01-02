@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review": {
+    "audit": "R1.2.2",
+    "batch": 18,
+    "reviewed_at": "2026-12-12",
+    "base_head": "728acba6f709b807bdf229c8bbb1ed52fd43d7dc",
+    "scope": "Oracle EBS interface and concurrent processing controls: EBS external application gateway, session validation, request parameter logging/error handling, HRIS-to-AP invoice interface, Marketing Program CSV upload, inventory physical-count custom interface, OPC concurrent/scheduled transfers, and custom Miscellaneous Receipt/Issue programs.",
+    "method": "Static inspection of seven complete Java and process-document files at the verified branch HEAD. Git blob SHAs recorded. Process documents were assessed as control-specification evidence, not executable implementation. No code, SQL, PL/SQL, concurrent request, file transfer, database, EBS instance or external service was run or accessed."
+  },
+  "files": [
+    {
+      "path": "apextoebs/12. Java/XXApexExternalAppManager.java",
+      "blob_sha": "0dfa2ef2edfee64deac6a16a863aa9ea986af1d9",
+      "reviewed": "complete",
+      "type": "java"
+    },
+    {
+      "path": "apextoebs/12. Java/XXAPEXGWY.jsp",
+      "blob_sha": "c474497f44327da72b52b6a3cfcf97492f10594f",
+      "reviewed": "complete",
+      "type": "jsp"
+    },
+    {
+      "path": "oracle-ebs-nti/02_BP080_ITP_OPC_Integration_NTI.md",
+      "blob_sha": "272bc5559c4437b67c273cc471dc7161f6ce70c2",
+      "reviewed": "complete",
+      "type": "process-document"
+    },
+    {
+      "path": "oracle-ebs-nti/03_BP080_MPM_OPC_Integration_NTI.md",
+      "blob_sha": "ba3f0e7860d3d99f56632a86eba794c20554d09c",
+      "reviewed": "complete",
+      "type": "process-document"
+    },
+    {
+      "path": "oracle-ebs-nti/04_BP080_INJ_Inventory_OU_Jakarta_NTI.md",
+      "blob_sha": "990adcead69b0022c236a818a7d04f939491739d",
+      "reviewed": "complete",
+      "type": "process-document"
+    },
+    {
+      "path": "oracle-ebs-nti/05_BP080_OPC_FPM_NTI.md",
+      "blob_sha": "2679114df57470c98e957a0056fe7934c75dcc7b",
+      "reviewed": "complete",
+      "type": "process-document"
+    },
+    {
+      "path": "oracle-ebs-nti/06_BP080_RRJ_Requisition_Receipt_NTI.md",
+      "blob_sha": "7a05c53414f84a4b0a6af28aade4f27cdeb77d1f",
+      "reviewed": "complete",
+      "type": "process-document"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-110",
+      "severity": "medium",
+      "area": "ebs-gateway-sensitive-request-parameter-logging",
+      "file": "apextoebs/12. Java/XXApexExternalAppManager.java",
+      "evidence": "logParams iterates over every supplied Map entry and writes key=value to the EBS application logger (lines 195-207). XXAPEXGWY.jsp calls manager.logParams(params) on every gateway request before doForward. The request map is also used by authentication/accessor processing; the class later handles/removes targetAppAuthToken and targetAppAuthRealm from the substituted map (lines 111-115).",
+      "finding": "The gateway logs every inbound request parameter without an allowlist or redaction. Because the same parameter map feeds external-app authentication and forwarding, sensitive values such as tokens, identifiers or user-supplied personal data can be written to application logs when the relevant logging level is enabled.",
+      "impact": "Secrets or personal data may persist in EBS application logs and become accessible to log readers, backups and downstream log aggregation. Whether a particular deployment emits level-1 messages and which parameters contain secrets requires runtime/configuration verification.",
+      "recommendation": "Remove raw parameter logging or replace it with an allowlist of non-sensitive parameter names and structured metadata. Redact token/password/session/PII fields by default, cap value lengths, and add tests proving sensitive values never reach logs. Review and rotate any credentials found in historical logs."
+    },
+    {
+      "id": "SRC-111",
+      "severity": "medium",
+      "area": "ebs-external-gateway-skips-explicit-session-validation",
+      "file": "apextoebs/12. Java/XXAPEXGWY.jsp; apextoebs/12. Java/XXApexExternalAppManager.java",
+      "evidence": "The JSP invokes manager.doForward(params, false). In doForward(Map, boolean), _wctx.validateSession() is executed only when the boolean argument is true (line 89). The accessor's isAuthorized check still runs, and GWYSecurityManager initializes an EBS security context in the constructor.",
+      "finding": "The published gateway entry point explicitly disables the manager's session-validation call. The remaining GWYSecurityManager context initialization and accessor authorization may provide other protections, so this is not proof of unauthenticated access; however, the code path bypasses an explicit session-validation control and its security equivalence is not documented.",
+      "impact": "If the gateway can be invoked without a valid current EBS session or if the security context does not enforce equivalent freshness/session checks, requests may be forwarded under stale or insufficiently validated context.",
+      "recommendation": "Prefer doForward(params, true). If a documented EBS integration constraint requires false, record the exact compensating control and prove it with negative tests for missing, expired, invalidated and cross-user sessions, plus unauthorized responsibility/function access. Keep accessor authorization mandatory."
+    },
+    {
+      "id": "SRC-112",
+      "severity": "medium",
+      "area": "ebs-gateway-constructor-swallows-initialization-failures",
+      "file": "apextoebs/12. Java/XXApexExternalAppManager.java",
+      "evidence": "The constructor catches Throwable, frees context if possible, rethrows only SecurityException, and otherwise exits without propagating the initialization failure (lines 63-74). The caller then invokes logParams and doForward without a constructor success indicator.",
+      "finding": "Unexpected initialization failures—including runtime/linkage errors—are swallowed unless they are SecurityException. The object can therefore be returned with null logger/context/accessor and fail later through assertions or NullPointerException, obscuring the original failure and weakening deterministic error handling.",
+      "impact": "Operational failures become harder to diagnose and may be misclassified as later request-processing errors. Catching Throwable also suppresses serious JVM errors that should normally propagate.",
+      "recommendation": "Catch only expected exception types, preserve the original cause, release partially initialized resources in finally, and fail construction with a typed exception. Ensure the JSP returns a controlled error response and logs a correlation ID without request secrets."
+    },
+    {
+      "id": "SRC-113",
+      "severity": "medium",
+      "area": "ebs-interface-and-concurrent-program-control-specification-gap",
+      "file": "oracle-ebs-nti/02_BP080_ITP_OPC_Integration_NTI.md; oracle-ebs-nti/03_BP080_MPM_OPC_Integration_NTI.md; oracle-ebs-nti/04_BP080_INJ_Inventory_OU_Jakarta_NTI.md; oracle-ebs-nti/05_BP080_OPC_FPM_NTI.md; oracle-ebs-nti/06_BP080_RRJ_Requisition_Receipt_NTI.md",
+      "evidence": "The FPM describes HRIS AP invoices entering AP interface with status Never Validate (ITP lines 170-188); CSV Marketing Program upload with batch number and file naming convention (MPM lines 141-162); physical-inventory upload through a custom interface (INJ lines 154-183); concurrent/scheduled Marketing Activity-to-OPC and Supplier Cost Interface jobs (OPC lines 120-135 and 245-271); and custom Miscellaneous Receipt/Issue programs (RRJ lines 253-262).",
+      "finding": "The reviewed process specifications define business flows and named interfaces/jobs but do not specify the technical control contract for these data exchanges: source authentication/authorization, file quarantine and schema validation, batch uniqueness/idempotency, staging and row-level validation, transaction/commit boundaries, retry/restart semantics, reject/reprocess workflow, reconciliation totals, concurrent-run locking, or immutable audit evidence.",
+      "impact": "These omissions create a material implementation and assurance gap for payroll invoices, inventory adjustments, marketing budgets and project actuals. They can lead to duplicate or partial posting, unauthorized file submission, silent rejects or unreconciled financial/inventory data if not covered by separate technical design and code controls. This is a documentation/control-specification gap, not a finding that a deployed implementation is vulnerable.",
+      "recommendation": "Create an interface control specification per feed/job. Require authenticated source and least-privilege EBS execution; quarantine and validate files; use immutable source/batch IDs and unique business keys; stage before import; validate OU/org, supplier/employee, period, currency, project/task, item and quantity; separate accepted/rejected rows; commit at controlled transaction boundaries; make retries idempotent; prevent overlapping runs; persist request ID, checksum, counts and totals; and reconcile source-to-stage-to-EBS-to-GL/OPC before closing periods."
+    }
+  ],
+  "positive_observations": [
+    "XXApexExternalAppManager creates an EBS GWYSecurityManager context and calls the accessor's isAuthorized check before forwarding.",
+    "The gateway releases accessor and WebAppsContext resources in a finally-oriented releaseResources method.",
+    "HRIS payroll invoices are explicitly created in AP as Never Validate, preserving a finance validation step before normal processing.",
+    "The MPM process uses a single-brand CSV convention and defines a batch number; this can form part of a stronger idempotent intake contract.",
+    "The process documents include downstream period exception/reconciliation reports and identify manual ownership for several approval/monitoring steps."
+  ],
+  "coverage_gaps": [
+    "No actual EBS interface tables, concurrent program PL/SQL, Java concurrent executable, custom upload implementation, file-transfer/SFTP adapter or scheduler configuration was present in the seven reviewed files.",
+    "No AP open interface staging tables, validation/import programs, request groups, incompatibility rules, program parameters, output/log retention or responsibility grants were inspected.",
+    "The process documents may be backed by separate technical specifications or deployed code not present in this selected review; absence here is not proof those controls do not exist.",
+    "No EBS 12.2 runtime, database, ORDS, file server, SFTP endpoint, payroll source, scheduler, concurrent request or external service was accessed."
+  ],
+  "summary": {
+    "files_reviewed": 7,
+    "java_and_jsp_files_reviewed": 2,
+    "process_documents_reviewed": 5,
+    "findings": 4,
+    "severity_counts": {
+      "high": 0,
+      "medium": 4,
+      "low": 0
+    },
+    "scripts_executed": false,
+    "sql_executed": false,
+    "plsql_executed": false,
+    "concurrent_requests_submitted": false,
+    "databases_accessed": false,
+    "file_transfers_performed": false,
+    "external_services_accessed": false,
+    "credentials_used": false,
+    "original_repository_files_modified": false,
+    "promotion_eligible": 0
+  },
+  "constraints": {
+    "scripts_executed": false,
+    "sql_executed": false,
+    "plsql_executed": false,
+    "concurrent_requests_submitted": false,
+    "databases_accessed": false,
+    "file_transfers_performed": false,
+    "external_services_accessed": false,
+    "credentials_used": false,
+    "original_repository_files_modified": false,
+    "original_repository_files_deleted": false,
+    "original_repository_files_moved": false,
+    "original_repository_files_renamed": false
+  }
+}

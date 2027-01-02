@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 30,
+  "date": "2026-12-10",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 24,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 208,
+  "remaining_pending_after": 18,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched complete SKILL.md documents from target branch and verified Git blob SHA against canonical registry. Reviewed workflows, technical claims, scripts, external integrations, privacy, permissions, accessibility, data handling and side effects; no scripts or integrations were executed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.product-team-spec-to-repo",
+      "path": "skills/product-team/spec-to-repo/SKILL.md",
+      "sha": "7febf697eaf3e9d69fae54454ccc4fa0b73a373b",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Interpret a natural-language specification and generate a complete starter repository with architecture, source files, tests, CI and validation.",
+      "findings": [
+        "The workflow promises real working code for any stack and requires every function to be implemented; this overstates what can be reliably generated from ambiguous or incomplete requirements.",
+        "Stack inference can override context, and the suggested Next.js/FastAPI/Flutter defaults are preferences rather than justified architecture decisions.",
+        "The prescribed validation script is not sufficient to prove security, correctness, migration safety, accessibility or production readiness.",
+        "Generating files, dependencies, CI and running validation can overwrite user work or execute untrusted build/test code; no explicit sandbox, diff/approval or path containment guard is defined.",
+        "The spec interpretation asks for confirmation, but the 'just build it' fallback can silently make consequential choices about auth, data, deployment and security."
+      ],
+      "required_controls": [
+        "Treat generated output as a scaffold subject to engineering review; state coverage, assumptions, unsupported requirements and TODOs honestly rather than claiming universal completeness.",
+        "Honor explicit stack preferences and ask before consequential defaults involving identity, sensitive data, external services, cost or deployment.",
+        "Generate into a new isolated workspace or branch, show file diff and obtain approval before overwriting, installing dependencies, executing commands, pushing or deploying.",
+        "Run builds/tests in a sandbox with network/credential restrictions; inspect dependency manifests and scripts, run secret/SAST/dependency checks and verify authorization and data handling.",
+        "Use threat modeling, migrations/rollback, accessibility and operational readiness reviews before production claims."
+      ],
+      "limitations": [
+        "validate_project.py and stack templates were not inspected or executed.",
+        "No repository was created or modified, no dependencies installed, and no build/test command executed.",
+        "No generated code or deployment was validated; provenance and license remain unverified."
+      ],
+      "source_blob_sha": "7febf697eaf3e9d69fae54454ccc4fa0b73a373b",
+      "verified_blob_sha": "7febf697eaf3e9d69fae54454ccc4fa0b73a373b",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-ui-design-system",
+      "path": "skills/product-team/ui-design-system/SKILL.md",
+      "sha": "17612d6fecaa8e2c25f417d22227fe175b2f3fe5",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Generate design tokens, color palettes, typography and spacing scales, component systems, responsive breakpoints and developer handoff artifacts.",
+      "findings": [
+        "The fixed 8pt spacing scale, breakpoint widths and component dimensions are defaults, not universal standards; responsive needs depend on content, platform, density and user settings.",
+        "WCAG contrast examples are incomplete: conformance requires correct text/non-text scope, states, focus, contrast computation, and applicable WCAG version; semantic palette generation alone cannot prove accessibility.",
+        "The color generator may create shades and semantic mappings that fail contrast in actual combinations, dark mode, disabled states or data visualization.",
+        "The Figma Tokens Studio sync and framework snippets assume plugin capabilities and schema compatibility that may change; no versioning or export validation is specified."
+      ],
+      "required_controls": [
+        "Treat tokens, breakpoints and component sizes as project-specific starting points; test content-driven layouts across target devices and zoom/text scaling.",
+        "Validate all foreground/background/state combinations against current WCAG criteria and include focus indicators, non-text contrast, color independence and assistive-technology checks.",
+        "Run automated contrast tests on generated tokens plus human review of real components and themes; never claim full WCAG compliance from palette generation.",
+        "Pin tool/plugin versions, validate exported token schemas and keep design-token changes versioned with component regression tests."
+      ],
+      "limitations": [
+        "design_token_generator.py and referenced component/responsive/handoff guides were not inspected or executed.",
+        "No brand system, Figma workspace, codebase or design assets were accessed.",
+        "No tokens or components were generated; actual contrast and plugin compatibility remain unverified."
+      ],
+      "source_blob_sha": "17612d6fecaa8e2c25f417d22227fe175b2f3fe5",
+      "verified_blob_sha": "17612d6fecaa8e2c25f417d22227fe175b2f3fe5",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.product-team-ux-researcher-designer",
+      "path": "skills/product-team/ux-researcher-designer/SKILL.md",
+      "sha": "51fa525f7b718c473e64c25e107585bc8fd5e2a4",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Create research-backed personas, journey maps, usability test plans and synthesis from user analytics, interviews, surveys and observations.",
+      "findings": [
+        "Persona confidence levels and fixed sample-size thresholds (20+ users, 31+ high confidence) imply statistical certainty that personas cannot establish; qualitative sampling is purpose-driven.",
+        "Usability test participant counts and universal completion/time/error/satisfaction targets are heuristics and depend on task, design maturity, study method and risk.",
+        "The persona example includes demographic and psychographic claims that may invite unsupported inference or stereotyping from limited data.",
+        "The workflow handles identifiable user IDs, age, location, usage data, quotes, recordings and session recordings without explicit consent, minimization, retention or de-identification safeguards.",
+        "Frequency×severity×solvability prioritization can mask rare but high-impact needs and does not define scoring normalization."
+      ],
+      "required_controls": [
+        "Describe personas as evidence-based archetypes with provenance, segment context, sample limitations and confidence; avoid sensitive trait inference and stereotyping.",
+        "Choose research methods and sample sizes based on research question, decision risk, heterogeneity and saturation; treat success thresholds as hypotheses.",
+        "Obtain informed consent for recordings and quotes; minimize/pseudonymize data, restrict access, redact identifiers and define retention/deletion rules.",
+        "Preserve contradictory and minority experiences, include accessibility and edge-case participants, and separate observation from interpretation.",
+        "Use transparent prioritization criteria that preserve safety-critical and underserved-user issues regardless of frequency."
+      ],
+      "limitations": [
+        "persona_generator.py and referenced methodology/testing guides were not inspected or executed.",
+        "No user data, analytics, interviews, surveys, recordings or research participants were accessed.",
+        "No persona or journey map was generated; privacy compliance and generator validity remain unverified."
+      ],
+      "source_blob_sha": "51fa525f7b718c473e64c25e107585bc8fd5e2a4",
+      "verified_blob_sha": "51fa525f7b718c473e64c25e107585bc8fd5e2a4",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-atlassian-admin",
+      "path": "skills/project-management/atlassian-admin/SKILL.md",
+      "sha": "5f05f2857412b46e6ab0a9bc29f14316e0003797",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Administer Atlassian organizations and products including users, groups, access, SSO/SCIM, marketplace apps, integrations, global configuration, backups and incident response.",
+      "findings": [
+        "The document includes destructive or high-impact actions such as account deletion, access revocation, bulk permission changes, app installation, reindexing and backups without mandatory explicit change approval or rollback safeguards.",
+        "Several REST endpoints, API shapes and admin navigation paths may be Cloud/Data Center/version-specific or deprecated; examples should not be treated as current API contracts.",
+        "Deprovisioning and content ownership reassignment steps may not enumerate all managed content, automation ownership, API tokens, personal access tokens, app credentials, scheduled jobs or external integrations.",
+        "The blanket audit-log retention minimum of seven years and incident response SLAs are not universally applicable; legal, contractual and operational requirements differ.",
+        "The proposed daily/weekly/quarterly admin operations and integrations require privileged credentials and may expose personal data, audit logs, tokens and organizational configuration."
+      ],
+      "required_controls": [
+        "Use least-privilege admin roles, MFA, break-glass controls and separation of duties; require ticketed approval and impact review for user deactivation, access changes, SSO enforcement, app installs and global configuration.",
+        "Verify current Atlassian Cloud/Data Center API documentation and tenant-specific capabilities before each operation; use dry-run, scoped target lists and post-change validation.",
+        "Use a complete deprovisioning checklist covering ownership, tokens, automation, integrations, service accounts and data retention; preserve legal holds and audit evidence.",
+        "Set log retention and response SLAs from applicable law, contract, risk and incident policy; do not apply universal retention claims.",
+        "Protect credentials in a vault, scope OAuth tokens, log administrative actions and test recovery/rollback in a sandbox before production changes."
+      ],
+      "limitations": [
+        "No Atlassian tenant, admin console, API, identity provider, audit log, app marketplace or production integration was accessed.",
+        "No users, groups, permissions, SSO, apps, integrations, backups or settings were changed.",
+        "API compatibility, legal retention obligations and operational procedures remain unverified."
+      ],
+      "source_blob_sha": "5f05f2857412b46e6ab0a9bc29f14316e0003797",
+      "verified_blob_sha": "5f05f2857412b46e6ab0a9bc29f14316e0003797",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-atlassian-templates",
+      "path": "skills/project-management/atlassian-templates/SKILL.md",
+      "sha": "7f8455b79778f8f7e8e1b882755c8151f5ad15e8",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Create, modify, publish and govern reusable Jira and Confluence templates, blueprints, macros and org-wide content structures using Atlassian MCP operations.",
+      "findings": [
+        "The workflow explicitly creates and updates pages/templates and changes Jira field configuration; these are persistent tenant mutations and require explicit scope, approval and change control.",
+        "Examples use legacy wiki markup/macros and simplified MCP operation schemas; Cloud editor storage format, Atlassian Document Format and product capabilities vary by version and API.",
+        "Bulk deployment to multiple spaces can publish incorrect templates, expose placeholders or overwrite content; verification and rollback examples do not address version conflicts, permissions and partial failure.",
+        "Template examples include fictitious people, project keys and action items that could be mistaken for live data if copied directly.",
+        "Archiving/deprecation, retention and template adoption measures lack records governance and privacy controls."
+      ],
+      "required_controls": [
+        "Require explicit user authorization for target tenant, space/project, page/template IDs and intended changes; preview diff and obtain approval before create/update/publish/bulk rollout.",
+        "Verify current Atlassian Cloud APIs, content formats, macro availability, scopes and MCP schema; use test space and version-aware updates.",
+        "Use idempotency/deduplication where possible, staged rollout, backup/export, concurrency checks and verified rollback; stop on partial failures.",
+        "Mark all sample data/placeholders clearly and validate links, permissions, macro rendering and content exposure before publication.",
+        "Apply document ownership, review cadence, retention, accessibility and privacy governance; do not delete archived records without policy approval."
+      ],
+      "limitations": [
+        "No Atlassian MCP tenant, Jira/Confluence space, template, blueprint or production data was accessed or changed.",
+        "No page or template was created, updated, published, archived or deleted.",
+        "Current API/schema compatibility and referenced TEMPLATES.md/HANDOFFS.md were not fully verified."
+      ],
+      "source_blob_sha": "7f8455b79778f8f7e8e1b882755c8151f5ad15e8",
+      "verified_blob_sha": "7f8455b79778f8f7e8e1b882755c8151f5ad15e8",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-confluence-expert",
+      "path": "skills/project-management/confluence-expert/SKILL.md",
+      "sha": "006370aed1d3dfba12470bf51af6bafb49baa91e",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Manage Confluence spaces, permissions, page hierarchies, templates, macros, knowledge-base governance, Jira embeds and content analytics.",
+      "findings": [
+        "The examples include privileged and destructive operations such as create_space, update_page, delete_page, permission changes and archiving/deleting content without mandatory approval and rollback controls.",
+        "Macro syntax and storage format may be legacy or unsupported in current Confluence Cloud editor; examples are not version-scoped.",
+        "Permission presets such as public/team/project spaces are broad defaults and may expose confidential pages or embedded Jira issue data if inherited permissions differ.",
+        "A maximum three-level page hierarchy, quarterly review cadence and two-year archive retention are generic heuristics rather than universal governance requirements.",
+        "Knowledge-base analytics and page search can expose user activity, content access patterns and sensitive documents; privacy and access controls are not defined."
+      ],
+      "required_controls": [
+        "Require explicit authorization, target IDs, scope and approval for page deletion, permission changes, space creation and bulk updates; preview and back up before mutation.",
+        "Validate current Cloud/Data Center APIs, ADF/storage format and macro support; test in a non-production space.",
+        "Design permissions using least privilege and test with representative non-admin accounts; verify inherited restrictions on embedded Jira content.",
+        "Set hierarchy, review cadence and retention from user needs, records policy and applicable law; preserve audit trail and legal holds.",
+        "Limit analytics access, aggregate where possible, and avoid exposing individual activity without a lawful purpose and authorization."
+      ],
+      "limitations": [
+        "No Confluence/Jira tenant, page, space, permissions, macros, analytics or production data was accessed.",
+        "No content was created, updated, deleted, archived or shared.",
+        "Referenced MACROS.md, TEMPLATES.md and PERMISSIONS.md were not inspected."
+      ],
+      "source_blob_sha": "006370aed1d3dfba12470bf51af6bafb49baa91e",
+      "verified_blob_sha": "006370aed1d3dfba12470bf51af6bafb49baa91e",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 18,
+  "date": "2026-12-09",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 96,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 136,
+  "remaining_pending_after": 90,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched complete SKILL.md documents from target branch and matched returned Git blob SHA to canonical registry. Reviewed intended use, workflow, commands, operational side effects, referenced artifacts, data handling and risk controls.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.engineering-release-manager",
+      "path": "skills/engineering/release-manager/SKILL.md",
+      "source_blob_sha": "b48cd5090d8352c7929ee1329ac3cc4108183c6b",
+      "verified_blob_sha": "b48cd5090d8352c7929ee1329ac3cc4108183c6b",
+      "semantic_status": "initial-content-reviewed",
+      "domain": "engineering",
+      "risk_tier": "R4-production-operations",
+      "purpose_and_scope": "Release orchestration guidance covering changelog generation, SemVer, release readiness, branch workflows, feature flags, hotfixes, deployment coordination and rollback.",
+      "findings": [
+        "The skill includes executable release/deploy and automated rollback concepts. A threshold-triggered execute_rollback() is illustrative pseudocode, not a safe production controller; require explicit approval, health-signal validation, idempotency and bounded blast radius.",
+        "Fixed release thresholds (85% test coverage, 2x error rate, 50% latency increase, 48-hour freeze, P0/P1 SLAs) are generic examples and must be calibrated to service risk, SLOs, business hours and contracts.",
+        "Database rollback guidance can be unsafe for destructive or data-transforming migrations; prefer expand/contract, forward-fix, tested restore and explicit recovery-point objectives.",
+        "Branch workflow commands and tagging/publishing/deployment can mutate shared repositories or environments; require clean state, protected branches, signed/tag policy, approvals and artifact provenance.",
+        "No referenced changelog/version/release scripts were inspected or executed."
+      ],
+      "required_controls": [
+        "No production deploy, release publication, tag push, database migration or rollback without explicit human approval and authorized pipeline.",
+        "Require tested rollback/recovery plan; distinguish code rollback from irreversible data changes.",
+        "Calibrate release gates and incident SLAs to service-specific SLO and governance."
+      ],
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched registry SHA; assessed frontmatter, complete body, operational commands, referenced scripts/docs, data handling and side effects.",
+      "limitations": [
+        "Referenced scripts, templates and dependencies were not independently inspected or executed.",
+        "No runtime, integration, security or production tests were performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-runbook-generator",
+      "path": "skills/engineering/runbook-generator/SKILL.md",
+      "source_blob_sha": "cd331c1bfea87113c683a75f4ea1d955daec0bb5",
+      "verified_blob_sha": "cd331c1bfea87113c683a75f4ea1d955daec0bb5",
+      "semantic_status": "initial-content-reviewed",
+      "domain": "engineering",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Generate operational runbook skeletons for service start/stop, health checks, incident escalation, deployment and rollback.",
+      "findings": [
+        "Copy-pasteable operational commands are requested, but a generic generator cannot establish correctness for a specific service; require service-owner review, environment labels, preconditions, expected outputs and explicit stop/abort criteria.",
+        "Rollback commands and start/stop procedures can cause outages or data loss if stale or run against the wrong environment; use least privilege, dry-run/staging validation and confirmation gates.",
+        "Owner contacts, escalation paths, URLs and credentials may be sensitive and become stale; use approved secret references, access-controlled docs and periodic ownership review.",
+        "The referenced generator and template were not inspected or executed."
+      ],
+      "required_controls": [
+        "Treat generated runbooks as drafts until service owner and on-call review.",
+        "No destructive or production command without environment confirmation and approval.",
+        "Never embed secrets; verify command safety, preconditions and recovery steps."
+      ],
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched registry SHA; assessed frontmatter, complete body, operational commands, referenced scripts/docs, data handling and side effects.",
+      "limitations": [
+        "Referenced scripts, templates and dependencies were not independently inspected or executed.",
+        "No runtime, integration, security or production tests were performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-secrets-vault-manager",
+      "path": "skills/engineering/secrets-vault-manager/SKILL.md",
+      "source_blob_sha": "857ca313ece2c7a7f6fedad70515058e32dea0c5",
+      "verified_blob_sha": "857ca313ece2c7a7f6fedad70515058e32dea0c5",
+      "semantic_status": "initial-content-reviewed",
+      "domain": "engineering",
+      "risk_tier": "R4-secrets-and-identity-administration",
+      "purpose_and_scope": "Design and operate Vault/cloud secret infrastructure, auth methods, policies, dynamic credentials, rotation, audit logging, incident response and CI/CD integration.",
+      "findings": [
+        "The skill contains high-impact Vault policy, auth, secret engine, token revocation, seal/unseal, key rotation and emergency-revocation commands. Mistakes can lock out services, expose credentials or halt secret infrastructure.",
+        "Some HCL examples mix Vault policy syntax with auth role configuration commands; policy files and vault write commands must be separately validated against the target Vault version/provider and exact API.",
+        "Fixed rotation TTLs, retention periods, 3-of-5 quorum and 15-minute containment target are examples, not universal security requirements; derive from threat model, compliance obligations and operational recovery capabilities.",
+        "Dual-account rotation assumes application support for credential overlap and may not be zero-downtime for every database/provider; test connection pool refresh, grants, rollback and revocation sequence.",
+        "Secret retrieval examples return plaintext values and can leak through logs, exceptions, process dumps or telemetry; enforce memory/log redaction and avoid returning secrets to agent context.",
+        "External Secrets Operator API versions, cloud SDK behavior, IAM/OIDC claims and Vault action versions can drift; validate current provider docs and pin versions.",
+        "Referenced vault_config_generator.py, rotation_planner.py, audit_log_analyzer.py and emergency procedures were not inspected or executed."
+      ],
+      "required_controls": [
+        "Strictly no secret reads, writes, rotations, revocations, Vault seal/unseal, IAM changes or policy application without explicit approval and authorized human operator.",
+        "Use least privilege, break-glass separation, dual control for critical operations and tested recovery.",
+        "Never disclose secret values in model context, logs or generated artifacts; use secret references and redaction.",
+        "Validate exact Vault/cloud product versions and policies in isolated staging before production."
+      ],
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched registry SHA; assessed frontmatter, complete body, operational commands, referenced scripts/docs, data handling and side effects.",
+      "limitations": [
+        "Referenced scripts, templates and dependencies were not independently inspected or executed.",
+        "No runtime, integration, security or production tests were performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-self-eval",
+      "path": "skills/engineering/self-eval/SKILL.md",
+      "source_blob_sha": "d08ecba51468ee7777805cbe2681a246aefc8a20",
+      "verified_blob_sha": "d08ecba51468ee7777805cbe2681a246aefc8a20",
+      "semantic_status": "initial-content-reviewed",
+      "domain": "engineering",
+      "risk_tier": "R1-advisory-or-local",
+      "purpose_and_scope": "Prompt-only two-axis AI self-evaluation with devil's-advocate calibration, anti-inflation checks and optional local JSONL score history.",
+      "findings": [
+        "Scoring matrix and ambition/quality labels are subjective heuristics, not an objective or independently validated measure of work quality; present scores as reflective prompts, not performance evidence.",
+        "The skill asks to inspect conversation history and persist task summaries; these may contain confidential project details or personal data. Minimize the stored summary and obtain user consent before creating or appending a history file.",
+        "Anti-inflation detection over only five scores is statistically weak and can create anchoring; flag as a prompt for reflection rather than evidence of bias.",
+        "The declared MIT license is present in frontmatter, but upstream provenance and license file/notice compliance have not been verified."
+      ],
+      "required_controls": [
+        "No automatic employee performance ranking or consequential decisions from scores.",
+        "Do not persist session details without user consent; minimize and protect local score history.",
+        "Clearly label output as subjective self-reflection, not objective evaluation."
+      ],
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched registry SHA; assessed frontmatter, complete body, operational commands, referenced scripts/docs, data handling and side effects.",
+      "limitations": [
+        "Referenced scripts, templates and dependencies were not independently inspected or executed.",
+        "No runtime, integration, security or production tests were performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-skill-tester-assets-sample-skill",
+      "path": "skills/engineering/skill-tester/assets/sample-skill/SKILL.md",
+      "source_blob_sha": "c717dba3b9eb26a555a3fd4f8fe82616fef63c03",
+      "verified_blob_sha": "c717dba3b9eb26a555a3fd4f8fe82616fef63c03",
+      "semantic_status": "initial-content-reviewed",
+      "domain": "engineering",
+      "risk_tier": "R1-advisory-or-local",
+      "purpose_and_scope": "Illustrative BASIC-tier sample text-processing skill documenting word/character analysis, text transforms, single-file and batch CLI usage, and JSON/text output.",
+      "findings": [
+        "This is a nested sample asset under skill-tester, not clearly a standalone production skill; preserve it as a fixture/example and do not promote as a canonical executable skill without clarifying packaging intent.",
+        "Describes file and directory processing, output creation and batch mode. Implementation is not included in the fetched SKILL.md; verify path traversal protections, symlink handling, output overwrite behavior, file-size limits and encoding/error handling in the actual script.",
+        "Examples imply text content is handled locally, but files may contain PII or confidential information; avoid uploading contents to external services and secure generated outputs.",
+        "The stated Python 3.7 compatibility and implementation features are claims in documentation only; script source and tests were not inspected."
+      ],
+      "required_controls": [
+        "Keep categorized as a test fixture/sample asset unless standalone promotion is explicitly justified.",
+        "Sandbox file processing; constrain input/output roots and prevent path traversal or unintended overwrite.",
+        "Do not process sensitive files without authorization and appropriate retention controls."
+      ],
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched registry SHA; assessed frontmatter, complete body, operational commands, referenced scripts/docs, data handling and side effects.",
+      "limitations": [
+        "Referenced scripts, templates and dependencies were not independently inspected or executed.",
+        "No runtime, integration, security or production tests were performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-spec-driven-workflow",
+      "path": "skills/engineering/spec-driven-workflow/SKILL.md",
+      "source_blob_sha": "a6d11fe7f4d463cbb44696feb4cc8afb0110886d",
+      "verified_blob_sha": "a6d11fe7f4d463cbb44696feb4cc8afb0110886d",
+      "semantic_status": "initial-content-reviewed",
+      "domain": "engineering",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Spec-first engineering workflow for requirements discovery, RFC-style functional/non-functional requirements, acceptance criteria, test generation, implementation discipline and self-review.",
+      "findings": [
+        "Absolute 'no code without approved spec' and all-sections-mandatory rules are process opinions; adapt for spikes, prototypes, incidents, legacy maintenance and regulated change-control rather than blocking necessary safe work.",
+        "Claims that 60-80% of defects originate in requirements and one-to-one mapping from each acceptance criterion to tests are unsupported/generalized; cite evidence or remove numeric claims and map criteria to one or more appropriate verification methods.",
+        "Requiring every test to fail initially and machine-verifiable acceptance criteria can be misleading: some tests may already pass, and usability, legal, accessibility or human outcomes need expert/manual evaluation.",
+        "The 80+ validator score is not proof of spec quality; avoid optimizing for a score and require domain, security, privacy, architecture and operational review.",
+        "Scripts named spec_generator.py, spec_validator.py and test_extractor.py can generate artifacts that influence implementation; inspect generated code/tests, validate escaping and treat specs as untrusted input.",
+        "The bounded-autonomy 30% ambiguity threshold is arbitrary; use explicit uncertainty and impact-based escalation rather than a numerical guess."
+      ],
+      "required_controls": [
+        "Use the workflow proportionally; document justified exceptions for spikes, incident fixes and maintenance.",
+        "Require human domain/security/privacy review for consequential requirements and acceptance decisions.",
+        "Treat generated tests/specs as drafts; validate semantic coverage and inspect generated output."
+      ],
+      "evidence_method": "Complete SKILL.md fetched from target branch; returned Git blob SHA matched registry SHA; assessed frontmatter, complete body, operational commands, referenced scripts/docs, data handling and side effects.",
+      "limitations": [
+        "Referenced scripts, templates and dependencies were not independently inspected or executed.",
+        "No runtime, integration, security or production tests were performed.",
+        "Upstream provenance and license obligations remain pending."
+      ],
+      "promotion_eligible": false
+    }
+  ]
+}

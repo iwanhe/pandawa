@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.2",
+  "artifact": "provenance-license-review-batch-01",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "generated_at": "2026-12-10",
+  "scope": "Focused metadata/provenance and license-text review of 10 registry skill documents plus 4 license files and one license guidance matrix. This is not a complete license clearance or upstream-source verification.",
+  "skill_metadata_review": [
+    {
+      "path": "skills/apex/SKILL.md",
+      "blob_sha": "3e28ee30e48981d8504b7b770cac9750df9ed7db",
+      "declared_author": null,
+      "declared_license": null,
+      "declared_repository": null,
+      "assessment": "No author, license or upstream repository declaration found in inspected frontmatter and initial content."
+    },
+    {
+      "path": "skills/business-growth/SKILL.md",
+      "blob_sha": "f9bce66ae8209d839b79ef47bb045950edccabc0",
+      "declared_author": "Alireza Rezvani",
+      "declared_license": "MIT",
+      "declared_version": "1.1.0",
+      "declared_repository": null,
+      "assessment": "Attribution and license declared, but no source repository/revision or acquisition lineage in inspected frontmatter."
+    },
+    {
+      "path": "skills/c-level-advisor/agent-protocol/SKILL.md",
+      "blob_sha": "35ef75cd0ae8630383a77e169c3111c7e86ee644",
+      "declared_author": "Alireza Rezvani",
+      "declared_license": "MIT",
+      "declared_version": "1.0.0",
+      "declared_repository": null,
+      "assessment": "Attribution and license declared; upstream origin/revision not declared in inspected frontmatter."
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/SKILL.md",
+      "blob_sha": "7b7711077783df3073df89ba9631035ca830f859",
+      "declared_author": null,
+      "declared_license": null,
+      "declared_repository": null,
+      "assessment": "No license/provenance metadata in inspected frontmatter; a nested LICENSE file exists at package root."
+    },
+    {
+      "path": "skills/engineering-team/self-improving-agent/skills/self-improving-agent/SKILL.md",
+      "blob_sha": "4e4e171f1d38c910d7c4dcc4a4e278505822aaf8",
+      "declared_author": null,
+      "declared_license": null,
+      "declared_repository": null,
+      "assessment": "No license/provenance metadata in inspected frontmatter; package root has a separate MIT license notice."
+    },
+    {
+      "path": "skills/engineering/dependency-auditor/SKILL.md",
+      "blob_sha": "8b32e11338526388cae096bf4b8b22c6b66115d2",
+      "declared_author": null,
+      "declared_license": null,
+      "declared_repository": null,
+      "assessment": "No license/provenance metadata found in inspected frontmatter."
+    },
+    {
+      "path": "skills/oracle-db/SKILL.md",
+      "blob_sha": "31ce0f4c8c779fc72e5a78ebad25f97dadfd1f67",
+      "declared_author": null,
+      "declared_license": null,
+      "declared_repository": "https://github.com/krisrice/oracle-db-skills",
+      "declared_version": "1.0.0",
+      "assessment": "Upstream repository URL declared. Separate package LICENSE.txt contains Oracle UPL 1.0 notice; exact upstream commit/tag and complete content mapping not verified."
+    },
+    {
+      "path": "skills/project-management/senior-pm/SKILL.md",
+      "blob_sha": "dbc025dc0e5e2d1bd7aaaacc3c5316b56b42993b",
+      "declared_author": null,
+      "declared_license": null,
+      "declared_repository": null,
+      "assessment": "No license or upstream provenance declaration found in inspected frontmatter."
+    },
+    {
+      "path": "skills/engineering/llm-wiki/SKILL.md",
+      "blob_sha": "b1080ef2c5d21b3e5fe63339dfc86fe0341c7fbf",
+      "declared_author": "claude-code-skills",
+      "declared_license": "MIT",
+      "declared_version": "1.0.0",
+      "declared_repository": null,
+      "assessment": "Author/license/version declared; includes an explicit inspiration reference to Andrej Karpathy's LLM Wiki gist, which is not itself proof of code provenance."
+    },
+    {
+      "path": "skills/engineering-team/google-workspace-cli/SKILL.md",
+      "blob_sha": "3db811dbf985b1c0f6cf4e756c702dcc775b713b",
+      "declared_author": null,
+      "declared_license": null,
+      "declared_repository": null,
+      "assessment": "No author/license/repository metadata in inspected frontmatter; documentation references upstream Google Workspace CLI release page but not an origin commit for this skill."
+    }
+  ],
+  "license_files": [
+    {
+      "path": "LICENSE",
+      "blob_sha": "1bb787b58ca7d7d3de67dcbfd00c1a14cc477b3f",
+      "license": "MIT",
+      "copyright": "2025 Iwan Herdian",
+      "scope": "repository root",
+      "assessment": "Applies to covered repository material subject to ownership and third-party notices; does not override separately licensed contributions."
+    },
+    {
+      "path": "skills/engineering-team/playwright-pro/LICENSE",
+      "blob_sha": "d06c94336db22ab3dd790f135b64c73becc41aaf",
+      "license": "MIT",
+      "copyright": "2026 Reza Rezvani",
+      "scope": "playwright-pro package",
+      "assessment": "Distinct attribution and license notice. Need upstream repository/revision and determine which files/assets it covers."
+    },
+    {
+      "path": "skills/engineering-team/self-improving-agent/LICENSE",
+      "blob_sha": "d06c94336db22ab3dd790f135b64c73becc41aaf",
+      "license": "MIT",
+      "copyright": "2026 Reza Rezvani",
+      "scope": "self-improving-agent package",
+      "assessment": "Same byte-identical MIT text as Playwright Pro; does not by itself establish common source origin or complete package coverage."
+    },
+    {
+      "path": "skills/oracle-db/LICENSE.txt",
+      "blob_sha": "46c0c79d9927710e5dd88cad7b31eddb33bd39dd",
+      "license": "UPL-1.0",
+      "copyright": "2025 Oracle and/or its affiliates",
+      "scope": "oracle-db package",
+      "assessment": "Preserve UPL notice and attribution; verify upstream commit, license coverage and any additional third-party notices."
+    }
+  ],
+  "guidance_matrix_review": {
+    "path": "skills/engineering/dependency-auditor/references/license_compatibility_matrix.md",
+    "blob_sha": "c061892a1e365051373cddc05f1951ea60a2b113",
+    "findings": [
+      {
+        "id": "LIC-001",
+        "severity": "high",
+        "lines": "24-34, 43-52, 83-91, 123-126",
+        "issue": "Matrix marks MIT combined with GPL-2.0/GPL-3.0 as categorically incompatible and says a GPL dependency requires the entire project to be GPL. This overstates the issue: permissive code can be combined with GPL-licensed code under applicable conditions, while distribution of a combined derivative may require licensing the combined work under GPL-compatible terms. Whether the combination is a derivative work is fact- and jurisdiction-dependent.",
+        "correction": "Replace binary compatibility matrix with scenario-specific analysis distinguishing mere aggregation, linking, incorporation/copying, derivative-work questions, distribution, and obligations for the GPL-covered component."
+      },
+      {
+        "id": "LIC-002",
+        "severity": "high",
+        "lines": "85-91",
+        "issue": "Dynamic linking is offered as a general solution to a GPL dependency in an MIT project. Linking alone is not a universal legal safe harbor or reliable method to avoid copyleft obligations.",
+        "correction": "Remove dynamic linking as a blanket mitigation; require legal review of architecture, linking model, license text and distribution context."
+      },
+      {
+        "id": "LIC-003",
+        "severity": "high",
+        "lines": "123-126",
+        "issue": "The 'Forbidden Combinations' section labels proprietary plus any copyleft as categorically forbidden. Copyleft licenses differ materially (GPL, LGPL, MPL, AGPL) and obligations depend on how software is combined, modified and distributed.",
+        "correction": "Replace blanket ban with license-specific obligations and escalation to qualified counsel."
+      },
+      {
+        "id": "LIC-004",
+        "severity": "medium",
+        "lines": "19-20, 102-109, 142-145",
+        "issue": "AGPL is described as extending copyleft to network services without explaining that the network-source provision is scoped to users interacting remotely with a modified version; mere use of unmodified AGPL software as a service is not the same as modifying and operating it.",
+        "correction": "Explain the modified-version trigger and exact source-offer obligations with reference to the actual AGPL version."
+      },
+      {
+        "id": "LIC-005",
+        "severity": "medium",
+        "lines": "14-16, 47-48",
+        "issue": "LGPL and MPL are summarized too tersely; obligations depend on modifications to covered files/libraries, notices, relinking/replacement requirements and distribution.",
+        "correction": "Add version-specific decision trees and separate code modification, linking, distribution and SaaS contexts."
+      }
+    ],
+    "overall": "The matrix is not suitable as a legal decision engine or automated CI gate in its current form. Preserve as unapproved reference until corrected and reviewed by qualified counsel."
+  },
+  "registry_reconciliation": {
+    "registry_active_entries": 241,
+    "tree_skill_md_files": 244,
+    "not_in_registry": [
+      "skills/_backup_apex_20260331_173517/.claude/skills/apex/SKILL.md",
+      "skills/_backup_apex_20260331_173517/.claude/skills/sqlcl/SKILL.md",
+      "skills/apex-component-modifier-SKILL.md"
+    ],
+    "registry_entries_missing_from_tree": [],
+    "assessment": "All 241 canonical registry paths exist. Three additional SKILL.md files are outside the registry: two under an explicitly named backup directory and one standalone root-level skill file. This explains the count difference; do not silently add them to active inventory."
+  },
+  "summary": {
+    "skill_metadata_documents_inspected": 10,
+    "license_files_inspected": 4,
+    "license_matrix_findings": 5,
+    "registry_reconciliation": "241/241 canonical paths present; 3 additional non-registry files classified separately",
+    "upstream_repositories_verified": 0,
+    "licenses_cleared": 0,
+    "legal_clearance": false,
+    "promotion_eligible": 0
+  },
+  "constraints": {
+    "original_skill_files_modified": false,
+    "original_skill_files_deleted": false,
+    "archives_extracted": false,
+    "code_executed": false,
+    "dependencies_installed": false,
+    "external_services_accessed": false
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review": {
+    "audit": "R1.2.2",
+    "batch": 12,
+    "reviewed_at": "2026-12-12",
+    "scope": "Runtime and execution boundary audit: PowerShell updater lifecycle and destructive file operations, shell hook trigger/argument handling, local audit script archive processing, registry path validation, and serverless OAuth token issuance.",
+    "method": "Static inspection of six complete source files fetched from the current branch; blob SHAs recorded. No scripts, hooks, PowerShell, serverless functions, network calls, archives, package managers, or workflows were executed."
+  },
+  "files": [
+    {
+      "path": "skills/engineering/karpathy-coder/hooks/karpathy-gate.sh",
+      "blob_sha": "c55b6d8466d9ef9600b55af83049da57da1a04bc",
+      "type": "shell-hook",
+      "reviewed": "complete"
+    },
+    {
+      "path": "update-apex-component-modifier.ps1",
+      "blob_sha": "afd17d4c366ed42740b3252a7e7eddca696af1a9",
+      "type": "powershell-updater",
+      "reviewed": "complete"
+    },
+    {
+      "path": "scripts/audit_skill_library.py",
+      "blob_sha": "b4167a3ef96d0fbd2da74cffd719fffcd40f30d5",
+      "type": "python-audit-tool",
+      "reviewed": "complete"
+    },
+    {
+      "path": "scripts/validate_canonical_skill_registry.py",
+      "blob_sha": "b5b5173d6188f84a4a7499b2a76535be7d542120",
+      "type": "python-validator",
+      "reviewed": "complete"
+    },
+    {
+      "path": "scripts/validate_skill_registry.py",
+      "blob_sha": "f15b1bbff606029b670396c2d8a05ed4002b8ddf",
+      "type": "python-validator",
+      "reviewed": "complete"
+    },
+    {
+      "path": "KCSI_Access_Vault_Portal_Code/frontend/netlify/functions/token.js",
+      "blob_sha": "d85f785515cf703fa8ce7127dfdf49ff923fe72f",
+      "type": "netlify-serverless-function",
+      "reviewed": "complete"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-077",
+      "severity": "high",
+      "area": "destructive-updater-and-upstream-trust",
+      "file": "update-apex-component-modifier.ps1",
+      "finding": "The updater clones the mutable upstream default branch with --depth 1 and no commit pin or checksum. It removes a pre-existing predictable temp directory under $env:TEMP before cloning, backs up the target, then deletes the active apex-component-modifier directory before validating the expected upstream source directory and completing the replacement copy. A missing/incomplete upstream path, interrupted copy, or copy failure can leave the active skill directory empty or partially populated. The fixed temp path also creates a shared-temp collision/hijack risk.",
+      "impact": "Running the updater can destroy or replace the active local skill with unreviewed upstream content and can leave the installation unusable after a partial failure. A predictable temp directory can also interfere with another process using the same path.",
+      "recommendation": "Pin an approved upstream commit and verify its signature/checksum where available; use a unique securely-created temp directory; validate all required source paths and file manifests before touching the target; stage the replacement beside the target; create and verify a complete backup; require explicit confirmation; perform an atomic directory swap with rollback on failure; never recursively remove a temp path unless ownership and canonical containment are verified."
+    },
+    {
+      "id": "SRC-078",
+      "severity": "high",
+      "area": "oauth-client-credentials-token-exposure",
+      "file": "KCSI_Access_Vault_Portal_Code/frontend/netlify/functions/token.js",
+      "finding": "The POST handler accepts a request without caller authentication or authorization, uses server-side OAuth client credentials to request a client_credentials token, and returns the token response directly to the caller/browser. No caller identity, rate limit, origin restriction, request authorization, token audience/scope verification, or server-side proxying of the protected ORDS operation is implemented in this function. The comment's claim that the token scope is limited to apx_vault_privilege is an external configuration assumption and is not enforced or verified by the code.",
+      "impact": "If the Netlify function is publicly reachable, an unauthenticated caller may repeatedly obtain bearer tokens using the server-side client secret. Anyone obtaining the token can exercise whatever privileges the OAuth client actually has until expiry or revocation; browser exposure also increases token theft and replay risk.",
+      "recommendation": "Prefer keeping the client_credentials exchange and ORDS call entirely server-side, returning only the minimum business response to an authenticated and authorized user. If browser bearer tokens are unavoidable, use a suitable user-delegated flow rather than a shared client secret, enforce caller authorization and rate limits, restrict token audience/scopes at the authorization server, and verify those controls independently. Add bounded timeouts, response-size limits and sanitized error handling."
+    },
+    {
+      "id": "SRC-079",
+      "severity": "medium",
+      "area": "shell-hook-trigger-and-path-handling",
+      "file": "skills/engineering/karpathy-coder/hooks/karpathy-gate.sh",
+      "finding": "The hook is documented as running only for git commit operations, but it is configured for Claude Code PostToolUse with a Bash matcher and its implementation only checks whether staged files exist. Thus it can run after unrelated Bash tool calls whenever the index is non-empty. Changed paths are captured as newline-delimited text and iterated using `for f in $CHANGED_FILES`, which performs whitespace splitting and pathname expansion; staged filenames containing spaces, tabs, newlines or glob characters can be split or expanded incorrectly. The hook is explicitly non-blocking and suppresses helper stderr, so it is an advisory check rather than an enforcement gate.",
+      "impact": "The hook can run more often than intended and may analyze the wrong or incomplete set of staged files. Users may mistake a successful hook exit for a complete or enforced quality check even when helper execution failed or output was suppressed.",
+      "recommendation": "Use NUL-delimited Git output and a `while IFS= read -r -d ''` loop; pass paths as individual quoted arguments; explicitly detect the intended commit operation or narrow the hook matcher; report helper failures distinctly; document that the current hook is advisory and does not block commits."
+    },
+    {
+      "id": "SRC-080",
+      "severity": "medium",
+      "area": "archive-audit-resource-exhaustion",
+      "file": "scripts/audit_skill_library.py",
+      "finding": "The audit script calls `ZipFile.testzip()` before inspecting member sizes and paths. `testzip()` reads/decompresses archive members to validate CRCs. The later 100 MiB check is per member only, with no aggregate uncompressed-size, compression-ratio, member-count or processing-time budget, and therefore occurs after decompression work has already happened.",
+      "impact": "A crafted or unexpectedly large ZIP/.skill archive can consume excessive CPU and I/O during the supposedly read-only audit, potentially exhausting CI runner resources. The per-member threshold does not bound aggregate work or protect the earlier CRC scan.",
+      "recommendation": "Inspect central-directory metadata before reading member contents; enforce limits on member count, individual and aggregate uncompressed size, compression ratio and allowed compression methods; reject encrypted or suspicious entries; use bounded streaming reads for CRC validation; and ensure archive validation runs with CI resource/time limits."
+    }
+  ],
+  "observations": [
+    "validate_skill_registry.py resolves each registered path and checks that it remains within the repository root before testing existence.",
+    "validate_canonical_skill_registry.py cross-checks registry paths against the active inventory and verifies promotion_eligible is false; this is a useful additional consistency gate, although its path containment check is less explicit than the general validator.",
+    "The Netlify function correctly keeps the OAuth client secret in server-side environment variables rather than embedding it in frontend source; this does not make returning the resulting bearer token to an unauthenticated caller safe."
+  ],
+  "coverage_gaps": [
+    "No runtime behavior was tested; PowerShell path semantics, hook event payloads, Netlify deployment access policy and ORDS privilege configuration remain unverified.",
+    "No external network, OAuth provider, Netlify site, ORDS endpoint, local filesystem target or Git repository was accessed by executing the inspected code.",
+    "No destructive updater simulation, shell adversarial filename test, archive-bomb fixture or token endpoint integration test was performed."
+  ],
+  "summary": {
+    "files_reviewed": 6,
+    "source_implementations_reviewed": 6,
+    "findings": 4,
+    "severity_counts": {
+      "high": 2,
+      "medium": 2,
+      "low": 0
+    },
+    "execution_performed": false,
+    "hooks_executed": false,
+    "powershell_executed": false,
+    "serverless_function_invoked": false,
+    "archives_opened_or_extracted": false,
+    "external_access": false,
+    "original_skill_files_modified": false,
+    "promotion_eligible": 0
+  },
+  "constraints": {
+    "scripts_executed": false,
+    "hooks_executed": false,
+    "powershell_executed": false,
+    "serverless_function_invoked": false,
+    "archives_opened_or_extracted": false,
+    "external_services_accessed": false,
+    "credentials_used": false,
+    "original_skill_files_modified": false,
+    "original_skill_files_deleted": false,
+    "original_skill_files_moved": false,
+    "original_skill_files_renamed": false
+  }
+}

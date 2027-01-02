@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 26,
+  "date": "2026-12-10",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 48,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 184,
+  "remaining_pending_after": 42,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched each complete SKILL.md from the target branch and compared the returned Git blob SHA with the canonical registry. Reviewed frontmatter, scope, workflows, quantitative claims, external services, privacy, security, accessibility, side effects and limitations. No scripts, hooks or external integrations were executed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.marketing-skill-prompt-engineer-toolkit",
+      "path": "skills/marketing-skill/prompt-engineer-toolkit/SKILL.md",
+      "sha": "037d0b5d2632b67b7e58d1701bf6a48e956a38af",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Create, compare, version and regression-test prompts and marketing AI content workflows using local scripts and optional external LLM runner commands.",
+      "findings": [
+        "The documented --runner-cmd accepts an arbitrary shell command template; executing it can launch external processes, transmit prompt/test data and incur model-provider costs.",
+        "Prompt test cases, prompt snapshots and generated outputs may contain customer or confidential business data; storage, access, retention and redaction controls are not defined.",
+        "A/B winner selection by aggregate scores and a zero-violation gate can hide subgroup regressions, evaluator bias, nondeterminism and low-frequency severe failures.",
+        "Versioning examples imply local filesystem mutation and immutable history but do not define integrity, concurrency, secret handling or approval controls."
+      ],
+      "required_controls": [
+        "Treat runner commands as privileged R3 execution: allowlist executable and arguments, isolate filesystem/network, use synthetic or approved redacted data, enforce cost/time limits and require explicit approval before external calls.",
+        "Keep secrets out of prompts, logs and snapshots; classify, minimize, encrypt and set retention/access controls for prompt corpora and outputs.",
+        "Use representative, versioned evaluation sets with human adjudication, subgroup and adversarial tests, confidence/uncertainty reporting and safety guardrails; do not promote solely on aggregate score.",
+        "Require reviewed diffs, provenance, reproducible test configuration, rollback and owner approval before production prompt/model rollout."
+      ],
+      "limitations": [
+        "Referenced scripts, prompt templates, evaluation rubric and README were not inspected or executed.",
+        "No LLM CLI, provider account, prompt repository, customer data or production prompt was accessed.",
+        "Runtime behavior, provenance and license obligations remain unverified."
+      ],
+      "source_blob_sha": "037d0b5d2632b67b7e58d1701bf6a48e956a38af",
+      "verified_blob_sha": "037d0b5d2632b67b7e58d1701bf6a48e956a38af",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-referral-program",
+      "path": "skills/marketing-skill/referral-program/SKILL.md",
+      "sha": "b5ca0d80ba721331fdbfe9991f59bb7e8c76ebb7",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Design, optimize and launch customer referral and affiliate programs, including incentives, referral links, tracking, partner recruitment, notifications and payouts.",
+      "findings": [
+        "The skill presents fixed referral-rate, awareness, conversion, reward and cookie-window thresholds as rules of thumb without dated, segment-specific evidence.",
+        "Referral links, attribution, personalized landing pages, contact invitations, affiliate tracking and payouts involve personal data and external systems, but privacy, consent, fraud and security controls are under-specified.",
+        "Reward rules can create financial liability, tax/reporting obligations, self-referral abuse, duplicate attribution and disputes; eligibility and payout controls are not fully defined.",
+        "NPS-triggered outreach and prefilled share flows can expose customer identity or contact details and must not send invitations without user intent."
+      ],
+      "required_controls": [
+        "Treat referral/affiliate tracking, messaging, partner onboarding, commission and payout operations as R3: explicit account-owner approval, least privilege, sandbox/pilot, spend caps, audit trail, fraud monitoring and rollback.",
+        "Validate benchmarks and incentive economics against cohort-specific LTV, CAC, margin, refund/chargeback rates and program costs; label all thresholds as hypotheses.",
+        "Obtain appropriate consent and provide transparent disclosures for tracking, cookies, referral identity, partner relationships, promotional claims and data sharing; honor suppression and deletion requests.",
+        "Define eligibility, attribution windows, self-referral/duplicate/fraud checks, refund clawbacks, payout approvals, tax/legal review and dispute handling before launch."
+      ],
+      "limitations": [
+        "Referenced ROI calculator, measurement framework and program mechanics references were not inspected or executed.",
+        "No referral platform, CRM, email system, affiliate account, customer list or payout provider was accessed.",
+        "No outreach, tracking, incentive or payment was activated; provenance and license remain unverified."
+      ],
+      "source_blob_sha": "b5ca0d80ba721331fdbfe9991f59bb7e8c76ebb7",
+      "verified_blob_sha": "b5ca0d80ba721331fdbfe9991f59bb7e8c76ebb7",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-schema-markup",
+      "path": "skills/marketing-skill/schema-markup/SKILL.md",
+      "sha": "e3bc009fd0357c03b4bfd1a27bec10d1eb1b14ea",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Audit, generate, validate and implement Schema.org structured data and JSON-LD for websites and CMS-managed pages.",
+      "findings": [
+        "The document overstates structured data benefits for AI search and FAQ rich results; markup does not guarantee indexing, rich results, citations or ranking gains, and platform eligibility/policies change.",
+        "Several categorical rules are inaccurate or overbroad, including blanket Product misuse penalties, Article image requirements, FAQPage recommendations and GTM rendering/indexing assertions.",
+        "The suggested implementation paths include editing site templates, CMS fields, GTM and production page markup; these can change live content and create SEO, privacy or rendering regressions.",
+        "Placeholder values, author profiles, sameAs links, offers, reviews, ratings and dates can become misleading or fabricated if not grounded in visible page content and authorized sources."
+      ],
+      "required_controls": [
+        "Verify current Schema.org vocabulary and current search-engine feature policies from official sources before implementation; describe eligibility as conditional, never guaranteed.",
+        "Generate markup only from accurate, visible, authorized page facts; do not fabricate reviews, ratings, offers, authorship, availability, dates or entity relationships.",
+        "Treat CMS, template, GTM and production markup changes as R3: owner approval, code review, staging validation, change log, monitoring and rollback.",
+        "Validate JSON-LD syntax and semantics, test representative templates, preserve privacy/security boundaries and monitor search-console reports without assuming a fixed propagation period."
+      ],
+      "limitations": [
+        "Referenced schema type guides, implementation patterns and validator script were not inspected or executed.",
+        "No website, CMS, GTM container, Search Console property or production markup was accessed or changed.",
+        "Current platform-policy verification and provenance/license review were not performed."
+      ],
+      "source_blob_sha": "e3bc009fd0357c03b4bfd1a27bec10d1eb1b14ea",
+      "verified_blob_sha": "e3bc009fd0357c03b4bfd1a27bec10d1eb1b14ea",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-seo-audit",
+      "path": "skills/marketing-skill/seo-audit/SKILL.md",
+      "sha": "e33529ead31393e1556f7e033f825d595cfdfc22",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Diagnose technical, on-page and content SEO issues using site data, crawlers, webmaster tools and analytics, then produce prioritized remediation plans.",
+      "findings": [
+        "The audit workflow may require Search Console, analytics, webmaster tools and paid crawlers, but does not define OAuth scopes, credential handling, client authorization or data minimization.",
+        "SEO findings and impact priorities require evidence; the document correctly asks for evidence but does not define reproducible crawl scope, sampling, freshness, false-positive handling or confidence.",
+        "Recommendations may lead to robots.txt, canonical, redirect, metadata or site changes, but no explicit separation exists between read-only audit and live remediation.",
+        "Competitor and traffic analysis can involve third-party and commercially sensitive data; source rights, privacy and retention are not addressed."
+      ],
+      "required_controls": [
+        "Treat connected search/analytics accounts, crawlers and exports as R3: explicit property-owner authorization, least-privilege read-only scopes, secure credential handling and documented data retention.",
+        "Define crawl scope, user-agent/rate limits, robots and staging safeguards; do not crawl authenticated or third-party systems without permission.",
+        "Separate diagnosis from remediation; require explicit site-owner approval, staging, impact assessment, test plan and rollback for redirects, canonical, robots, metadata or content changes.",
+        "Attach dated evidence, URL samples, methodology, uncertainty and prioritization rationale; validate recommendations against current search-engine documentation and avoid ranking guarantees."
+      ],
+      "limitations": [
+        "Referenced SEO audit reference, AI writing detection and AEO/GEO patterns were not inspected.",
+        "No Search Console, analytics, webmaster account, crawler, competitor site or production website was accessed.",
+        "No crawl, configuration change or remediation was performed; runtime, provenance and license remain unverified."
+      ],
+      "source_blob_sha": "e33529ead31393e1556f7e033f825d595cfdfc22",
+      "verified_blob_sha": "e33529ead31393e1556f7e033f825d595cfdfc22",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-signup-flow-cro",
+      "path": "skills/marketing-skill/signup-flow-cro/SKILL.md",
+      "sha": "f08560879bada4e6e08dd8c0a6309a25d2dfa330",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Analyze and optimize account registration, free-trial, freemium, paid signup and post-submit flows, including fields, verification, SSO, CAPTCHA and experiments.",
+      "findings": [
+        "The experiment ideas include removing or delaying email verification, removing CAPTCHA, implicit terms acceptance and phone verification; these can weaken account security, consent and fraud controls if treated as conversion-only choices.",
+        "Signup flows process identity and contact data and may include authentication providers, SSO, analytics and field-level tracking, but privacy, security, retention and abuse controls are not fully specified.",
+        "Credit-card requirements, trial duration, access timing and auto-login can change billing, entitlement, security and consumer expectations; no clear release approval or rollback gate is specified.",
+        "Completion-rate optimization may conflict with accessibility, legal disclosures, age/eligibility checks, risk-based authentication and mandatory verification."
+      ],
+      "required_controls": [
+        "Do not remove or weaken authentication, verification, CAPTCHA, consent, terms acceptance or abuse controls solely to improve conversion; changes require security, privacy and product-owner review.",
+        "Collect only data necessary for the stated purpose; provide transparent privacy notices, consent where required, retention/deletion controls and secure handling of credentials and identity attributes.",
+        "Preserve accessible, understandable terms, pricing, trial duration, renewal, cancellation and verification states; obtain affirmative consent where required.",
+        "Treat production auth, SSO, billing, entitlement, identity, analytics and signup-flow changes as R3: staging, threat/risk assessment, explicit owner approval, monitoring and rollback; evaluate security and abuse guardrails alongside conversion."
+      ],
+      "limitations": [
+        "Some initial-assessment sections were only partially visible in the connector response; the fetched document SHA matched the canonical registry, and the visible complete sections/workflows were reviewed to the available extent.",
+        "Referenced related skills and analytics/auth integrations were not inspected or accessed.",
+        "No authentication provider, signup system, user data, experiment platform or production flow was changed."
+      ],
+      "source_blob_sha": "f08560879bada4e6e08dd8c0a6309a25d2dfa330",
+      "verified_blob_sha": "f08560879bada4e6e08dd8c0a6309a25d2dfa330",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-site-architecture",
+      "path": "skills/marketing-skill/site-architecture/SKILL.md",
+      "sha": "ef070b258d8fd5f12bab07320d680c18b4710663",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Audit and design website information architecture, URL hierarchy, navigation, breadcrumbs, topic clusters, internal links and migration redirect plans.",
+      "findings": [
+        "The document presents several SEO assertions as universal facts, including click-depth/link-equity rankings, exact navigation counts and the claim that Google will not prioritize orphan pages; these require contextual evidence and current-source verification.",
+        "It recommends sitemap crawling, indexed-URL exports and site inspection using scripts and third-party tools, without defining authorization, crawl rate limits, authenticated-area exclusions or data handling.",
+        "Bulk URL restructuring, 301 redirects, canonical rules, robots.txt and navigation changes can cause indexation loss, broken journeys and irreversible traffic impact; the workflow lacks a formal migration/change gate.",
+        "The URL table contains contradictory slash guidance and some examples are framed as absolute SEO rules despite CMS, routing and canonicalization constraints."
+      ],
+      "required_controls": [
+        "Treat crawlers, sitemap analyzers and webmaster exports as R3: authorized scope, rate limits, read-only credentials, secure handling and no access to restricted areas without permission.",
+        "Validate architecture recommendations with user research, actual crawl/indexation data, analytics and current search-engine documentation; label heuristics and assumptions.",
+        "For URL, redirect, canonical, robots, navigation and sitemap changes, require owner approval, complete old-to-new mapping, redirect-chain/loop checks, staging tests, monitoring, rollback and a post-migration audit.",
+        "Preserve accessibility, user task paths, localization, query parameters and business-critical routes; do not bulk-change URLs based solely on a flat-vs-layered SEO rule."
+      ],
+      "limitations": [
+        "Referenced URL design guide, internal-linking playbook and sitemap analyzer implementation were not inspected or executed.",
+        "No website, sitemap, Search Console, crawler or production routing configuration was accessed or modified.",
+        "No migration or redirect was performed; provenance and license obligations remain unverified."
+      ],
+      "source_blob_sha": "ef070b258d8fd5f12bab07320d680c18b4710663",
+      "verified_blob_sha": "ef070b258d8fd5f12bab07320d680c18b4710663",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 21,
+  "date": "2026-12-10",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 78,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 154,
+  "remaining_pending_after": 72,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched complete SKILL.md files from target branch and matched each returned Git blob SHA to canonical registry. Reviewed frontmatter, scope, workflows, examples, quantitative/platform/legal claims, external side effects, privacy and security controls, referenced artifacts and limitations. No scripts, accounts, APIs or production systems were executed or accessed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.marketing-skill-analytics-tracking",
+      "path": "skills/marketing-skill/analytics-tracking/SKILL.md",
+      "sha": "2047e2482825ad70f90c2e5a2b131f00899c7981",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Design, implement, audit and debug GA4/GTM event taxonomy, conversions, cross-domain tracking, UTM attribution and consent-aware analytics.",
+      "findings": [
+        "The event taxonomy and data-quality guidance are practical, but examples pass user_id and CRM-linked identifiers into analytics without an explicit data-minimization, pseudonymization, retention or access-control standard. Avoid sending direct identifiers, sensitive attributes or raw CRM IDs to analytics unless the platform, purpose and legal basis permit it.",
+        "Consent Mode is presented as a binary regional setup and recommends Advanced Consent Mode. Consent requirements, lawful basis, consent signals, modeling behavior and regional implementation differ; a CMP/consent implementation is not by itself a GDPR/ePrivacy compliance determination.",
+        "Expected consent rates (EU 60–75%, US 85–95%), 30% pixel loss, attribution windows and GA4 conversion limits are time- and context-sensitive claims that need current official platform documentation and market-specific validation.",
+        "Instructions to configure GA4 properties, GTM tags/triggers, Ads/Meta pixels, CAPI, cross-domain tracking and internal-traffic filters imply changes to external production analytics and advertising systems. No explicit approval, environment separation, rollback, change log or QA release gate is defined.",
+        "Event examples include value, currency, user_id, transaction_id and free-form parameters; the skill needs schema validation, event deduplication, parameter cardinality limits, consent-state enforcement, secret protection and safeguards against accidental PII leakage.",
+        "Referenced tracking_plan_generator.py, event taxonomy guide and GTM patterns were not inspected or executed."
+      ],
+      "required_controls": [
+        "Treat platform configuration and live tag changes as R3 operations: require explicit owner approval, least-privilege access, staging/preview validation, documented change set, rollback and post-release verification.",
+        "Apply data minimization and privacy-by-design: prohibit direct identifiers and sensitive data in analytics payloads by default; define lawful basis, consent signals, retention, access, deletion and regional requirements with privacy/legal owners.",
+        "Verify current GA4, GTM, Google Ads and Meta documentation for limits, consent behavior, attribution windows and platform-specific claims before implementation.",
+        "Validate event schemas, duplicate firing, SPA routing, cross-domain identity, consent gating, parameter cardinality and conversion reconciliation before production use."
+      ],
+      "limitations": [
+        "Referenced scripts and reference files were not inspected or executed.",
+        "No GA4/GTM/Ads/Meta account, website, CMP or production tag configuration was accessed.",
+        "No current legal or platform-policy verification was performed; provenance/license obligations remain pending."
+      ],
+      "source_blob_sha": "2047e2482825ad70f90c2e5a2b131f00899c7981",
+      "verified_blob_sha": "2047e2482825ad70f90c2e5a2b131f00899c7981",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-app-store-optimization",
+      "path": "skills/marketing-skill/app-store-optimization/SKILL.md",
+      "sha": "2b07daf53fc765fac4074231d9da1412765edb08",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "App Store Optimization covering keyword research, competitor analysis, metadata, listing creative, A/B test planning, launch checklist and performance monitoring for Apple App Store and Google Play.",
+      "findings": [
+        "Platform field limits and indexing behavior are hard-coded and mutable; title, subtitle, promotional text, keyword-field and description limits must be checked against current Apple/Google documentation, locale and listing type.",
+        "Keyword score weights, 10,000+ monthly volume, competitor-rating cutoffs, 2–3% keyword density, competitor coverage below 40%, and claims about ranking impact are heuristics without evidence or reproducible data sources.",
+        "The sample-size quick-reference table omits alpha, power, baseline variance, allocation and minimum detectable effect; the workflow's 95% significance target and minimum seven-day duration are not sufficient statistical design on their own.",
+        "Illustrative conversion lifts for icons/screenshots/titles and example download/review performance should not be treated as expected outcomes or promises; ranking and conversion are influenced by platform, category, locale, seasonality and paid/organic mix.",
+        "Launch instructions include submission, store publication, hourly monitoring and implementing winning variants. These are externally visible production actions but no explicit approval, release checklist, rollback, staged rollout or incident handling gate is specified.",
+        "Scripts and platform references are named, including keyword scraping/analysis and app-id lookups, but were not inspected or executed; data source legality, API terms, rate limits and credentials remain unknown."
+      ],
+      "required_controls": [
+        "Verify current official App Store Connect and Google Play Console specifications, experiment capabilities, metadata limits and policies for each locale and app type.",
+        "Require app owner approval before submission, publishing metadata/assets, changing live listings or implementing a test winner; use staged review and documented rollback where supported.",
+        "Treat keyword scores and conversion lifts as hypotheses; document data source, locale, observation date, sample size and uncertainty; avoid unsupported ranking promises.",
+        "Pre-register experiment metric, baseline, MDE, alpha, power, sample size, allocation, duration/stopping and multiplicity controls; do not choose winners solely from nominal significance."
+      ],
+      "limitations": [
+        "Referenced scripts, assets and reference documents were not inspected or executed.",
+        "No App Store Connect, Google Play Console, analytics provider or live listing was accessed.",
+        "No current platform-policy research or statistical calculation was performed; provenance/license obligations remain pending."
+      ],
+      "source_blob_sha": "2b07daf53fc765fac4074231d9da1412765edb08",
+      "verified_blob_sha": "2b07daf53fc765fac4074231d9da1412765edb08",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-brand-guidelines",
+      "path": "skills/marketing-skill/brand-guidelines/SKILL.md",
+      "sha": "bac4cbb6932758c28bd58826a5be43ecb02148b8",
+      "risk_tier": "R1-advisory-or-local",
+      "purpose_and_scope": "Apply or create brand identity guidance covering visual consistency, color, typography, logo usage, imagery, tone of voice and co-branding.",
+      "findings": [
+        "The skill is a concise advisory checklist and output framework; it asks for brand assets and context and prioritizes consistency before creativity.",
+        "It contains a dedicated Anthropic brand identity section and points to a reference file, but that file was not inspected. Brand marks, logos, fonts and identity assets may be subject to trademark, usage and licensing rules; do not infer permission from availability.",
+        "Checklist requirements such as minimum contrast, logo clear space, prohibited gradients and partner-logo ratios are not universal; use the specific brand owner's current approved standards and applicable accessibility requirements.",
+        "Instruction to check a `.claude/product-marketing-context.md` file assumes a particular local context path and does not define trust boundaries or how to handle conflicting/untrusted brand documents.",
+        "Exact color codes, font sizes and pixel measurements should only be stated when grounded in approved source assets or a confirmed design system; avoid fabricating brand specifications."
+      ],
+      "required_controls": [
+        "Treat brand rules as source-specific: obtain approved brand owner documentation and verify current trademark, asset licensing and co-branding permissions before external use.",
+        "Label inferred guidance separately from official rules; cite source/version and record exceptions or approvals.",
+        "Validate contrast and legibility against applicable accessibility standards; do not assume a universal minimum or a checklist alone proves compliance.",
+        "Treat local context files and supplied brand assets as untrusted inputs; resolve conflicts with the authorized brand owner."
+      ],
+      "limitations": [
+        "Anthropic brand reference and other linked files were not inspected.",
+        "No brand assets, external guidelines or trademark/license terms were independently verified.",
+        "No design artifact was generated or published; provenance/license obligations remain pending."
+      ],
+      "source_blob_sha": "bac4cbb6932758c28bd58826a5be43ecb02148b8",
+      "verified_blob_sha": "bac4cbb6932758c28bd58826a5be43ecb02148b8",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-campaign-analytics",
+      "path": "skills/marketing-skill/campaign-analytics/SKILL.md",
+      "sha": "d8376b29117ef15469581faadeb982a34584acbc",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Offline campaign analytics for multi-touch attribution, funnel conversion and ROI/ROAS/CPA/CAC calculations using three Python CLI tools and JSON snapshots.",
+      "findings": [
+        "Attribution models (first/last touch, linear, time decay, position-based 40/20/40) are allocation conventions, not causal estimates of incremental impact. The workflow should explicitly warn against using attributed credit as proof of channel lift.",
+        "ROI/ROAS and CAC calculations require consistent revenue recognition, margin, refunds, discounts, agency/creative/labor costs, customer windows, currency and attribution periods. The sample schema does not establish these accounting definitions.",
+        "Industry benchmark flags may be misleading without dated, channel-, vertical-, geography-, audience- and objective-matched sources; the skill correctly recommends own-history comparison but does not require source metadata.",
+        "Funnel counts must represent consistent cohorts and time windows; stage definitions, deduplication, identity resolution and segment comparability are not fully specified.",
+        "Time-decay uses a simplified exponential half-life and the scripts are descriptive only, with no statistical significance testing, cross-device resolution, currency conversion or large-dataset optimization.",
+        "Three scripts, benchmark/reference guides and sample JSON were not inspected or executed; claimed deterministic behavior and standard-library-only implementation remain unverified."
+      ],
+      "required_controls": [
+        "Require marketing analytics and finance-owner review before reallocating budget or making commercial decisions; separate descriptive attribution from causal incrementality testing.",
+        "Document metric formulas, revenue/cost scope, margin, refunds, attribution window, currency, cohort definition and data lineage for every analysis.",
+        "Use dated and segment-matched benchmark sources; show uncertainty and compare with internal historical baselines before interpreting performance.",
+        "Validate input schemas, time zones, duplicate journeys, currency consistency, missing data and edge cases; inspect scripts in a sandbox before use."
+      ],
+      "limitations": [
+        "Referenced scripts, sample data and benchmark/reference files were not inspected or executed.",
+        "No campaign platform, analytics account or external dataset was accessed.",
+        "No numerical or accounting validation was performed; provenance/license obligations remain pending."
+      ],
+      "source_blob_sha": "d8376b29117ef15469581faadeb982a34584acbc",
+      "verified_blob_sha": "d8376b29117ef15469581faadeb982a34584acbc",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-churn-prevention",
+      "path": "skills/marketing-skill/churn-prevention/SKILL.md",
+      "sha": "3b2622cd2a012b15379f3c26ab4da1e6beea7872",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "SaaS retention workflows for cancellation UX, exit surveys, save offers, payment retries, card updater services, dunning notifications and win-back communication.",
+      "findings": [
+        "The skill explicitly rejects dark patterns and says customers who still wish to cancel must be allowed to do so; this is a strong user-respect safeguard.",
+        "However, it then prescribes a required exit survey before an offer and recommends making it required in proactive triggers. Mandatory survey friction can obstruct cancellation and may conflict with consumer-protection, subscription and platform requirements. Cancellation must remain clear, accessible and no harder than signup where applicable.",
+        "Benchmarks (20–40% failed-payment share, 10–15% save rate, <2% monthly churn, retry cadence and 7-day win-back window) are broad claims without source dates or segmentation; payment retry timing must follow processor rules, issuer behavior and local regulation.",
+        "Retry/cancel schedules and card updater configuration affect billing, access and customer accounts. The skill lacks explicit approval, idempotency, dunning state-machine safeguards, retry exhaustion handling, duplicate-charge prevention, audit logs and refund/dispute handling.",
+        "Save offers and discounts can alter contract value, billing terms, tax treatment, revenue recognition and fairness; eligibility, approval thresholds, consent and offer expiry need controls.",
+        "Email and account notifications require suppression/opt-out handling, accurate billing state and data minimization. Referenced churn_impact_calculator.py, cancel-flow playbook and dunning guide were not inspected or executed."
+      ],
+      "required_controls": [
+        "Never block or materially delay cancellation on an exit survey, retention offer, support contact or reauthentication beyond proportionate security needs; make survey optional and cancellation outcome explicit.",
+        "Treat payment retries, card updater settings, plan changes, account suspension and live dunning as R3 operations requiring billing-owner approval, test mode, idempotency, duplicate-charge prevention, audit logs and reconciliation.",
+        "Validate processor-specific retry rules, subscription terms, consumer-protection requirements, tax and notification rules for each jurisdiction before rollout.",
+        "Require authorized approval for discounts/credits and define offer eligibility, duration, stacking, contract/billing effects and customer communication; honor communication preferences and opt-outs."
+      ],
+      "limitations": [
+        "Referenced calculator, playbooks and guides were not inspected or executed.",
+        "No payment processor, billing system, customer account or messaging platform was accessed.",
+        "No jurisdiction-specific legal or processor-policy review was performed; provenance/license obligations remain pending."
+      ],
+      "source_blob_sha": "3b2622cd2a012b15379f3c26ab4da1e6beea7872",
+      "verified_blob_sha": "3b2622cd2a012b15379f3c26ab4da1e6beea7872",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-cold-email",
+      "path": "skills/marketing-skill/cold-email/SKILL.md",
+      "sha": "51735f1a4ffac55804300bf2a4a40fab4481e881",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "B2B unsolicited outreach email drafting and sequence design, including personalization, follow-up cadence, subject lines and deliverability practices.",
+      "findings": [
+        "The skill promotes relevant personalization, concise messaging, honest subject lines and professional opt-out language, and explicitly warns against fake Re/Fwd headers.",
+        "Cold outreach legality is jurisdiction- and recipient-specific. A generic statement that unsubscribe is required under CAN-SPAM and GDPR is too broad: GDPR/ePrivacy, PECR and other regimes distinguish personal data processing, corporate vs individual subscribers, consent/legitimate interest, identification and opt-out requirements.",
+        "Dedicated sending domains, 4–6 week warmup, 20/day ramp, 100–200 emails/day and 5% bounce threshold are unsupported universal deliverability prescriptions; provider policies, mailbox reputation, domain age and current bulk-sender rules vary.",
+        "Open-rate diagnosis is unreliable where privacy protections and proxy opens are present; the skill's performance workflow should emphasize delivered replies, qualified responses, complaints, bounces and conversions over opens alone.",
+        "Personalization using hiring, news, tech-stack or other signals must be accurate, proportionate and lawfully obtained; avoid sensitive data, deceptive inference, scraped personal addresses and fabricated social proof.",
+        "Cadence through day 35 and repeated unsolicited follow-ups may be inappropriate for some jurisdictions, recipient preferences or high complaint rates. The skill does not specify suppression lists, immediate opt-out enforcement, data retention or complaint stop rules.",
+        "No email account, sending service, DNS records, mail-tester, external reference or outreach list was accessed."
+      ],
+      "required_controls": [
+        "Require jurisdiction- and recipient-type-specific legal/privacy review before campaign launch; verify lawful basis/consent, sender identification, address sourcing, opt-out wording and suppression requirements.",
+        "Honor opt-outs and do-not-contact requests immediately across all systems; maintain suppression lists and stop sequences on reply, bounce, complaint or unsubscribe.",
+        "Do not use sensitive personal data, deceptive subject lines, fake referrals, fabricated proof points or unverified personal triggers; document lawful source and relevance of personalization.",
+        "Treat deliverability thresholds and warmup schedules as provider-specific hypotheses; follow current mailbox-provider bulk-sender rules and monitor complaint, hard-bounce and reply quality metrics."
+      ],
+      "limitations": [
+        "Referenced frameworks and deliverability guides were not inspected.",
+        "No mailbox, DNS, outreach platform, email list or sending action was accessed.",
+        "No legal review or current provider-policy research was performed; provenance/license obligations remain pending."
+      ],
+      "source_blob_sha": "51735f1a4ffac55804300bf2a4a40fab4481e881",
+      "verified_blob_sha": "51735f1a4ffac55804300bf2a4a40fab4481e881",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    }
+  ]
+}

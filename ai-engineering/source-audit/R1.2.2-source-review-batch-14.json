@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review": {
+    "audit": "R1.2.2",
+    "batch": 14,
+    "reviewed_at": "2026-12-12",
+    "scope": "Multi-tenant isolation and data-access security review across the Incident Tracking APEX application and Project Tracking APEX application: application authorization schemes, ACL setup, identity/role resolution, project-level row visibility, report aggregation and record-detail queries.",
+    "method": "Static inspection of ten complete APEX export/install SQL files from the current branch. Blob SHAs recorded. No Oracle database, APEX workspace, ORDS service, application session, SQL or PL/SQL was executed."
+  },
+  "files": [
+    {
+      "path": "incident-tracking/f101/application/deployment/install/install_access_control_tables.sql",
+      "blob_sha": "b68610ecb5295239400e3d0544cb55deea838dcd",
+      "type": "apex-install-ddl-and-trigger",
+      "reviewed": "complete"
+    },
+    {
+      "path": "incident-tracking/f101/application/deployment/install/install_eba_intrack_body.sql",
+      "blob_sha": "3f464132674dc7b2f0230708cf87f8417e8c28e2",
+      "type": "plsql-authorization-package-body",
+      "reviewed": "complete"
+    },
+    {
+      "path": "incident-tracking/f101/application/shared_components/security/authorizations/administration_rights.sql",
+      "blob_sha": "4070498e9cb78bd434aaecc38feec0d52c8d6439",
+      "type": "apex-authorization-scheme",
+      "reviewed": "complete"
+    },
+    {
+      "path": "incident-tracking/f101/application/shared_components/security/authorizations/application_sentry.sql",
+      "blob_sha": "df4a741eeeb847d070a0aba864614be6cd3f9195",
+      "type": "apex-application-authorization-scheme",
+      "reviewed": "complete"
+    },
+    {
+      "path": "incident-tracking/f101/application/shared_components/security/authorizations/contribution_rights.sql",
+      "blob_sha": "a0dc915fe5bb95be3b9a58e76d6f49060047aa53",
+      "type": "apex-authorization-scheme",
+      "reviewed": "complete"
+    },
+    {
+      "path": "incident-tracking/f101/application/pages/page_00050.sql",
+      "blob_sha": "02a6492f3fd4a10ec24bc6b91669792bf06644bf",
+      "type": "apex-record-detail-page-export",
+      "reviewed": "complete"
+    },
+    {
+      "path": "p-track/f114/f114/application/deployment/install/upgrade_implement_table_security.sql",
+      "blob_sha": "f7d7a54546e73427d861389dab677a47a57b62a0",
+      "type": "project-acl-migration",
+      "reviewed": "complete"
+    },
+    {
+      "path": "p-track/f114/f114/application/deployment/install/install_security_tables.sql",
+      "blob_sha": "cd3255b54337487bc6266626c5cebcc7b699dcd5",
+      "type": "project-acl-schema",
+      "reviewed": "complete"
+    },
+    {
+      "path": "p-track/f114/f114/application/deployment/install/upgrade_eba_proj_stat_ui_body.sql",
+      "blob_sha": "8d9c1a65e77eef99e0d987fc9503fdcf4ec42298",
+      "type": "plsql-project-authorization-and-report-package",
+      "reviewed": "complete"
+    },
+    {
+      "path": "p-track/f114/f114/application/deployment/install/install_create_eba_proj_status_view.sql",
+      "blob_sha": "680c6068fe8e14e6b59899598da19642eaf33e20",
+      "type": "project-row-visibility-view",
+      "reviewed": "complete"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-087",
+      "severity": "high",
+      "area": "fail-open-global-admin-mode",
+      "file": "incident-tracking/f101/application/deployment/install/install_eba_intrack_body.sql; p-track/f114/f114/application/deployment/install/upgrade_eba_proj_stat_ui_body.sql",
+      "finding": "Both authorization-level functions return the highest privilege when ACCESS_CONTROL_ENABLED is set to 'N'. Incident Tracking returns level 3; Project Tracking returns level 4. The corresponding APEX authorization schemes use these levels to grant administration/super-administration. This is an intentional configuration switch in the code, but it is fail-open: a single preference change disables the ACL checks and elevates every application user to the highest role. The reviewed code does not include a deployment guard, protected configuration-change workflow or explicit emergency-only confirmation around this preference.",
+      "impact": "A misconfiguration, accidental preference change or unsafe environment promotion can silently turn off project/user authorization and grant broad administrative capability. In applications containing incident/project data and administrative actions, this can expose or alter records beyond intended access.",
+      "recommendation": "Make ACL enabled the enforced production invariant. Reject deployment/startup when ACCESS_CONTROL_ENABLED is not 'Y' in production; restrict preference mutation to a separately controlled break-glass procedure with approval, audit event and expiry; add regression tests for the disabled setting and ensure it cannot be toggled by ordinary application administrators."
+    },
+    {
+      "id": "SRC-088",
+      "severity": "medium",
+      "area": "incident-tracking-lacks-tenant-boundary",
+      "file": "incident-tracking/f101/application/deployment/install/install_access_control_tables.sql; incident-tracking/f101/application/deployment/install/install_eba_intrack_body.sql; incident-tracking/f101/application/pages/page_00050.sql",
+      "finding": "The inspected Incident Tracking access model is application-wide role ACL (Administrator/Contributor/Reader) keyed by username. The incident page's detail, notes, links, files, verification and summary queries filter records by the supplied incident ID (for example P50_ID) but do not include a customer/tenant membership predicate. The schema includes CUSTOMER_ID as an incident business attribute, but the reviewed ACL schema contains no tenant/company membership mapping. No row-level customer isolation mechanism is visible in these files.",
+      "impact": "If this application is deployed as a multi-customer or multi-company service where each customer is a security tenant, an authenticated user with application access may be able to view another customer's incident by navigating to a known/guessed record identifier. If the app is intentionally single-tenant and customer is only a business classification, this is not a defect in that deployment model.",
+      "recommendation": "Confirm the intended tenancy model. If tenant isolation is required, introduce a trusted tenant identity derived from the authenticated session, tenant membership tables and mandatory tenant predicates enforced in secure views/packages (not only page filters). Apply the same boundary to every detail, attachment, note, link, validation, export, report and background process; add cross-tenant negative tests."
+    },
+    {
+      "id": "SRC-089",
+      "severity": "medium",
+      "area": "project-acl-global-visibility-levels",
+      "file": "p-track/f114/f114/application/deployment/install/install_create_eba_proj_status_view.sql",
+      "finding": "The EBA_PROJ_STATUS view includes every non-deleted project whose ACL_STATUS_LEVEL is 1 or 2 without checking the current user, authentication state or project membership. Only level 3 rows require a matching EBA_PROJ_USER_REF membership. The ACL schema constrains values to 1, 2 or 3 and the user-reference model is project-specific, but the view does not make the meaning of levels 1 and 2 explicit in its predicate or bind them to a tenant.",
+      "impact": "Projects marked level 1 or 2 are globally visible to every principal that can query this view, including potentially anonymous APEX contexts or other schema consumers if the view is exposed to them. This may be intentional for public/shared projects; it is a data exposure risk if these levels are interpreted as authenticated-only, organization-wide or tenant-scoped.",
+      "recommendation": "Document and enforce the semantics of each ACL_STATUS_LEVEL. If levels 1/2 are not intentionally public, add an authenticated-principal or organization/tenant-membership condition. Restrict direct view grants and test access as anonymous, authenticated non-member, member and cross-tenant user."
+    },
+    {
+      "id": "SRC-090",
+      "severity": "medium",
+      "area": "aggregate-report-bypasses-project-visibility-view",
+      "file": "p-track/f114/f114/application/deployment/install/upgrade_eba_proj_stat_ui_body.sql",
+      "finding": "The project_report_by_cat function calculates project counts and maximum counts directly from the base EBA_PROJ_STATUS table, with no ACL_STATUS_LEVEL or EBA_PROJ_USER_REF predicate. The separately defined EBA_PROJ_STATUS view applies project-level visibility rules. The category report can therefore aggregate projects that are hidden from the caller by the view's ACL policy. Other report functions in the same package use differing filters, so report visibility is not consistently centralized.",
+      "impact": "Dashboard/category aggregates may reveal the existence, volume or status distribution of projects that a user cannot open individually. Even when no project details are returned, these counts can disclose sensitive portfolio information.",
+      "recommendation": "Build report aggregates from the secured EBA_PROJ_STATUS view or a shared authorization-aware query API. Apply the same visibility predicate to every chart, count, export, search, API and drill-down function, and test that hidden projects do not affect unauthorized users' totals."
+    }
+  ],
+  "positive_observations": [
+    "Incident Tracking defines separate Administrator and Contributor APEX authorization schemes and checks the application user's access level.",
+    "Project Tracking has a project/user/role reference table with foreign keys to user, project and role records and a unique key on user_id, project_id and role_id.",
+    "Project Tracking's EBA_PROJ_STATUS view applies a project-specific membership check for ACL level 3 rather than relying exclusively on client-side navigation controls.",
+    "The reviewed incident login page is marked public as expected for a sign-in page; this alone is not treated as a vulnerability."
+  ],
+  "coverage_gaps": [
+    "The repository exports are not a complete runtime configuration. Effective APEX page authorization, region authorization, authorization scheme assignments, session-state protection, ORDS exposure and direct database grants require environment verification.",
+    "No definitive tenant model is specified for Incident Tracking. SRC-088 is conditional on multi-tenant deployment intent; CUSTOMER_ID alone does not prove that customer is a security tenant.",
+    "No Oracle DB/APEX/ORDS runtime, data, user identity, tenant membership or deployment configuration was queried.",
+    "Only the ten listed files were reviewed; this is not a complete audit of all APEX pages, views, processes, APIs, exports or background jobs."
+  ],
+  "summary": {
+    "files_reviewed": 10,
+    "source_implementations_reviewed": 10,
+    "findings": 4,
+    "severity_counts": {
+      "high": 1,
+      "medium": 3,
+      "low": 0
+    },
+    "execution_performed": false,
+    "sql_executed": false,
+    "plsql_executed": false,
+    "database_accessed": false,
+    "apex_accessed": false,
+    "ords_accessed": false,
+    "credentials_used": false,
+    "original_skill_files_modified": false,
+    "promotion_eligible": 0
+  },
+  "constraints": {
+    "scripts_executed": false,
+    "sql_executed": false,
+    "plsql_executed": false,
+    "database_accessed": false,
+    "apex_accessed": false,
+    "ords_accessed": false,
+    "external_services_accessed": false,
+    "credentials_used": false,
+    "original_skill_files_modified": false,
+    "original_skill_files_deleted": false,
+    "original_skill_files_moved": false,
+    "original_skill_files_renamed": false
+  }
+}

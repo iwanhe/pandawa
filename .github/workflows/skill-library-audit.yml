@@ -1,0 +1,33 @@
+name: Skill Library Audit
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - "scripts/audit_skill_library.py"
+      - "tests/**"
+      - ".github/workflows/skill-library-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "scripts/audit_skill_library.py"
+      - "tests/**"
+      - ".github/workflows/skill-library-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  structural-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run archive and registry regression tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Audit skill metadata, bounded archives and Python syntax
+        run: python scripts/audit_skill_library.py

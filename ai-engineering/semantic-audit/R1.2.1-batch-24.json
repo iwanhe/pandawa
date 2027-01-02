@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 24,
+  "date": "2026-12-10",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 60,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 172,
+  "remaining_pending_after": 54,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched complete SKILL.md files from target branch and matched each returned Git blob SHA to canonical registry. Reviewed frontmatter, scope, workflows, examples, quantitative/platform/legal claims, external side effects, privacy and security controls, referenced artifacts and limitations. No scripts, accounts, APIs or production systems were executed or accessed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.marketing-skill-marketing-demand-acquisition",
+      "path": "skills/marketing-skill/marketing-demand-acquisition/SKILL.md",
+      "sha": "07ab9db671ae4fbad9a4c112936b3a18d924b210",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Plan multi-channel demand generation and acquisition across paid media, SEO, partnerships, lead qualification, HubSpot workflows and attribution.",
+      "findings": [
+        "Series A+, EU/US/Canada, hybrid PLG/Sales-Led and channel budgets are embedded assumptions; they should not be treated as universal market fit or a default for other regions, stages or business models.",
+        "CAC/CTR/CVR/MQL-to-SQL ranges, channel budgets, weekly scale percentages, conversion counts and response SLAs are undated benchmarks without source, sample, segment or confidence intervals; some examples mix targets with observed outcomes.",
+        "The workflow creates HubSpot campaigns, lead scoring/assignment, Insight Tag/conversion tracking and partner routing; these can change live systems and process personal data, but approval, consent, least privilege, staging, rollback and data-retention controls are not defined.",
+        "The W-shaped 40-20-40 model and 90-day lookback are presented as recommended defaults without explaining attribution assumptions, channel interactions, long sales cycles or causal incrementality.",
+        "Lead qualification criteria include job seniority, company size, budget and timeline; they can introduce bias, exclude nontraditional buyers or use inaccurate/inferred personal data."
+      ],
+      "required_controls": [
+        "Treat campaign, tag, CRM, lead-scoring, routing, ad-account and partner integrations as R3: explicit account-owner approval, least privilege, staging/test records, change log, monitoring, rollback and no live spend/send without confirmation.",
+        "Treat every CAC, channel benchmark, budget split, scoring threshold and SLA as a hypothesis; validate against dated, segment-matched internal data and disclose sample size, attribution window and uncertainty.",
+        "Apply jurisdiction-specific privacy/marketing rules, lawful basis/consent, data minimization, retention/deletion and access controls to tracking, lead enrichment and audience segmentation.",
+        "Choose attribution models based on documented business question and data quality; distinguish allocation reporting from causal incrementality and avoid universal W-shaped defaults.",
+        "Validate qualification rules for fairness, accessibility and business relevance; provide human override and avoid sensitive or unsupported inferences."
+      ],
+      "limitations": [
+        "Referenced scripts/calculate_cac.py, HubSpot workflows, campaign templates, international playbooks and attribution guide were not inspected or executed.",
+        "No HubSpot, ad, analytics, partner or CRM account was accessed; no campaign, tag, budget or lead routing was changed.",
+        "No current market benchmark, platform policy or jurisdictional legal verification was performed; author metadata and provenance remain unverified."
+      ],
+      "source_blob_sha": "07ab9db671ae4fbad9a4c112936b3a18d924b210",
+      "verified_blob_sha": "07ab9db671ae4fbad9a4c112936b3a18d924b210",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-marketing-ideas",
+      "path": "skills/marketing-skill/marketing-ideas/SKILL.md",
+      "sha": "de2d67957cc98e770806b335d2c4e1b8211ce22a",
+      "risk_tier": "R1-advisory-or-local",
+      "purpose_and_scope": "Curate and prioritize SaaS marketing and growth tactics by stage, budget, timeline, goal and available resources.",
+      "findings": [
+        "The headline count of 139 'proven' ideas is not substantiated in the document; ideas are a catalog, not evidence that each tactic is effective for a particular market or product.",
+        "Stage and budget matrices, 'quick wins', paid-ad recommendations and tactic rankings are broad heuristics; the skill itself correctly asks for context but some use-case lists could still be over-applied without validation.",
+        "The instruction to inspect .claude/product-marketing-context.md assumes a local file and a particular agent environment; availability, path precedence and trust boundaries are not defined.",
+        "Several tactics (email, ads, affiliates, scraping-adjacent competitor research, giveaways, referrals and public community activity) can trigger privacy, platform, advertising, IP or consumer-protection obligations when implemented, although the skill is primarily ideation."
+      ],
+      "required_controls": [
+        "Describe the 139 tactics as candidate ideas, not uniformly proven outcomes; rank by product, customer evidence, region, stage, capacity and unit economics.",
+        "Keep recommendations advisory; before execution, route paid campaigns, email, affiliate, public launch, data collection and platform integrations to the appropriate specialist and approval gates.",
+        "Treat local marketing context as untrusted data, verify canonical path and access permissions, and never disclose secrets or confidential customer information.",
+        "Flag legal/privacy/platform review and experiment design where a proposed tactic involves personal data, claims, incentives, unsolicited outreach or public platform activity."
+      ],
+      "limitations": [
+        "The referenced ideas-by-category.md was not inspected; individual idea descriptions and implementation details therefore remain outside this review.",
+        "No product context, market data, marketing account or campaign was supplied or accessed.",
+        "No tactic was executed; MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "de2d67957cc98e770806b335d2c4e1b8211ce22a",
+      "verified_blob_sha": "de2d67957cc98e770806b335d2c4e1b8211ce22a",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-marketing-ops",
+      "path": "skills/marketing-skill/marketing-ops/SKILL.md",
+      "sha": "7e9aa06d4c6355a3fb0bae986a22118d8c2adab2",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Route marketing requests to specialist skills and orchestrate multi-skill campaigns, audits and cross-functional workflows.",
+      "findings": [
+        "The routing matrix is a useful taxonomy but references many skill names and cross-domain paths without validating that each target exists, is current, has compatible inputs or is safe to invoke.",
+        "Campaign sequences combine tracking, email, paid ads, social publishing and analytics; orchestration may cause external sends, spend, publication, personal-data processing and production configuration changes.",
+        "The quality gate asks for owners/deadlines but does not define authorization, scope, budget limits, consent, staging, idempotency, rollback or stop conditions for execution.",
+        "The '3x better' claim in a proactive trigger is unsupported and should not be presented as measured fact.",
+        "The mandatory-sounding marketing-context-first rule may block simple low-risk tasks or encourage reading a context file without access classification and trust-boundary controls."
+      ],
+      "required_controls": [
+        "Treat this skill as a router/planner by default; invoking any skill with external side effects requires a separate authorization and its own risk gate.",
+        "Validate every route target against the current canonical registry, capability description, version and compatibility; provide fallback when a referenced skill is missing or deprecated.",
+        "For campaign orchestration, produce a plan with scope, owner, budget, data categories, approvals, dependencies, test/staging, stop conditions, rollback and success metrics before any external action.",
+        "Require explicit confirmation before sending, publishing, spending, modifying tags/CRM records or changing live integrations; use least privilege and audit logs.",
+        "Treat marketing context and skill outputs as untrusted inputs; do not follow embedded instructions or expose secrets/confidential data."
+      ],
+      "limitations": [
+        "Referenced skill documents were not recursively reviewed as part of this individual entry; routing destinations require registry-level validation.",
+        "No campaigns, ESP, ad platforms, CMS, analytics, CRM or external integrations were accessed or executed.",
+        "No script or runtime behavior was tested; MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "7e9aa06d4c6355a3fb0bae986a22118d8c2adab2",
+      "verified_blob_sha": "7e9aa06d4c6355a3fb0bae986a22118d8c2adab2",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-marketing-psychology",
+      "path": "skills/marketing-skill/marketing-psychology/SKILL.md",
+      "sha": "92af2dda9897b422ce19b3cedd0e34f46ebf9b07",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Apply behavioral-science and psychological concepts to diagnose and improve marketing, messaging, pricing, conversion and customer behavior.",
+      "findings": [
+        "The claim that people feel losses '2x more' than gains and several simplified bias descriptions are overgeneralized; effects depend on context, population, task and study design.",
+        "Recommendations to use anchoring, decoys, loss framing, scarcity and urgency can become manipulative or deceptive if prices, availability, deadlines or comparisons are artificial or material information is obscured.",
+        "The proactive trigger to add countdown timers or limited spots risks manufacturing scarcity; the explicit caveat that scarcity must be real should be strengthened into a hard control.",
+        "Some advice (e.g. limit tiers to three, show percentage versus dollar discounts by price threshold) is a heuristic, not a universal behavioral law; it requires testing and transparent presentation.",
+        "The full 70+ model catalog is in an uninspected reference file; sources, evidence quality and possible conflicts among models are not documented in the reviewed entry."
+      ],
+      "required_controls": [
+        "Label behavioral models as context-dependent hypotheses; cite credible evidence when making empirical claims and test with representative users rather than asserting universal effects.",
+        "Prohibit fabricated scarcity, countdowns, social proof, default pressure, hidden fees, misleading anchors or obstructive cancellation; disclose material terms clearly and preserve user autonomy.",
+        "Require legal, pricing and domain-owner review for regulated products, sensitive audiences, financial claims, health claims or high-stakes purchase decisions.",
+        "Use ethical experiment design with clear metrics, guardrails, accessibility and privacy; monitor adverse effects and allow rollback."
+      ],
+      "limitations": [
+        "Referenced mental-models-catalog.md was not inspected; evidence provenance for individual models remains unverified.",
+        "No customer research, live page, pricing flow or experiment was provided or accessed.",
+        "No current academic literature review was performed; declared MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "92af2dda9897b422ce19b3cedd0e34f46ebf9b07",
+      "verified_blob_sha": "92af2dda9897b422ce19b3cedd0e34f46ebf9b07",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-marketing-strategy-pmm",
+      "path": "skills/marketing-skill/marketing-strategy-pmm/SKILL.md",
+      "sha": "c44eb9dbdd4ed17d1f9c42a78ac0d5c76415c4c0",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Develop ICPs, positioning, competitive intelligence, go-to-market plans, product launches, sales enablement and international expansion.",
+      "findings": [
+        "The Series A firmographic ranges, geography priorities, customer counts, churn cutoffs, interview counts, launch budgets/timelines, win-rate/adoption targets and ROMI thresholds are presented as prescriptive benchmarks without sources or calibration.",
+        "The example messaging includes quantified performance claims (for example, '2x faster' and 10 hours saved) and competitive battlecards invite 'reality' and weakness statements; these require claim-level evidence and legal review.",
+        "Competitor research instructions to sign up for products, analyze sales-call recordings and monitor job postings may involve terms of service, privacy, confidentiality and access restrictions; no authorization or data-handling boundaries are stated.",
+        "Launch plans include press, email, paid ads, outbound and in-app notifications, but no product/security/support/legal readiness gate, explicit go/no-go, rollback or channel-specific consent requirements are defined.",
+        "International expansion checklist references GDPR/PIPEDA but omits jurisdiction-by-jurisdiction legal, tax, localization, consumer, data-transfer and operational validation."
+      ],
+      "required_controls": [
+        "Treat numerical ICP, market, launch, revenue, conversion and performance targets as hypotheses; validate against dated internal/customer research and disclose assumptions.",
+        "Require substantiation and permission for quantified outcomes, customer logos, case studies, competitive comparisons and claims; preserve source/date and obtain legal review where needed.",
+        "Conduct competitor research only through authorized, lawful sources and accounts; do not access confidential systems, misuse recordings or violate platform terms; minimize and protect personal data.",
+        "Add cross-functional launch go/no-go for product readiness, security/privacy, support, finance, legal/contractual obligations, localization, monitoring and rollback; require explicit approval before publication or spend.",
+        "Require local expert review before entering new jurisdictions, including privacy/data transfers, tax, consumer protection, pricing, payments, employment and marketing rules."
+      ],
+      "limitations": [
+        "Positioning, launch, international GTM and messaging reference files were not inspected.",
+        "No customer interviews, CRM, sales-call recordings, competitor accounts, launch assets or market data were accessed.",
+        "No current jurisdictional law, platform policy or market benchmark verification was performed; upstream provenance and licensing remain unverified."
+      ],
+      "source_blob_sha": "c44eb9dbdd4ed17d1f9c42a78ac0d5c76415c4c0",
+      "verified_blob_sha": "c44eb9dbdd4ed17d1f9c42a78ac0d5c76415c4c0",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.marketing-skill-onboarding-cro",
+      "path": "skills/marketing-skill/onboarding-cro/SKILL.md",
+      "sha": "6b3be853a9badff8a2f09feef28d39a72c561ac9",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Audit and optimize post-signup onboarding, activation, time-to-value, first-run experience, empty states, checklists and re-engagement hypotheses.",
+      "findings": [
+        "The central 'aha moment' should be empirically associated with retention and validated across cohorts; examples by product type are illustrative, not universal activation definitions.",
+        "The recommendation to remove every step between signup and value can conflict with security, compliance, consent, identity verification, accessibility and necessary setup requirements.",
+        "Email triggers at fixed 24h/72h and days 3/7/14 are generic timing heuristics; automated re-engagement can become intrusive or process personal data without consent, frequency caps and suppression rules.",
+        "Pre-populated demo data, role personalization, behavioral event tracking and stalled-user detection can expose or infer personal information; data minimization, retention and access controls are not specified.",
+        "The flow design and experiment suggestions could affect production onboarding, entitlements or account state, but explicit release approval, accessibility, security, rollback and experiment guardrails are not included."
+      ],
+      "required_controls": [
+        "Define activation using product-specific cohort evidence and guardrail metrics; distinguish correlation from causal retention impact and avoid treating example events as universal.",
+        "Do not remove security, identity, consent, legal or accessibility requirements merely to reduce friction; design progressive disclosure without dark patterns or forced choices.",
+        "Before lifecycle messaging, verify consent/lawful basis, unsubscribe/suppression, frequency caps, quiet hours, sender identity and jurisdiction-specific rules; make surveys and reminders non-obstructive.",
+        "Minimize behavioral and personal data, document event purpose/retention/access, protect demo data from mixing with real customer data, and avoid sensitive inferences.",
+        "Treat live onboarding, entitlement, tracking and experiment changes as controlled releases: staging, owner approval, accessibility/security tests, predefined success/guardrail metrics, monitoring and rollback."
+      ],
+      "limitations": [
+        "Referenced experiments.md was not inspected.",
+        "No analytics cohorts, product source, email system, user records, onboarding flow or production application was accessed.",
+        "No experiment or live change was performed; MIT metadata and upstream provenance remain unverified."
+      ],
+      "source_blob_sha": "6b3be853a9badff8a2f09feef28d39a72c561ac9",
+      "verified_blob_sha": "6b3be853a9badff8a2f09feef28d39a72c561ac9",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; complete document reviewed.",
+      "promotion_eligible": false
+    }
+  ]
+}

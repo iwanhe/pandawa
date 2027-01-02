@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 17,
+  "date": "2026-12-09",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 102,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 130,
+  "remaining_pending_after": 96,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Read each complete SKILL.md from the target branch; verify fetched blob SHA against canonical registry; assess purpose, workflows, commands, scripts/references, data flows, external integrations, operational side effects, and safety controls.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.engineering-monorepo-navigator",
+      "path": "skills/engineering/monorepo-navigator/SKILL.md",
+      "source_blob_sha": "d8f1b96fefc6e71d3d54cff987c0f978bad39a49",
+      "verified_blob_sha": "d8f1b96fefc6e71d3d54cff987c0f978bad39a49",
+      "semantic_status": "initial-content-reviewed",
+      "domain": "engineering",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Monorepo navigation and architecture guidance for Turborepo, Nx, pnpm workspaces and Lerna; includes impact analysis, selective builds/tests, caching, migration and npm publishing workflows.",
+      "findings": [
+        "Guidance combines read-only architecture advice with consequential Git history rewriting (git filter-repo), package publishing and remote-cache configuration; classify operational commands as R3 and require isolated branch/worktree, explicit target and approval.",
+        "Remote cache credentials (TURBO_TOKEN/TURBO_TEAM) must be secret-managed; cache contents may contain proprietary build artifacts or environment-derived data. Enforce tenant/project isolation and avoid secrets in cache keys or logs.",
+        "Recommendation that remote cache is 'not optional' is opinionated rather than universal; choose based on measured CI bottlenecks, threat model and cost.",
+        "Selective-build base refs must be fetched and pinned correctly in CI; verify affected graph and include lockfiles, root config and shared tooling in dependency inputs."
+      ],
+      "required_controls": [
+        "No automatic git history rewrite or npm publish; require explicit approval and clean backup/branch.",
+        "Use least-privilege, scoped remote-cache tokens; redact secrets and isolate cache namespaces.",
+        "Validate affected-package graph and cache inputs in CI; preserve full-build fallback."
+      ],
+      "evidence_method": "Complete SKILL.md fetched from target branch and exact Git blob SHA matched the canonical registry. Reviewed frontmatter, complete body, workflows, commands, scripts/references, external-service and data-handling indicators.",
+      "limitations": [
+        "Referenced scripts, hooks, dependencies and external integrations were not independently inspected or executed.",
+        "No runtime, integration, load, security or production tests were performed.",
+        "Upstream provenance and license compliance remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-observability-designer",
+      "path": "skills/engineering/observability-designer/SKILL.md",
+      "source_blob_sha": "76b3753d30a08b7b2e27155b84203096cf2b3805",
+      "verified_blob_sha": "76b3753d30a08b7b2e27155b84203096cf2b3805",
+      "semantic_status": "initial-content-reviewed",
+      "domain": "engineering",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Design observability strategies covering SLI/SLO/SLA, metrics, logs, traces, dashboards, alerting, runbooks and cost controls; references three Python generators.",
+      "findings": [
+        "Contains prescriptive heuristics (80/20 dashboard split, 7±2 panels, sub-second rendering, fixed time windows) that are not universal standards; treat as design prompts and validate with users and workload evidence.",
+        "SLO/SLA and error-budget targets have customer, contractual and operational consequences; distinguish internal objectives from contractual SLA commitments and require service-owner/legal review before promises.",
+        "Generated dashboards and alert rules can create operational noise or page outages; validate against historical data, test routing/suppression, and use staged rollout.",
+        "Logs, traces, baggage and business metrics may expose PII, tokens, customer identifiers or sensitive business data; define minimization, redaction, access, retention and regional controls.",
+        "Three referenced Python scripts were not inspected or executed; generated Grafana JSON and alert configs remain untrusted until schema and semantic validation."
+      ],
+      "required_controls": [
+        "Expert/service-owner approval for SLO/SLA targets and paging policies.",
+        "PII/secret minimization, redaction, RBAC and retention limits across telemetry.",
+        "Validate generated configs in staging and test alert behavior before production."
+      ],
+      "evidence_method": "Complete SKILL.md fetched from target branch and exact Git blob SHA matched the canonical registry. Reviewed frontmatter, complete body, workflows, commands, scripts/references, external-service and data-handling indicators.",
+      "limitations": [
+        "Referenced scripts, hooks, dependencies and external integrations were not independently inspected or executed.",
+        "No runtime, integration, load, security or production tests were performed.",
+        "Upstream provenance and license compliance remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-performance-profiler",
+      "path": "skills/engineering/performance-profiler/SKILL.md",
+      "source_blob_sha": "47970c17d6a88618d50150c68f69f685577957e1",
+      "verified_blob_sha": "47970c17d6a88618d50150c68f69f685577957e1",
+      "semantic_status": "initial-content-reviewed",
+      "domain": "engineering",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Profile Node.js, Python and Go CPU/memory/I/O, bundles, database queries and load behavior; includes a Python project analyzer and profiling/load-test recipes.",
+      "findings": [
+        "Profilers, heap snapshots, flamegraphs and logs may capture credentials, request payloads, PII or proprietary data; sanitize artifacts and restrict storage/access.",
+        "Load tests (k6/Artillery) can overload shared systems, incur cloud spend or trigger rate limits; default to isolated staging with explicit target, bounded VUs/duration and stop conditions.",
+        "EXPLAIN ANALYZE can execute the query and may impose real load; do not run against production without DBA approval and workload safeguards.",
+        "Example before/after numbers are illustrative, not evidence or expected outcomes; require reproducible baseline, same workload/environment and confidence-aware comparisons.",
+        "Referenced profiler script and recipes were not inspected or executed; tool-specific flags and instrumentation behavior need verification."
+      ],
+      "required_controls": [
+        "No production load tests or invasive profiling without explicit approval; default to staging.",
+        "Bound concurrency, duration, request rate and spend; provide abort thresholds.",
+        "Treat profiling artifacts as sensitive; redact and apply retention controls."
+      ],
+      "evidence_method": "Complete SKILL.md fetched from target branch and exact Git blob SHA matched the canonical registry. Reviewed frontmatter, complete body, workflows, commands, scripts/references, external-service and data-handling indicators.",
+      "limitations": [
+        "Referenced scripts, hooks, dependencies and external integrations were not independently inspected or executed.",
+        "No runtime, integration, load, security or production tests were performed.",
+        "Upstream provenance and license compliance remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-pr-review-expert",
+      "path": "skills/engineering/pr-review-expert/SKILL.md",
+      "source_blob_sha": "deb39fd005b187795ae99053c6539d6487ef8c95",
+      "verified_blob_sha": "deb39fd005b187795ae99053c6539d6487ef8c95",
+      "semantic_status": "initial-content-reviewed",
+      "domain": "engineering",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Structured GitHub/GitLab pull-request review including context retrieval, blast-radius, security patterns, tests, breaking changes, performance, ticket links and reviewer report.",
+      "findings": [
+        "Shell examples pipe PR/MR content into grep/jq and write diffs under /tmp; treat repository content as untrusted, quote variables, avoid shell evaluation and use isolated temporary directories with restrictive permissions.",
+        "Several grep-based security checks are heuristic and incomplete; they can miss semantic vulnerabilities and produce false positives. Never present a clean grep result as proof of security.",
+        "Ticket-link verification uses placeholder endpoints and credentials (JIRA_API_TOKEN/LINEAR_API_KEY); do not request, print or persist tokens, and use scoped read-only credentials or approved connectors.",
+        "Coverage rules (e.g. >5% drop blocks, 100% for auth/payments) are blanket thresholds and need project-specific policy; line counts are not a substitute for coverage quality.",
+        "PR review workflow includes reproduction and CI inspection; do not execute untrusted PR code with privileged credentials or write access. Separate static review from sandboxed execution."
+      ],
+      "required_controls": [
+        "Review untrusted diffs as data; no eval/source/execute of PR content.",
+        "Use read-only least-privilege credentials and redact all tokens/PII.",
+        "Sandbox test execution with no production secrets and no privileged write permissions.",
+        "Report tool coverage and confidence; require human reviewer for merge/security decisions."
+      ],
+      "evidence_method": "Complete SKILL.md fetched from target branch and exact Git blob SHA matched the canonical registry. Reviewed frontmatter, complete body, workflows, commands, scripts/references, external-service and data-handling indicators.",
+      "limitations": [
+        "Referenced scripts, hooks, dependencies and external integrations were not independently inspected or executed.",
+        "No runtime, integration, load, security or production tests were performed.",
+        "Upstream provenance and license compliance remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-prompt-governance",
+      "path": "skills/engineering/prompt-governance/SKILL.md",
+      "source_blob_sha": "c517fe62d6e43c8f1079dbcdc008e366c4fa0a03",
+      "verified_blob_sha": "c517fe62d6e43c8f1079dbcdc008e366c4fa0a03",
+      "semantic_status": "initial-content-reviewed",
+      "domain": "engineering",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Production prompt lifecycle governance: prompt registry/versioning, golden datasets, evaluation, A/B tests, promotion, monitoring and rollback.",
+      "findings": [
+        "Contains fixed eval dataset sizes and thresholds (20/100 examples, 95%, 0.85, 80%, p<0.05, one week/1,000 requests) that are not universally defensible; calibrate per task, risk, sample size and evaluator reliability.",
+        "LLM-as-judge and semantic similarity can be biased or gamed; combine deterministic checks, calibrated human review and blinded pairwise evaluations for consequential use cases.",
+        "A/B assignment example recommends user_id hashing; use a stable, keyed or cryptographic deterministic assignment with privacy-safe pseudonymous identifiers, not process-randomized built-in hash().",
+        "Logging user_id, prompts and outputs for experiment analysis can expose personal or confidential data; minimize, pseudonymize, redact and set retention/access policies.",
+        "Promotion and one-command rollback imply production state changes; require staged approval, immutable version artifacts, audit trail, compatibility checks and rollback verification. Rollback of prompt state does not undo downstream effects."
+      ],
+      "required_controls": [
+        "No production prompt promotion/rollback or user-facing experiment launch without approval.",
+        "Use reproducible deterministic cohort assignment and pre-registered metrics/sample-size plan.",
+        "Redact/pseudonymize telemetry; enforce retention and access boundaries.",
+        "Evaluate prompt-injection, data leakage and model/provider drift as part of eval coverage."
+      ],
+      "evidence_method": "Complete SKILL.md fetched from target branch and exact Git blob SHA matched the canonical registry. Reviewed frontmatter, complete body, workflows, commands, scripts/references, external-service and data-handling indicators.",
+      "limitations": [
+        "Referenced scripts, hooks, dependencies and external integrations were not independently inspected or executed.",
+        "No runtime, integration, load, security or production tests were performed.",
+        "Upstream provenance and license compliance remain pending."
+      ],
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.engineering-rag-architect",
+      "path": "skills/engineering/rag-architect/SKILL.md",
+      "source_blob_sha": "b097fd774dd9dbd84261a58fabee643ee4e9fb3e",
+      "verified_blob_sha": "b097fd774dd9dbd84261a58fabee643ee4e9fb3e",
+      "semantic_status": "initial-content-reviewed",
+      "domain": "engineering",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "End-to-end RAG architecture guidance for document processing/chunking, embeddings, vector databases, retrieval/reranking, evaluation, caching, production patterns and guardrails.",
+      "findings": [
+        "Contains stale or unverifiable model throughput, model availability, pricing and vector-store scale claims; validate against current vendor/model documentation and representative benchmarks before architecture decisions.",
+        "Security guidance is too generic: enforce document-level authorization before retrieval and again before generation, tenant isolation, deletion/ACL propagation, and protection against cross-tenant semantic-cache leakage.",
+        "Retrieved documents are untrusted input and can contain prompt injection or instructions; isolate retrieved content as data, constrain tool use, and test indirect prompt injection and poisoned corpus cases.",
+        "Embedding and reranking pipelines can transmit sensitive documents to external providers; classify data, obtain approvals, use approved regions/providers, and redact/minimize where feasible.",
+        "Fixed faithfulness/relevance thresholds are not portable across corpora/tasks; define ground-truth datasets, human adjudication and risk-tiered release gates.",
+        "Vector indexes and caches require freshness, provenance, deletion propagation and backup/restore semantics; stale ACLs or deleted content can cause data exposure."
+      ],
+      "required_controls": [
+        "Enforce ACL/tenant filters in retrieval path and re-check authorization before answer generation.",
+        "Treat retrieved content as untrusted; defend against indirect prompt injection and poisoned sources.",
+        "Approve external embedding/LLM data flows; apply encryption, residency, retention and deletion controls.",
+        "Benchmark candidate models/providers and calibrate eval thresholds on representative data.",
+        "No production ingestion, index deletion or external provider configuration without approval."
+      ],
+      "evidence_method": "Complete SKILL.md fetched from target branch and exact Git blob SHA matched the canonical registry. Reviewed frontmatter, complete body, workflows, commands, scripts/references, external-service and data-handling indicators.",
+      "limitations": [
+        "Referenced scripts, hooks, dependencies and external integrations were not independently inspected or executed.",
+        "No runtime, integration, load, security or production tests were performed.",
+        "Upstream provenance and license compliance remain pending."
+      ],
+      "promotion_eligible": false
+    }
+  ]
+}

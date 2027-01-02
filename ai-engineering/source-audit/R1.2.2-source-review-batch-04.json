@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.2",
+  "artifact": "source-review-batch-04",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "reviewed_at": "2026-12-10",
+  "method": "Focused static inspection of complete source files fetched from the audit branch. Git blob SHAs matched the branch tree inventory. No scripts, package managers, databases, cloud services, or external APIs were executed or accessed.",
+  "files": [
+    {
+      "path": "skills/engineering/env-secrets-manager/scripts/env_auditor.py",
+      "blob_sha": "c544d394791cdbe6e9a71d340506a755e85516fd",
+      "lines": 146,
+      "review": "complete"
+    },
+    {
+      "path": "skills/engineering-team/senior-devops/scripts/deployment_manager.py",
+      "blob_sha": "5cb7f2b96ec3e880c52e7d026faeffedd6120af3",
+      "lines": 115,
+      "review": "complete"
+    },
+    {
+      "path": "skills/engineering/sql-database-assistant/scripts/schema_explorer.py",
+      "blob_sha": "2bf36de331af70a5929d4bc87698aeee2d0314e8",
+      "lines": 316,
+      "review": "complete"
+    },
+    {
+      "path": "skills/engineering/dependency-auditor/scripts/dep_scanner.py",
+      "blob_sha": "8a5998a267505f7aa9659f81eb8b9eee5afd360c",
+      "lines": 700,
+      "review": "complete"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-022",
+      "severity": "high",
+      "file": "skills/engineering/env-secrets-manager/scripts/env_auditor.py",
+      "area": "secret disclosure in reports",
+      "detail": "Each matching line is copied into the finding snippet (up to 180 characters) and printed in both text and JSON reports. A real credential can therefore be reproduced in terminal output, CI logs, saved reports, or downstream LLM context.",
+      "recommendation": "Never emit raw matched lines by default. Redact the matched span (prefer full-line redaction for unknown formats), include rule/path/line metadata only, and add fixtures proving no credential bytes appear in text or JSON output."
+    },
+    {
+      "id": "SRC-023",
+      "severity": "medium",
+      "file": "skills/engineering/env-secrets-manager/scripts/env_auditor.py",
+      "area": "filesystem boundary",
+      "detail": "os.walk does not follow symlinked directories by default, but p.is_file() accepts symlinked files. Such a file can resolve outside the selected root and still be read; the report records a path relative to the root, obscuring the actual target.",
+      "recommendation": "Skip symlinks by default or resolve and enforce containment beneath the canonical root before opening; consider race-resistant open semantics and explicit scan-boundary tests."
+    },
+    {
+      "id": "SRC-024",
+      "severity": "high",
+      "file": "skills/engineering/sql-database-assistant/scripts/schema_explorer.py",
+      "area": "generated SQL injection",
+      "detail": "User-supplied --tables values are interpolated directly into SQL string literals for table_filter and directly into the SQLite {table_name} identifier placeholder. Quotes or SQL syntax in a table name can change generated SQL if an operator copies and executes it.",
+      "recommendation": "Validate table identifiers against a strict dialect-aware identifier grammar and quote identifiers using dialect-specific rules; escape/bind values where possible. Treat generated SQL as untrusted until reviewed and add adversarial input tests for all dialects."
+    },
+    {
+      "id": "SRC-025",
+      "severity": "medium",
+      "file": "skills/engineering/dependency-auditor/scripts/dep_scanner.py",
+      "area": "vulnerability intelligence freshness and completeness",
+      "detail": "The scanner relies on a small hard-coded set of package/CVE entries with no feed refresh or database timestamp. It can report a clean scan while omitting newer advisories and most packages; the report does not prominently state that its database is illustrative/incomplete.",
+      "recommendation": "Use maintained OSV/GHSA/vendor advisory sources or a pinned local database with freshness metadata; report data coverage and last-updated time, and label results inconclusive when feed coverage is incomplete."
+    },
+    {
+      "id": "SRC-026",
+      "severity": "medium",
+      "file": "skills/engineering/dependency-auditor/scripts/dep_scanner.py",
+      "area": "version range evaluation",
+      "detail": "The custom version comparator treats non-numeric/prerelease/build versions as comparison failures that return equality, and supports only a narrow subset of range syntax. This can silently miss or misclassify affected versions across npm, PyPI, Go, Cargo and Ruby ecosystems.",
+      "recommendation": "Use ecosystem-native version/range libraries and advisory affected-range semantics; unknown or unparseable versions must produce an explicit indeterminate result rather than a clean result."
+    },
+    {
+      "id": "SRC-027",
+      "severity": "medium",
+      "file": "skills/engineering/dependency-auditor/scripts/dep_scanner.py",
+      "area": "npm scoped package identity",
+      "detail": "package-lock parsing derives package name from the final path segment. For node_modules/@scope/package this records only package, losing the scope; vulnerability matching and dependency identity can consequently be wrong.",
+      "recommendation": "Parse lockfile package paths according to npm lockfile schema, preserve scoped package names and validate against package.json/lockfile fixtures for v1-v3."
+    },
+    {
+      "id": "SRC-028",
+      "severity": "medium",
+      "file": "skills/engineering/dependency-auditor/scripts/dep_scanner.py",
+      "area": "manifest parsing and scan coverage",
+      "detail": "Several ecosystem parsers use regular expressions or partial formats instead of authoritative parsers; requirements constraints, pyproject dependency forms, lockfile variants and Go/Cargo/Ruby syntax can be skipped or misread. The CLI advertises --quick-scan but the flag is not passed into scan_project or used to change behavior.",
+      "recommendation": "Use ecosystem-native parsers, expose per-file parse warnings and coverage counts in the report, fail or mark results partial when manifests are unsupported, and either implement --quick-scan or remove the option."
+    },
+    {
+      "id": "SRC-029",
+      "severity": "low",
+      "file": "skills/engineering-team/senior-devops/scripts/deployment_manager.py",
+      "area": "capability labeling and result integrity",
+      "detail": "The class is named DeploymentManager and prints a successful completion status, but analyze() is a placeholder that always returns an empty findings list; it performs no deployment analysis. The --output option writes only when --json is set.",
+      "recommendation": "Rename and label as a scaffold until real analysis exists; return an explicit not_implemented status and make output behavior consistent or reject --output without JSON."
+    }
+  ],
+  "limitations": [
+    "Static source inspection only; no runtime tests or dynamic security tests were run.",
+    "Generated SQL was not executed and no database connection was made.",
+    "No repository secrets were read, no external vulnerability feed was queried, and no dependency was installed.",
+    "These four files are a focused sample, not full source-candidate coverage."
+  ]
+}

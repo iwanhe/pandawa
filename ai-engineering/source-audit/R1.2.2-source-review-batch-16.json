@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "review": {
+    "audit": "R1.2.2",
+    "batch": 16,
+    "reviewed_at": "2026-12-12",
+    "scope": "Enterprise integration and Oracle E-Business Suite security review: AP supplier bank-account APIs, payment void/reversal, single-invoice payment documentation, Fixed Assets retirement API, EBS application/MOAC context initialization, FNDLOAD credential and upload guidance.",
+    "method": "Static review of 10 complete files at branch HEAD 511b6fb3b29956f5055ba7f9b7241457fc12ed1b. Exact Git blob SHAs recorded. No SQL, PL/SQL, FNDLOAD, EBS API, database, concurrent request, payment, bank-account operation or external service was executed."
+  },
+  "files": [
+    {
+      "path": "ap/API Bank/oracle-bank-docs.md",
+      "blob_sha": "28e6ae62fbfe9bf5432804cd24676edb13113d76",
+      "description": "AP bank account API and query documentation",
+      "reviewed": "complete"
+    },
+    {
+      "path": "ap/API Bank/Create Bank Account.sql",
+      "blob_sha": "268e3640eaffc3a8f1baae49485cb4d4e1f0a008",
+      "description": "IBY create external bank account API example",
+      "reviewed": "complete"
+    },
+    {
+      "path": "ap/API Bank/Assign Bank Account to Supplier Site.sql",
+      "blob_sha": "2a7549cec08af3c5c27c9c11f0d16bd30a4d7152",
+      "description": "IBY supplier-site bank account assignment API example",
+      "reviewed": "complete"
+    },
+    {
+      "path": "ap/API Single Payment/ap_single_pay_documentation.md",
+      "blob_sha": "35e45e52819683de7a81e15431745c40314e1a7a",
+      "description": "Custom single-invoice payment package documentation",
+      "reviewed": "complete"
+    },
+    {
+      "path": "ap/API Void Payment/reverse_check.sql",
+      "blob_sha": "1fa45e652eb755c41e5912e96cd49aaf6f9237fe",
+      "description": "AP payment reversal/void PL/SQL script",
+      "reviewed": "complete"
+    },
+    {
+      "path": "fa/API Retirement/API Retirement.sql",
+      "blob_sha": "22bbcd26cc9f323142c624579acffcfc04dba678",
+      "description": "Fixed Assets retirement API batch script",
+      "reviewed": "complete"
+    },
+    {
+      "path": "fa/API Retirement/API Calculate Gain Loss.sql",
+      "blob_sha": "544aa2817e02cc2068b00f5f37be4b175516f6f7",
+      "description": "Fixed Assets gain/loss concurrent request submission",
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/01-plsql/examples/benar/PLS-903_konteks_ebs.sql",
+      "blob_sha": "005faf50da8c9b481829eb3c177c23040c553107",
+      "description": "EBS apps_initialize and MOAC context helper example",
+      "reviewed": "complete"
+    },
+    {
+      "path": "standardization/high-code-dev/01-plsql/examples/salah/PLS-901_dml_langsung_tabel_ebs.sql",
+      "blob_sha": "b05537e5b91084ff0a7227febc02970bdff6a71d",
+      "description": "Intentionally bad direct-DML and hardcoded-credential example",
+      "reviewed": "complete"
+    },
+    {
+      "path": "ci-cd-oracle-apex-ebs/fndload_oracle_ebs.md",
+      "blob_sha": "59cd9efcd03a47fe77b0e4347328d8adcd421b42",
+      "description": "FNDLOAD/WFLOAD command and upload guidance",
+      "reviewed": "complete"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-095",
+      "severity": "high",
+      "area": "ebs-ap-void-script-bypasses-standard-api-with-direct-dml",
+      "file": "ap/API Void Payment/reverse_check.sql",
+      "finding": "The script invokes AP_VOID_PKG.Ap_Reverse_Check, then directly updates AP_CHECKS_ALL.STATUS_LOOKUP_CODE and VOID_DATE to force the payment status to VOIDED. It commits unconditionally after the API/status branch, including when the API return status is not S. Direct DML against EBS base transaction tables bypasses the supported application API validation and transaction semantics; the unconditional commit can also commit unrelated work in the session.",
+      "impact": "A payment reversal may leave AP payment/check/history/accounting state inconsistent, or the session may commit work despite an unsuccessful reversal. Actual business impact depends on the EBS release, API behavior and data state; the direct base-table update is visible in the script.",
+      "recommendation": "Remove the direct AP_CHECKS_ALL update and use the supported EBS public API as the sole transaction authority. Require exact FND_API.G_RET_STS_SUCCESS before reporting success. On failure, preserve diagnostics and roll back only the work owned by this unit of work; do not issue unconditional COMMIT. Validate against the applicable EBS 12.2 API documentation and a disposable clone."
+    },
+    {
+      "id": "SRC-096",
+      "severity": "high",
+      "area": "ebs-fa-retirement-return-status-and-error-handling",
+      "file": "fa/API Retirement/API Retirement.sql",
+      "finding": "The retirement loop treats x_return_status equal to FND_API.G_FALSE as the error condition, rather than requiring FND_API.G_RET_STS_SUCCESS. EBS API return statuses conventionally distinguish success, error and unexpected error; comparing to the boolean false constant does not reliably reject the error statuses. The nested per-row WHEN OTHERS handler then swallows exceptions, while the outer LE_API_ERROR handler is not reached for exceptions handled by the inner block. The API is also called with p_commit = G_TRUE and the staging status is committed separately.",
+      "impact": "A non-success retirement response may flow through the normal post-call path, produce misleading status/logging, or leave staging and transaction state difficult to reconcile. A per-row failure can be hidden while the batch continues. The exact side effects require runtime validation; none was performed.",
+      "recommendation": "Accept only FND_API.G_RET_STS_SUCCESS as success; handle G_RET_STS_ERROR and G_RET_STS_UNEXP_ERROR explicitly. Do not swallow per-row exceptions: persist structured error details and mark the row failed without claiming retirement success. Define one transaction owner and avoid combining API-internal commit with an independent staging commit unless the supported API contract requires it. Add idempotency/retry controls and reconciliation by asset/book/retirement ID."
+    },
+    {
+      "id": "SRC-097",
+      "severity": "medium",
+      "area": "ebs-iby-assignment-unconditional-commit-and-swallowed-exception",
+      "file": "ap/API Bank/Assign Bank Account to Supplier Site.sql",
+      "finding": "The example calls IBY_DISBURSEMENT_SETUP_PUB.SET_PAYEE_INSTR_ASSIGNMENT with p_commit = FND_API.G_TRUE and then issues COMMIT regardless of x_return_status. Its WHEN OTHERS handler only prints a generic message and suppresses SQLERRM and API message-stack details. The documentation version repeats the same transaction pattern.",
+      "impact": "Callers cannot reliably distinguish success from failure, and the extra commit can commit unrelated session work. A failed assignment may be operationally misreported or difficult to reconcile.",
+      "recommendation": "Use one clearly documented transaction owner; normally request p_commit = FND_API.G_FALSE when the caller controls the transaction, then commit only after exact success and any postconditions. On failure, collect FND_MSG_PUB messages and SQLCODE/SQLERRM into protected logs, return failure to the caller, and roll back only the unit of work."
+    },
+    {
+      "id": "SRC-098",
+      "severity": "medium",
+      "area": "ebs-context-helper-trusts-configured-identity",
+      "file": "standardization/high-code-dev/01-plsql/examples/benar/PLS-903_konteks_ebs.sql",
+      "finding": "The reusable definer-rights procedure accepts p_source_system and p_org_id, looks up user_id/resp_id/resp_appl_id in a configuration table, and calls FND_GLOBAL.APPS_INITIALIZE and MO_GLOBAL.set_policy_context. The sample does not demonstrate caller authorization, source-system allowlisting, active-user/responsibility checks or protection of the configuration table.",
+      "impact": "If this helper is granted to an untrusted schema, exposed through an API, or its configuration table is writable by an untrusted principal, a caller may select a more privileged configured EBS identity and execute subsequent work under that application context. No grant or runtime exposure was verified; the risk is conditional.",
+      "recommendation": "Restrict EXECUTE and table access to a dedicated trusted integration schema. Map each authenticated service identity to a fixed least-privilege EBS user/responsibility/org tuple; do not accept arbitrary source-system/org pairs without authorization. Validate enabled dates and responsibility/application/org compatibility, audit every context switch, and reset context at the end of pooled-session work."
+    },
+    {
+      "id": "SRC-099",
+      "severity": "medium",
+      "area": "fndload-credential-process-argument-and-force-upload-guidance",
+      "file": "ci-cd-oracle-apex-ebs/fndload_oracle_ebs.md",
+      "finding": "The documented FNDLOAD command expands the APPS password into the command-line argument `apps/$APPS_PWD@$TWO_TASK`. The guide also presents forced upload (`0 Y`), REPLACE and CUSTOM_MODE=FORCE as operational tips without a mandatory target-environment check, diff/backup, object allowlist or approval step.",
+      "impact": "Depending on host process visibility, shell tracing, scheduler logging and CI runner configuration, the expanded password may be exposed in process arguments or logs. Forced uploads can overwrite EBS configuration objects and introduce unintended environment changes if the wrong target or artifact is selected.",
+      "recommendation": "Use an approved Oracle credential wallet/secure external authentication mechanism where supported; otherwise use a protected non-echoed credential channel and ensure process/log exposure is controlled. Treat FNDLOAD UPLOAD as a change operation: verify target DB/service and EBS context, inspect the LDT diff, restrict object types, capture a pre-change export/backup, require approval, and record post-deployment verification. Do not recommend force/replace as an unconditional default."
+    },
+    {
+      "id": "SRC-100",
+      "severity": "medium",
+      "area": "ebs-bank-api-example-contains-sensitive-looking-account-data",
+      "file": "ap/API Bank/Create Bank Account.sql",
+      "finding": "The committed example contains a full bank-account-number-like literal and a named bank-account owner in the source, while the companion bank-account query documentation selects and displays the full bank_account_num. The repository does not establish whether these are synthetic fixtures or real supplier financial data.",
+      "impact": "If the values are real, source-control readers, forks, CI logs and historical commits may expose supplier bank details and personal information. Even synthetic values normalize unsafe handling of payment data in code examples.",
+      "recommendation": "Replace the literals with unmistakable non-sensitive placeholders and synthetic fixtures. Mask bank account numbers in diagnostic/query output by default; restrict unmasked access to approved finance roles and protected channels. If any value is real, treat it as exposed and follow the organization's bank-data incident/rotation process."
+    },
+    {
+      "id": "SRC-101",
+      "severity": "medium",
+      "area": "ebs-negative-example-contains-credential-like-literal",
+      "file": "standardization/high-code-dev/01-plsql/examples/salah/PLS-901_dml_langsung_tabel_ebs.sql",
+      "finding": "The intentionally bad training fixture demonstrates a hardcoded integration username and password-like literal. Although the file is explicitly labeled as a violating example, the value is realistic-looking rather than a clearly fake placeholder.",
+      "impact": "If the literal is or was a valid credential, it is exposed to repository readers and retained in Git history. Its presence in a negative example does not make it safe to publish.",
+      "recommendation": "Replace it with a non-credential placeholder such as `REPLACE_WITH_SECRET_FROM_VAULT`; never put a usable secret in anti-pattern examples. If it was ever valid, rotate/revoke it and review repository history and access logs."
+    }
+  ],
+  "positive_observations": [
+    "The AP single-invoice payment documentation describes use of standard AP/IBY APIs, invoice locking, payment eligibility checks, bank-account validation, batch-selection checks, payment history and error status outputs. The package body was not part of this batch, so the implementation claims were not independently verified.",
+    "The Fixed Assets example uses the public FA_RETIREMENT_PUB.DO_RETIREMENT API rather than direct DML against FA base tables.",
+    "The EBS context helper example sources user/responsibility/org identity from a configuration table rather than embedding numeric identity values in the procedure body; its access-control design remains incomplete in the sample.",
+    "The FNDLOAD guide uses environment variables rather than writing the APPS password directly into the documented command template, but shell expansion still places the value in the launched process argument."
+  ],
+  "coverage_gaps": [
+    "No EBS 12.2 instance, database, AP/IBY/FA API package specification/body, grants, responsibility assignments, concurrent manager, payment gateway or bank interface was queried.",
+    "The custom single-payment package body was not included; this review is limited to its documentation and does not certify its authorization, transaction or payment execution behavior.",
+    "No real-world validity was established for the bank-account-like or credential-like literals. They are recorded as potential exposure pending owner verification.",
+    "The EBS context helper finding depends on grants, configuration-table security and whether the procedure is callable by an untrusted integration principal.",
+    "The FNDLOAD credential exposure depends on operating-system process visibility, shell tracing, runner logging and credential-handling controls."
+  ],
+  "summary": {
+    "files_reviewed": 10,
+    "findings": 7,
+    "severity_counts": {
+      "high": 2,
+      "medium": 5,
+      "low": 0
+    },
+    "scripts_executed": false,
+    "sql_executed": false,
+    "plsql_executed": false,
+    "ebs_accessed": false,
+    "database_accessed": false,
+    "payments_created_or_voided": false,
+    "bank_accounts_created_or_modified": false,
+    "concurrent_requests_submitted": false,
+    "credentials_used": false,
+    "original_repository_files_modified": false,
+    "promotion_eligible": 0
+  },
+  "constraints": {
+    "scripts_executed": false,
+    "sql_executed": false,
+    "plsql_executed": false,
+    "ebs_accessed": false,
+    "database_accessed": false,
+    "external_services_accessed": false,
+    "payments_created_or_voided": false,
+    "bank_accounts_created_or_modified": false,
+    "concurrent_requests_submitted": false,
+    "credentials_used": false,
+    "original_skill_files_modified": false,
+    "original_skill_files_deleted": false,
+    "original_skill_files_moved": false,
+    "original_skill_files_renamed": false
+  }
+}

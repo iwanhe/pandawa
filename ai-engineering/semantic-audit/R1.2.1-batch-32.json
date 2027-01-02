@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 32,
+  "date": "2026-12-10",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 12,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 220,
+  "remaining_pending_after": 6,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched complete SKILL.md documents from target branch and verified Git blob SHA against canonical registry. Reviewed regulatory and standards claims, scope, workflows, scripts, risk scoring, privacy, safety and side effects; no scripts or integrations were executed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.ra-qm-team-fda-consultant-specialist",
+      "path": "skills/ra-qm-team/fda-consultant-specialist/SKILL.md",
+      "sha": "6fc4f6c4effb143da4fee63e2091a0243d263430",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Provide medical-device regulatory guidance for FDA pathways, 510(k)/PMA/De Novo submissions, QSR, HIPAA applicability and device cybersecurity.",
+      "findings": [
+        "The pathway decision tree and fixed FDA review timelines/fees are oversimplified and time-sensitive; fees change annually and review goals vary by submission type and statutory program.",
+        "The QSR references to 21 CFR Part 820 clauses and workflow are stale following FDA's QMSR final rule effective February 2, 2026, which incorporates ISO 13485:2016 by reference and changes regulatory framing.",
+        "HIPAA applicability is simplified; device manufacturers are not automatically covered entities/business associates, and PHI handling requires role/relationship-specific analysis.",
+        "The blanket TLS 1.2+, MFA recommendation and cybersecurity tier classification do not capture current FDA premarket/postmarket guidance, statutory cyber-device obligations or current standards.",
+        "Regulatory submission decisions, predicate selection, clinical evidence and cybersecurity plans are high-consequence determinations; skill lacks clear qualified-review boundary."
+      ],
+      "required_controls": [
+        "Verify current FDA guidance, regulations, eSTAR requirements, annual user fees and applicable review goals at time of use; cite authoritative sources and date assumptions.",
+        "Update QSR materials to current QMSR/21 CFR Part 820 requirements and transition guidance; do not use superseded clause mappings as current legal advice.",
+        "Assess HIPAA roles, covered-entity/business-associate status, data flows and contractual obligations before determining applicability.",
+        "Apply current FDA cybersecurity guidance and applicable statutory requirements; tailor threat model, SBOM, vulnerability disclosure and patch obligations to device risk and lifecycle.",
+        "Require qualified regulatory, clinical, quality and cybersecurity review before submission, market-access or safety decisions; clearly label preliminary analysis."
+      ],
+      "limitations": [
+        "Referenced FDA submission, QMSR/QSR, HIPAA and cybersecurity guides/scripts were not inspected or executed.",
+        "No FDA database, submission, eSTAR account, PHI system or device technical file was accessed.",
+        "No regulatory pathway or compliance determination was made; current fees/guidance and provenance remain unverified."
+      ],
+      "source_blob_sha": "6fc4f6c4effb143da4fee63e2091a0243d263430",
+      "verified_blob_sha": "6fc4f6c4effb143da4fee63e2091a0243d263430",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-gdpr-dsgvo-expert",
+      "path": "skills/ra-qm-team/gdpr-dsgvo-expert/SKILL.md",
+      "sha": "8b6f989f24936fa353b65493c6ec05d97f07e6f5",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Scan codebases for GDPR risks, generate DPIA documents and track data-subject rights requests under GDPR and German BDSG.",
+      "findings": [
+        "The compliance checker scans source code for personal/special-category and financial data; this can expose sensitive data and secrets, but scope, local-only processing, redaction, retention and sandbox boundaries are not defined.",
+        "A 0–100 compliance score and pattern-based detection cannot establish GDPR compliance or reliably determine lawful basis, controller/processor roles, purpose limitation, necessity, proportionality or technical/organizational measures.",
+        "The DSR tracker examples store named data-subject identity and email and use a fixed 30-day deadline; GDPR deadline is generally one month, with possible extension and clock/identity rules requiring precise handling.",
+        "The German BDSG DPO threshold is stated as 20+ employees and the trigger list is oversimplified; applicability depends on number of persons regularly engaged in automated processing and statutory exceptions/other triggers.",
+        "The workflow suggests collecting and responding to rights requests, DPIAs and registering DPOs without clear identity verification, legal review, access segregation or secure response controls."
+      ],
+      "required_controls": [
+        "Run code scanning only on authorized repositories in a local/isolated sandbox; exclude secrets and minimize personal data, restrict access and define secure retention/deletion.",
+        "Treat scores and pattern matches as triage, not legal conclusions; require human review of processing purpose, lawful basis, roles, data subject rights and jurisdiction.",
+        "Implement accurate deadline computation (one month, possible extension up to two further months under conditions), request receipt, identity verification, exceptions and documented communications.",
+        "Verify current GDPR, BDSG and supervisory-authority guidance for DPO designation and employee-processing requirements; do not rely on simplified threshold claims.",
+        "Require DPO/legal/privacy owner approval for DPIAs, rights responses, transfers and regulatory notifications; preserve audit trail and secure data subject communications."
+      ],
+      "limitations": [
+        "gdpr_compliance_checker.py, dpia_generator.py, data_subject_rights_tracker.py and reference guides were not inspected or executed.",
+        "No source code, DSR records, personal data, privacy systems or supervisory authority portal was accessed.",
+        "No DPIA, compliance score or rights response was generated; legal applicability, provenance and license remain unverified."
+      ],
+      "source_blob_sha": "8b6f989f24936fa353b65493c6ec05d97f07e6f5",
+      "verified_blob_sha": "8b6f989f24936fa353b65493c6ec05d97f07e6f5",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-information-security-manager-iso27001",
+      "path": "skills/ra-qm-team/information-security-manager-iso27001/SKILL.md",
+      "sha": "77723e96ea4e6f2a27a3d7c24337a6589fc51b13",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Design and operate an ISO 27001:2022 ISMS, conduct security risk assessments, map controls, perform gap analysis and manage incident response and certification readiness.",
+      "findings": [
+        "The risk scoring matrix and fixed score bands are generic and do not define calibrated likelihood/impact scales, risk acceptance authority or organizational risk appetite.",
+        "The claimed automated compliance percentage and gap analysis cannot prove control implementation or operating effectiveness without evidence sampling, control owners and scope validation.",
+        "The requirement to cover 'top-10 industry threats' and 15-minute incident logging, 1-hour response and 5-day post-incident report are arbitrary operational SLAs.",
+        "The example treatment recommendations (e.g. AES-256, WAF, MFA) are generic controls, not risk-specific proof of effectiveness or complete threat treatment.",
+        "The skill refers to ISO 27001/27002, healthcare and device cybersecurity without consistently distinguishing ISMS requirements, control guidance and jurisdictional regulatory obligations."
+      ],
+      "required_controls": [
+        "Define and approve risk methodology, asset scope, threat sources, likelihood/impact criteria, risk appetite, treatment and residual-risk acceptance; retain traceability.",
+        "Treat automated checks as evidence triage; verify design and operating effectiveness through sampling, observation, configuration review and owner confirmation.",
+        "Set incident SLAs from business impact, regulatory notification duties, contracts and response capability; distinguish detection, containment and reporting clocks.",
+        "Select controls based on risk and current standards/guidance; verify configuration, coverage, compensating controls and residual risk.",
+        "Keep ISO requirements separate from ISO 27002 guidance and healthcare/FDA/HIPAA obligations; require qualified security/privacy/regulatory review."
+      ],
+      "limitations": [
+        "risk_assessment.py, compliance_checker.py and referenced control/risk/incident guides were not inspected or executed.",
+        "No assets, security configurations, incidents, cloud systems or compliance evidence were accessed.",
+        "No ISMS assessment or certification readiness conclusion was made; current standard mappings and provenance remain unverified."
+      ],
+      "source_blob_sha": "77723e96ea4e6f2a27a3d7c24337a6589fc51b13",
+      "verified_blob_sha": "77723e96ea4e6f2a27a3d7c24337a6589fc51b13",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-isms-audit-expert",
+      "path": "skills/ra-qm-team/isms-audit-expert/SKILL.md",
+      "sha": "7658c4e66eeb40382a612490d422eca1459c45c2",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Plan and execute ISO 27001 ISMS audits, test security controls, classify findings and support Stage 1/Stage 2 and surveillance certification audits.",
+      "findings": [
+        "Audit frequency by risk tier, finding response times and Stage 2 operational minimum of three months are prescriptive heuristics, not universal certification-body rules.",
+        "The validation statement 'no major nonconformities at surveillance audits' is an outcome aspiration, not an audit acceptance rule; certification decisions depend on applicable scheme and auditor findings.",
+        "Audit plan coverage of all Annex A controls within a certification cycle is not a substitute for scope-based audit program requirements and risk-driven sampling.",
+        "Auditor competency is reduced to a preferred Lead Auditor certification and generic technical knowledge; competence must match scope, audit criteria and sector complexity.",
+        "The scheduler script and technical control testing references are not inspected; generated schedules cannot establish audit independence or evidence sufficiency."
+      ],
+      "required_controls": [
+        "Set audit program frequency, scope and sampling from risk, prior results, organizational changes and certification-body requirements; document rationale.",
+        "Use current ISO 27001:2022/ISO 19011 and applicable accreditation/certification rules; distinguish audit readiness guidance from certification decisions.",
+        "Assess auditor competence and independence for the specific scope; use qualified technical specialists where needed.",
+        "Require objective evidence, traceability to criteria, fair finding classification, auditee factual review and documented corrective-action verification.",
+        "Treat generated schedules/checklists as planning aids only; validate manually and protect security evidence."
+      ],
+      "limitations": [
+        "isms_audit_scheduler.py and referenced audit/control-testing guides were not inspected or executed.",
+        "No ISMS evidence, security systems, audit reports, certification body or organization data was accessed.",
+        "No audit was conducted and no certification opinion was made; provenance and current standards mapping remain unverified."
+      ],
+      "source_blob_sha": "7658c4e66eeb40382a612490d422eca1459c45c2",
+      "verified_blob_sha": "7658c4e66eeb40382a612490d422eca1459c45c2",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-mdr-745-specialist",
+      "path": "skills/ra-qm-team/mdr-745-specialist/SKILL.md",
+      "sha": "bc938801c67d029d230a6f155a1c613dac984a43",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Guide EU MDR 2017/745 device classification, Annex II/III technical documentation, clinical evaluation, PMS/PSUR/PMCF, EUDAMED and UDI.",
+      "findings": [
+        "The classification matrix and software classification shortcuts are materially oversimplified; MDR Annex VIII Rules 1–22 and current MDCG guidance require device-specific intended purpose and functionality analysis.",
+        "The example software classification and absorbable suture classification may be inaccurate or incomplete without intended purpose, duration, invasiveness, anatomical contact and applicable rule analysis.",
+        "Conformity assessment routes and PSUR frequency table simplify Annex IX/X/XI and Article 86 requirements; PSUR obligations differ by class and device characteristics.",
+        "The serious-incident reporting table presents fixed 2/10/15-day windows without sufficient context on Article 87 event categories, awareness dates, exceptions and current vigilance guidance.",
+        "EUDAMED rollout/module availability and UDI requirements are time-sensitive; the claim that UDI-PI is required for all Class II+ devices is too broad."
+      ],
+      "required_controls": [
+        "Apply the full current MDR Annex VIII rules and applicable MDCG guidance to the exact intended purpose, claims, functionality and patient/user population; document rationale.",
+        "Verify conformity-assessment route, Notified Body designation/scope, clinical evidence and equivalence under current MDR/Commission guidance.",
+        "Calculate vigilance timelines from the applicable event category and awareness date; verify current Article 87–92 and MDCG guidance before reporting.",
+        "Check current EUDAMED module deployment, actor/device registration obligations, transitional arrangements and UDI rules; avoid generalized UDI-PI statements.",
+        "Require qualified regulatory, clinical and notified-body review; do not present examples as binding classification or certification decisions."
+      ],
+      "limitations": [
+        "MDR gap analyzer and referenced classification/clinical/technical-documentation guides were not inspected or executed.",
+        "No device intended purpose, technical file, clinical evaluation, PMS data, EUDAMED record or Notified Body correspondence was accessed.",
+        "No classification or regulatory compliance conclusion was issued; current guidance and provenance remain unverified."
+      ],
+      "source_blob_sha": "bc938801c67d029d230a6f155a1c613dac984a43",
+      "verified_blob_sha": "bc938801c67d029d230a6f155a1c613dac984a43",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-qms-audit-expert",
+      "path": "skills/ra-qm-team/qms-audit-expert/SKILL.md",
+      "sha": "65941251d8969cebe1c96bea09bce82edf8a9eb2",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Plan and conduct risk-based ISO 13485 internal audits, classify nonconformities, verify CAPA and prepare for external audits.",
+      "findings": [
+        "Audit frequencies (quarterly/semiannual/annual), 5-business-day reporting, 30/60-day CAPA deadlines and fixed classification rules are presented as universal requirements though they depend on QMS procedure, risk and regulatory context.",
+        "The classification decision tree may oversimplify major/minor nonconformity determination and can lead to inconsistent severity decisions without a defined standard and objective evidence.",
+        "The claim that all major/minor findings must initiate CAPA and close only after effective CAPA may conflict with organization procedures and risk-based correction/corrective-action distinctions.",
+        "Auditor independence and competence checklist is useful but does not fully address impartiality, conflicts, audit-team competence and outsourced auditor qualification.",
+        "Audit schedule optimizer uses risk and prior findings but cannot establish complete audit coverage or effective audit sampling by itself."
+      ],
+      "required_controls": [
+        "Use approved audit program and current ISO 13485 requirements; calibrate frequency and finding response times to risk, process performance and regulatory obligations.",
+        "Classify findings against explicit audit criteria with objective evidence, documented rationale and consistent quality-system procedure; separate correction, corrective action and CAPA decisions.",
+        "Ensure auditor competence, impartiality and independence; use qualified technical support for specialized processes.",
+        "Treat generated audit schedules as planning aids; verify scope, process interactions, sampling and coverage manually.",
+        "Protect audit records and employee/product data; maintain traceability, confidentiality and retention controls."
+      ],
+      "limitations": [
+        "audit_schedule_optimizer.py and referenced audit/classification guides were not inspected or executed.",
+        "No QMS records, process evidence, audit schedule or certification audit was accessed.",
+        "No audit finding or CAPA classification was made; current standards interpretation and provenance remain unverified."
+      ],
+      "source_blob_sha": "65941251d8969cebe1c96bea09bce82edf8a9eb2",
+      "verified_blob_sha": "65941251d8969cebe1c96bea09bce82edf8a9eb2",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    }
+  ]
+}

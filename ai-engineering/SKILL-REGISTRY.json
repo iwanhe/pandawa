@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "repository": "iwanhe/pandawa",
+  "reviewed_at": "2026-12-09",
+  "policy": {
+    "active_source_of_truth": "skills/",
+    "backup_path_pattern": "skills/_backup_*/",
+    "promotion_requires": [
+      "owner",
+      "purpose",
+      "source_or_origin",
+      "license_status",
+      "last_reviewed",
+      "target_versions",
+      "risk_tier",
+      "eval_status"
+    ],
+    "third_party_license_must_be_verified": true,
+    "no_automatic_bulk_migration": true
+  },
+  "entries": [
+    {
+      "id": "adt",
+      "path": "skills/adt.skill",
+      "area": "oracle/devops",
+      "status": "existing-needs-review",
+      "license_status": "verify",
+      "eval_status": "not-yet-standardized"
+    },
+    {
+      "id": "adt-setup",
+      "path": "skills/adt-setup.skill",
+      "area": "oracle/devops",
+      "status": "existing-needs-review",
+      "license_status": "verify",
+      "eval_status": "not-yet-standardized"
+    },
+    {
+      "id": "apex",
+      "path": "skills/apex.skill",
+      "area": "oracle/apex",
+      "status": "existing-needs-review",
+      "license_status": "verify",
+      "eval_status": "not-yet-standardized"
+    },
+    {
+      "id": "apex-component-modifier",
+      "path": "skills/apex-component-modifier/SKILL.md",
+      "area": "oracle/apex",
+      "status": "pilot-candidate-needs-full-review",
+      "license_status": "verify",
+      "eval_status": "evals-directory-exists-review-needed"
+    },
+    {
+      "id": "apex-qa-pandawa",
+      "path": "skills/apex-qa-pandawa.skill",
+      "area": "oracle/apex/qa",
+      "status": "existing-needs-review",
+      "license_status": "internal-or-verify",
+      "eval_status": "not-yet-standardized"
+    },
+    {
+      "id": "apex-rest-pandawa",
+      "path": "skills/apex-rest-pandawa.skill",
+      "area": "oracle/ords",
+      "status": "existing-needs-review",
+      "license_status": "internal-or-verify",
+      "eval_status": "not-yet-standardized"
+    },
+    {
+      "id": "apex-sert",
+      "path": "skills/apex-sert.skill",
+      "area": "oracle/security",
+      "status": "existing-needs-review",
+      "license_status": "verify",
+      "eval_status": "not-yet-standardized"
+    },
+    {
+      "id": "oracle-db",
+      "path": "skills/oracle-db/",
+      "area": "oracle/database",
+      "status": "existing-needs-review",
+      "license_status": "verify-per-source",
+      "eval_status": "not-yet-standardized"
+    },
+    {
+      "id": "oracle-dev-standards",
+      "path": "skills/oracle-dev-standards.skill",
+      "area": "oracle/governance",
+      "status": "existing-needs-review",
+      "license_status": "internal-or-verify",
+      "eval_status": "not-yet-standardized"
+    },
+    {
+      "id": "sqlcl",
+      "path": "skills/sqlcl.skill",
+      "area": "oracle/sqlcl",
+      "status": "existing-needs-review",
+      "license_status": "verify",
+      "eval_status": "not-yet-standardized"
+    },
+    {
+      "id": "upstream-change-management",
+      "path": "skills/upstream-change-management.skill",
+      "area": "governance",
+      "status": "existing-needs-review",
+      "license_status": "internal-or-verify",
+      "eval_status": "not-yet-standardized"
+    },
+    {
+      "id": "engineering",
+      "path": "skills/engineering/",
+      "area": "engineering",
+      "status": "existing-needs-review",
+      "license_status": "verify-per-source",
+      "eval_status": "not-yet-standardized"
+    },
+    {
+      "id": "engineering-team",
+      "path": "skills/engineering-team/",
+      "area": "engineering",
+      "status": "existing-needs-review",
+      "license_status": "verify-per-source",
+      "eval_status": "not-yet-standardized"
+    },
+    {
+      "id": "project-management",
+      "path": "skills/project-management/",
+      "area": "delivery",
+      "status": "existing-needs-review",
+      "license_status": "verify-per-source",
+      "eval_status": "not-yet-standardized"
+    }
+  ],
+  "inventory": {
+    "path": "ai-engineering/SKILL-INVENTORY.json",
+    "audit_report": "ai-engineering/R1.1-AUDIT.md",
+    "audited_ref": "main",
+    "audited_commit": "068a6f44b9db795f1864c4bb8de64d36a3b47939",
+    "audited_at": "2026-12-09",
+    "tracked_files": 1796,
+    "skill_markdown_total": 243,
+    "active_skill_markdown": 241,
+    "skill_bundles": 12,
+    "zip_archives": 46,
+    "python_files": 345,
+    "status": "inventory-complete-content-review-partial",
+    "structural_ci": {
+      "status": "passed",
+      "audit_run": "https://github.com/iwanhe/pandawa/actions/runs/48239663246",
+      "registry_run": "https://github.com/iwanhe/pandawa/actions/runs/48239663521",
+      "checked_skill_markdown": 243,
+      "active_paths_including_fixture": 241,
+      "backup_skill_markdown": 2,
+      "python_syntax_files": 345,
+      "valid_archives": 58,
+      "hard_errors": 0,
+      "warnings": [
+        "one sample fixture missing frontmatter",
+        "duplicate names apex, init, review, run, sqlcl, status"
+      ]
+    }
+  },
+  "entries_scope": "The entries below are curated initial pilot candidates, not the complete library. See inventory_path for all tracked skill documents and distribution archives."
+}

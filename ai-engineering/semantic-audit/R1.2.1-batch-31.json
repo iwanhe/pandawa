@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0.0",
+  "audit": "R1.2.1",
+  "batch": 31,
+  "date": "2026-12-10",
+  "repository": "iwanhe/pandawa",
+  "branch": "ai-native/pandawa-engineering-foundation",
+  "baseline_pending_before": 18,
+  "reviewed_in_batch": 6,
+  "initial_content_reviewed_after": 214,
+  "remaining_pending_after": 12,
+  "policy": {
+    "preserve_original_skill_files": true,
+    "execute_scripts": false,
+    "install_or_enable_skills": false,
+    "production_access": false,
+    "promotion_eligible": false
+  },
+  "review_method": "Fetched complete SKILL.md documents from target branch and verified Git blob SHA against canonical registry. Reviewed workflows, formulas, claims, scripts, integrations, privacy, safety, access and side effects; no scripts or integrations were executed.",
+  "reviews": [
+    {
+      "canonical_id": "pandawa.project-management-jira-expert",
+      "path": "skills/project-management/jira-expert/SKILL.md",
+      "sha": "f5d63359970af7456cf5c427c02784be1bcdc2fd",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Configure and operate Jira projects, workflows, JQL, dashboards, custom fields, automation rules, permissions and bulk issue changes.",
+      "findings": [
+        "The skill includes privileged mutations (project/workflow/permission changes, automation, bulk edits, issue transitions) but approval, blast-radius review and rollback are not consistently mandatory.",
+        "JQL functions, field names, REST/MCP command syntax and velocity queries can differ across Jira Cloud/Data Center and versions; examples may be unsupported or semantically misleading.",
+        "The velocity query counts resolved issues rather than reliably calculating story-point velocity; filters may omit sprint scope, estimation fields, team membership and completed status semantics.",
+        "Bulk operations and automation can alter many issues, notify users or trigger downstream workflows; dry-run, idempotency and audit safeguards need stronger emphasis.",
+        "Dashboards and shared filters can expose confidential issue content or personal information through inherited permissions."
+      ],
+      "required_controls": [
+        "Require explicit project/issue scope, least-privilege permissions, change ticket and approval for workflow, permission, automation and bulk mutations.",
+        "Verify current Jira Cloud/Data Center API and JQL documentation; test queries on a small sample and validate field semantics and pagination.",
+        "Define velocity using the team's estimation field and completed sprint scope; never infer individual productivity from issue counts.",
+        "Use dry-run/preview, staged batches, audit logging, notification controls and rollback plans; test automation in a sandbox.",
+        "Review filter/dashboard sharing and issue security levels before publishing; minimize personal/confidential data."
+      ],
+      "limitations": [
+        "No Jira tenant, project, board, workflow, issue data, filter, dashboard or MCP connection was accessed.",
+        "No project, issue, field, permission, automation or workflow was created or changed.",
+        "API/JQL version compatibility and referenced templates were not independently validated."
+      ],
+      "source_blob_sha": "f5d63359970af7456cf5c427c02784be1bcdc2fd",
+      "verified_blob_sha": "f5d63359970af7456cf5c427c02784be1bcdc2fd",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-meeting-analyzer",
+      "path": "skills/project-management/meeting-analyzer/SKILL.md",
+      "sha": "e4470295699362445559a7fc83e982c950c2fd6d",
+      "risk_tier": "R3-external-integration-or-execution",
+      "purpose_and_scope": "Analyze meeting transcripts and recordings for speaking dynamics, communication patterns, verbal habits, listening, facilitation and coaching recommendations.",
+      "findings": [
+        "The workflow scans directories and processes transcripts/recordings that can contain confidential business, employee, customer and special-category personal data; consent, lawful basis, access and retention are not defined.",
+        "Inferring user identity from most frequent speaker or filename can misattribute people; the skill correctly asks when ambiguous but default inference remains risky.",
+        "Fixed speaking-share, interruption, filler-word and 3-per-100-word thresholds are arbitrary and can pathologize normal communication across cultures, roles, languages and meeting types.",
+        "Labels such as disengaged, dominating, conflict-avoidant, energy drop or maturity can imply psychological/behavioral judgments from text/timestamps without sufficient context or validation.",
+        "Sentiment and interruption detection based on transcript timing are unreliable when diarization, overlap, timestamps or speaker labels are inaccurate; non-English handling is explicitly limited.",
+        "Quotes with surrounding turns and cross-meeting comparisons can expose identifiable employee performance data."
+      ],
+      "required_controls": [
+        "Require explicit authorization and participant notice/consent where applicable; use only approved transcript sources and purpose-limited datasets.",
+        "Do not infer speaker identity; ask for confirmation. Pseudonymize participants, redact sensitive content and restrict access/retention.",
+        "Treat thresholds and behavioral labels as exploratory signals, not diagnosis or performance ratings; provide uncertainty and alternative explanations.",
+        "Validate diarization, timestamps, overlap and language; distinguish observable transcript features from interpretation and avoid unsupported psychological claims.",
+        "Use contextual human review and allow participants to correct misattributions; do not use outputs for employment decisions without lawful process and qualified oversight."
+      ],
+      "limitations": [
+        "No transcript directory, recording, Fireflies/Zoom account or employee data was accessed.",
+        "No behavioral analysis, coaching report or performance assessment was produced.",
+        "No referenced scripts/assets were executed; consent, accuracy, provenance and license remain unverified."
+      ],
+      "source_blob_sha": "e4470295699362445559a7fc83e982c950c2fd6d",
+      "verified_blob_sha": "e4470295699362445559a7fc83e982c950c2fd6d",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-scrum-master",
+      "path": "skills/project-management/scrum-master/SKILL.md",
+      "sha": "a747d303556e43c0e855769c8c47a7884b3f0ada",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Analyze sprint history using velocity trends, Monte Carlo forecasting, team-health scoring, retrospective action tracking and Scrum coaching workflows.",
+      "findings": [
+        "The 70% confidence interval as a commitment ceiling and thresholds for coefficient of variation, health scores, participation, blocker time and psychological safety are heuristics rather than universal standards.",
+        "Monte Carlo confidence intervals depend on sufficient, comparable historical sprint data and stable process assumptions; the six-sprint recommendation is not a guarantee of statistical validity.",
+        "The weighted team-health score can conflate process metrics and subjective constructs, and may encourage gaming or individual/team surveillance.",
+        "Maturity labels (forming/storming/norming/performing) inferred from retrospectives are simplistic and can mischaracterize team dynamics.",
+        "The workflow suggests feeding sprint and retrospective data into scripts and surveys without explicit privacy, consent, access or retention safeguards."
+      ],
+      "required_controls": [
+        "Use forecasts as ranges with assumptions, data sufficiency and uncertainty; calibrate against historical outcomes and changing team conditions.",
+        "Treat health dimensions and targets as coaching prompts, not performance ratings; do not compare individuals or rank teams by velocity.",
+        "Combine quantitative trends with facilitated qualitative context; validate anomalies and avoid causal conclusions from score changes.",
+        "Keep psychological-safety surveys voluntary, confidential and aggregated; do not infer individual traits or use outputs punitively.",
+        "Inspect scripts and minimize sprint/employee data before analysis; establish access and retention controls."
+      ],
+      "limitations": [
+        "Velocity, health and retrospective scripts plus sample assets/references were not inspected or executed.",
+        "No Jira export, sprint history, team survey or retrospective record was accessed.",
+        "No forecasts or team assessments were produced; statistical implementation and provenance remain unverified."
+      ],
+      "source_blob_sha": "a747d303556e43c0e855769c8c47a7884b3f0ada",
+      "verified_blob_sha": "a747d303556e43c0e855769c8c47a7884b3f0ada",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-senior-pm",
+      "path": "skills/project-management/senior-pm/SKILL.md",
+      "sha": "dbc025dc0e5e2d1bd7aaaacc3c5316b56b42993b",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Manage enterprise project portfolios through health scoring, EMV and Monte Carlo risk analysis, resource planning, prioritization, executive reporting and governance.",
+      "findings": [
+        "The weighted health score and RAG thresholds, category risk multipliers, risk response cutoffs, utilization targets and contingency reserves are arbitrary defaults and can create false precision.",
+        "The EMV code multiplies probability by financial impact without defining probability units (fraction vs 1–5 score); risk-adjusted budget formula is dimensionally unclear and may overstate reserves.",
+        "The portfolio risk correlation calculation assumes correlations and risk magnitudes are compatible and can produce invalid results if inputs are not normalized or correlation matrix is inconsistent.",
+        "Targets such as >80% on-time delivery, <5% budget variance, >95% strategic alignment and innovation portfolio percentages are not universal benchmarks.",
+        "Team scorecards and individual utilization metrics may encourage surveillance and unhealthy optimization; script outputs can influence hiring, budgets and project continuation decisions."
+      ],
+      "required_controls": [
+        "Document formulas, units, assumptions, calibration data and sensitivity; validate statistical models against historical project outcomes and independent review.",
+        "Separate ordinal risk ratings from numeric probabilities; calculate EMV using probability fractions and explicit cost exposure; validate correlation matrix and model assumptions.",
+        "Treat health/RAG and utilization thresholds as decision aids, not objective truth; include data quality, context and confidence.",
+        "Set KPIs from organizational baseline, project type and risk appetite; avoid universal benchmarks and punitive individual productivity metrics.",
+        "Require sponsor/finance/risk owner review before resource, budget, hiring or portfolio decisions; protect employee and financial data."
+      ],
+      "limitations": [
+        "Project health, risk and capacity scripts, sample data and reference models were not inspected or executed.",
+        "No portfolio data, budgets, staffing, project board or finance system was accessed.",
+        "No financial or resource recommendations were generated; formula correctness and provenance remain unverified."
+      ],
+      "source_blob_sha": "dbc025dc0e5e2d1bd7aaaacc3c5316b56b42993b",
+      "verified_blob_sha": "dbc025dc0e5e2d1bd7aaaacc3c5316b56b42993b",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.project-management-team-communications",
+      "path": "skills/project-management/team-communications/SKILL.md",
+      "sha": "47891482d0aca8bf66176dfe8e50fd7e663b1349",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Draft internal 3P updates, newsletters, FAQs, incident reports, leadership updates and project communications using source context and company templates.",
+      "findings": [
+        "The instruction to use 'we' as if the assistant is part of the company can misrepresent authorship or imply authority.",
+        "MCP context gathering from Slack, Gmail, Drive and Calendar can expose confidential, personal or privileged data; scope, minimization and audience access controls are not explicit.",
+        "The skill says present draft and ask for approval, but does not clearly prohibit sending or publishing messages without authorization.",
+        "The routing workflow depends on referenced templates not included in the skill body; output fidelity cannot be established without reading them.",
+        "Incident and leadership updates can reveal security, legal, HR or customer-sensitive details if disclosure review is omitted."
+      ],
+      "required_controls": [
+        "Write in the user's/company's voice without falsely claiming the assistant is an employee; preserve authorship and require sender review.",
+        "Retrieve only explicitly scoped sources and time ranges; minimize/redact personal, privileged and customer information and respect connected-account permissions.",
+        "Draft only by default; require explicit approval and confirmation of recipients before sending or publishing.",
+        "Load and follow the correct approved template; verify every metric, accomplishment, owner and link against source evidence.",
+        "Route incident, HR, legal, security and customer-impact communications through appropriate owners before external or broad distribution."
+      ],
+      "limitations": [
+        "No Slack, Gmail, Drive, Calendar, reference templates or company records were accessed.",
+        "No internal communication was drafted, sent or published.",
+        "No source metrics or claims were verified; provenance and license remain unverified."
+      ],
+      "source_blob_sha": "47891482d0aca8bf66176dfe8e50fd7e663b1349",
+      "verified_blob_sha": "47891482d0aca8bf66176dfe8e50fd7e663b1349",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    },
+    {
+      "canonical_id": "pandawa.ra-qm-team-capa-officer",
+      "path": "skills/ra-qm-team/capa-officer/SKILL.md",
+      "sha": "be868100fa2f14c5a6d895d4535a7a7ff2610522",
+      "risk_tier": "R2-domain-expert-validation",
+      "purpose_and_scope": "Manage medical-device CAPA investigations, root-cause analysis, corrective actions, effectiveness verification and CAPA metrics under QMS frameworks.",
+      "findings": [
+        "CAPA initiation rules (e.g. recurring NC 3+ times), team composition by severity, action timelines, verification windows and KPI targets are presented as fixed rules despite risk, product, jurisdiction and QMS procedure variation.",
+        "The sample RCA example asserts a single root cause from a linear 5-Why chain; real investigations may have multiple interacting causes and require objective evidence and effectiveness validation.",
+        "The skill's ISO 13485:2016 and FDA 21 CFR 820 references may be outdated or incomplete after regulatory changes (including FDA QMSR effective date); requirements need current jurisdiction-specific verification.",
+        "A minimum 30–90 day verification period may be inadequate or excessive depending on recurrence opportunity, product lifecycle and risk; closure must follow approved procedure and objective evidence.",
+        "CAPA tracker scripts process complaint, safety, nonconformance and owner data but privacy, access control, audit trail and data integrity are unspecified."
+      ],
+      "required_controls": [
+        "Treat thresholds and timelines as examples; follow current applicable regulations, approved SOPs, risk level and recurrence opportunity.",
+        "Use evidence-based, systems-oriented RCA; test causal hypotheses, consider multiple causes and verify corrective action does not introduce new risk.",
+        "Verify current FDA QMSR/21 CFR requirements, ISO edition and jurisdictional guidance with qualified regulatory/quality personnel before compliance decisions.",
+        "Define effectiveness criteria and observation windows before implementation, based on risk, expected occurrence and data availability; document residual gaps.",
+        "Protect CAPA/complaint/employee data, enforce role-based access and audit trails, validate tracker calculations and preserve records."
+      ],
+      "limitations": [
+        "capa_tracker.py and referenced RCA/effectiveness guides were not inspected or executed.",
+        "No CAPA records, complaints, audit findings, medical-device quality records or production systems were accessed.",
+        "No CAPA decision or closure determination was made; current regulatory applicability and provenance remain unverified."
+      ],
+      "source_blob_sha": "be868100fa2f14c5a6d895d4535a7a7ff2610522",
+      "verified_blob_sha": "be868100fa2f14c5a6d895d4535a7a7ff2610522",
+      "semantic_status": "initial-content-reviewed",
+      "evidence_method": "Complete SKILL.md fetched from target branch; Git blob SHA matched canonical registry; document reviewed.",
+      "promotion_eligible": false
+    }
+  ]
+}
