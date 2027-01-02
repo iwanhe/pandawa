@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "ai-engineering" / "CANONICAL-SKILL-REGISTRY.json"
 INVENTORY = ROOT / "ai-engineering" / "SKILL-INVENTORY.json"
 SHA1 = re.compile(r"^[0-9a-f]{40}$")
-CANONICAL_ID = re.compile(r"^pandawa\\.[a-z0-9]+(?:[.-][a-z0-9]+)*$")
+CANONICAL_ID = re.compile(r"^pandawa\.[a-z0-9]+(?:[.-][a-z0-9]+)*$")
 DOMAINS = {"oracle-core", "product-delivery", "engineering", "domain-optional"}
 RISK_TIERS = {
     "R1-advisory-or-local",
