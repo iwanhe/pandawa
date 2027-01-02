@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "PANDAWA-R1.3-2027-01-02",
+  "repository": "iwanhe/pandawa",
+  "working_baseline": {
+    "branch": "ai-native/pandawa-engineering-foundation",
+    "commit": "85f663de2dcb87f6bc19a75f067b0db2757fc314",
+    "pull_request": 2,
+    "pull_request_state": "open",
+    "pull_request_draft": true,
+    "target_branch": "main",
+    "main_head": "4fd30f8febc2cd87bb3585ee0f8ad4735723400c",
+    "branch_compare": {
+      "ahead_by": 180,
+      "behind_by": 6,
+      "status": "diverged"
+    }
+  },
+  "pandawa_inventory": {
+    "git_tree_skill_markdown_paths": 244,
+    "canonical_registry_records": 241,
+    "inventory_json_skill_markdown_total": 243,
+    "skill_bundles": 12,
+    "zip_archives": 46,
+    "python_files_under_skills": 345,
+    "registry_semantic_reviews": {
+      "focused_review_performed": 15,
+      "initial_content_reviewed": 226
+    },
+    "registry_lifecycle": {
+      "retain-pending-review": 241
+    },
+    "promotion_eligible": 0,
+    "source_review": {
+      "batches": 17,
+      "files_reviewed": 103,
+      "findings": 113,
+      "severity": {
+        "high": 33,
+        "medium": 77,
+        "low": 3
+      },
+      "latest_evidence": "ai-engineering/source-audit/R1.2.2-source-review-batch-18.json"
+    },
+    "reconciliation_required": [
+      "Reconcile 244 Git-tree SKILL.md paths with 243 inventory total and 241 canonical registry records.",
+      "Reconfirm exact backup and standalone/alias paths by Git blob SHA.",
+      "Recompute all inventory metrics from current main and PR head separately."
+    ]
+  },
+  "external_repositories": [
+    {
+      "repository": "mattpocock/skills",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "license": "MIT",
+      "license_evidence": "root LICENSE inspected",
+      "decision": "selective-workflow-benchmark"
+    },
+    {
+      "repository": "multica-ai/andrej-karpathy-skills",
+      "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "license": "NOASSERTION",
+      "license_evidence": "no root LICENSE; GitHub metadata license null",
+      "decision": "independently-restate-principles; do-not-copy"
+    },
+    {
+      "repository": "stablyai/orca",
+      "commit": "704a3c220e36604070567aa99bd6e6641a97905f",
+      "license": "MIT",
+      "license_evidence": "root LICENSE inspected; nested third-party license files exist",
+      "decision": "security-gated-isolated-pilot"
+    },
+    {
+      "repository": "DietrichGebert/ponytail",
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "license": "MIT",
+      "license_evidence": "root LICENSE inspected",
+      "decision": "adopt-review-heuristics-only"
+    },
+    {
+      "repository": "Graphify-Labs/graphify",
+      "commit": "6f8b2d1da28a9b53b7282ea2bfdaa90f1032f770",
+      "license": "Apache-2.0",
+      "license_evidence": "root LICENSE and NOTICE present",
+      "decision": "local-code-only-pilot"
+    },
+    {
+      "repository": "VoltAgent/awesome-design-md",
+      "commit": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+      "license": "MIT",
+      "license_evidence": "root LICENSE inspected; source-site identity caveat in README",
+      "decision": "adopt-format-author-original-design"
+    },
+    {
+      "repository": "garrytan/gstack",
+      "commit": "cbf691a09822767296ce766dc6eaac480fcf7508",
+      "license": "MIT",
+      "license_evidence": "root LICENSE and NOTICE.md present",
+      "decision": "adopt-review-evidence-disable-merge-deploy"
+    },
+    {
+      "repository": "addyosmani/agent-skills",
+      "commit": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+      "license": "MIT",
+      "license_evidence": "root LICENSE inspected",
+      "decision": "selective-sdlc-benchmark"
+    },
+    {
+      "repository": "heygen-com/hyperframes",
+      "commit": "2e408bd87656bd84cf75cf13dd5453ad78f7096a",
+      "license": "Apache-2.0",
+      "license_evidence": "root LICENSE inspected; package-specific notices exist",
+      "decision": "optional-training-media-tool"
+    },
+    {
+      "repository": "rtk-ai/rtk",
+      "commit": "1faae8c3ac353d0aa025a872cb0d6e3cf234b65e",
+      "license": "MIXED",
+      "license_evidence": "README identifies rtk full edition Apache-2.0 + BUSL-1.1; rtk-oss Apache-2.0; rtk-proxy BUSL-1.1",
+      "decision": "oss-edition-only-pilot-after-verification"
+    }
+  ],
+  "safety": {
+    "upstream_code_copied": false,
+    "upstream_scripts_executed": false,
+    "upstream_hooks_enabled": false,
+    "external_dependencies_installed": false,
+    "existing_pandawa_skill_files_modified": false,
+    "backup_or_archive_files_modified": false,
+    "production_systems_accessed": false,
+    "main_modified": false,
+    "merge_performed": false
+  },
+  "limitations": [
+    "External review inspected GitHub metadata, README, root license evidence and selected repository paths; it is not a complete upstream source/dependency/security audit.",
+    "License findings are repository-level initial screening; nested files, dependencies, media, fonts, logos and generated artifacts require per-asset review before redistribution.",
+    "Git tree inventory is observed at the recorded working baseline; registry and inventory discrepancies require R1.4 reconciliation.",
+    "Static source findings in existing PANDAWA audit batches have not been runtime-verified."
+  ]
+}
