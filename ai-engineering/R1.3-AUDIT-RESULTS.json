@@ -32,12 +32,14 @@
     },
     "promotion_eligible": 0,
     "source_review": {
-      "batches": 17,
-      "files_reviewed": 103,
+      "batches": 18,
+      "reviewed_file_records": 135,
+      "unique_paths": 134,
+      "duplicate_path_records": 1,
       "findings": 113,
       "severity": {
-        "high": 33,
-        "medium": 77,
+        "high": 36,
+        "medium": 74,
         "low": 3
       },
       "latest_evidence": "ai-engineering/source-audit/R1.2.2-source-review-batch-18.json"
@@ -46,7 +48,14 @@
       "Reconcile 244 Git-tree SKILL.md paths with 243 inventory total and 241 canonical registry records.",
       "Reconfirm exact backup and standalone/alias paths by Git blob SHA.",
       "Recompute all inventory metrics from current main and PR head separately."
-    ]
+    ],
+    "registry_semantic_review": {
+      "initial_content_reviewed": 226,
+      "focused_semantic_reviews": 15,
+      "initial_content_review_pending": 0,
+      "deep_semantic_review_pending": 226,
+      "note": "Legacy semantic_review_pending=0 is the initial-content queue only, not deep semantic/security clearance."
+    }
   },
   "external_repositories": [
     {
@@ -129,12 +138,26 @@
     "backup_or_archive_files_modified": false,
     "production_systems_accessed": false,
     "main_modified": false,
-    "merge_performed": false
+    "merge_performed": false,
+    "external_scripts_and_hooks_executed": false
   },
   "limitations": [
     "External review inspected GitHub metadata, README, root license evidence and selected repository paths; it is not a complete upstream source/dependency/security audit.",
     "License findings are repository-level initial screening; nested files, dependencies, media, fonts, logos and generated artifacts require per-asset review before redistribution.",
     "Git tree inventory is observed at the recorded working baseline; registry and inventory discrepancies require R1.4 reconciliation.",
-    "Static source findings in existing PANDAWA audit batches have not been runtime-verified."
-  ]
+    "Static source findings in existing PANDAWA audit batches have not been runtime-verified.",
+    "Technical deep review inspected recursive Git tree metadata and selected upstream entrypoints, hooks, package manifests, MCP configuration and security docs. It did not install dependencies, build binaries, execute upstream code or perform penetration testing.",
+    "RTK edition boundaries are component-specific: default binary Apache-2.0 + BUSL-1.1, rtk-oss Apache-2.0 only, and rtk-proxy BUSL-1.1."
+  ],
+  "external_repository_technical_review": {
+    "document": "ai-engineering/R1.3-EXTERNAL-REPOSITORY-TECHNICAL-REVIEW.md",
+    "tree_and_entrypoint_reviews": 10,
+    "upstream_files_copied": 0,
+    "upstream_projects_installed_or_executed": 0,
+    "key_corrections": [
+      "RTK default binary includes BUSL-1.1 engine; rtk-oss is Apache-2.0 only and excludes the engine; rtk-proxy is BUSL-1.1.",
+      "Graphify supports local deterministic code extraction, but optional semantic extraction and opt-in network/MCP paths require separate data-egress controls.",
+      "Orca, gstack and HyperFrames are large products with broad runtime or hosted-service surfaces, not small skill packs."
+    ]
+  }
 }
