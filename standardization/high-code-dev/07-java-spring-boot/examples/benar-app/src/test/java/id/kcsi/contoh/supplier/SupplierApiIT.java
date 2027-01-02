@@ -199,7 +199,11 @@ class SupplierApiIT {
   }
 
   private static String isian(String kode, String nama) {
-    return "{\"kode\":\"" + kode + "\",\"nama\":\"" + nama + "\",\"kota\":\"Kudus\","
+    return "{\"kode\":\""
+        + kode
+        + "\",\"nama\":\""
+        + nama
+        + "\",\"kota\":\"Kudus\","
         + "\"batasKredit\":\"1250000.50\"}";
   }
 

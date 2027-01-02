@@ -23,6 +23,11 @@ export class SupplierService {
     // SALAH NST-402: SQL disusun dengan menyambung string input pengguna
     return this.db.query(`select * from supplier where nama like '%${nama}%'`);
   }
+
+  async urutkan(query: { urut: string }): Promise<any> {
+    // SALAH NST-411: nama kolom diambil langsung dari input pengguna
+    return this.db.createQueryBuilder().from('supplier', 's').orderBy(query.urut).getRawMany();
+  }
 }
 
 @Controller('supplier') // SALAH NST-306: tanpa versi API

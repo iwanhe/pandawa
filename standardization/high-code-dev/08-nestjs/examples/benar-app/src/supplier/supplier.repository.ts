@@ -1,12 +1,12 @@
-// NST-205, NST-402, NST-404, NST-406, NST-407: akses data terpisah dari logika bisnis.
+// NST-205, NST-402, NST-411, NST-404, NST-406, NST-407: akses data terpisah dari logika bisnis.
 // Semua query berparameter; operasi tulis berjalan di EntityManager transaksi pemanggil.
 import { Injectable } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
-import type { EntityManager } from 'typeorm';
+import type { EntityManager, FindOptionsOrder } from 'typeorm';
 
 import { SupplierEntity } from './supplier.entity.js';
-import type { SupplierBaru } from './supplier.schema.js';
+import type { QueryDaftarSupplier, SupplierBaru } from './supplier.schema.js';
 
 export interface CatatanIdempotensi {
   readonly sidik: string;
@@ -25,6 +25,13 @@ export interface HasilIdempotensi {
   readonly respons: unknown;
 }
 
+// NST-411: input hanya memilih kunci; nama kolom dan arah urut selalu dari sini.
+const KOLOM_URUT: Record<QueryDaftarSupplier['urut'], FindOptionsOrder<SupplierEntity>> = {
+  kode: { kode: 'ASC' },
+  nama: { nama: 'ASC', supplierId: 'ASC' },
+  terbaru: { supplierId: 'DESC' },
+};
+
 @Injectable()
 export class SupplierRepository {
   constructor(@InjectDataSource() private readonly dataSource: DataSource) {}
@@ -33,9 +40,13 @@ export class SupplierRepository {
     return this.dataSource.transaction(kerja);
   }
 
-  async daftar(halaman: number, ukuran: number): Promise<[SupplierEntity[], number]> {
+  async daftar({
+    halaman,
+    ukuran,
+    urut,
+  }: QueryDaftarSupplier): Promise<[SupplierEntity[], number]> {
     return this.dataSource.getRepository(SupplierEntity).findAndCount({
-      order: { supplierId: 'ASC' },
+      order: KOLOM_URUT[urut],
       skip: (halaman - 1) * ukuran,
       take: ukuran,
     });

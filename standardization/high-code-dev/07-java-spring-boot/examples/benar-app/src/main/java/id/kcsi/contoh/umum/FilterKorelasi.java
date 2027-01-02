@@ -13,8 +13,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
 /**
  * ID korelasi mengikuti satu permintaan dari awal sampai akhir (JSB-801).
  *
- * <p>Dipasang paling awal di rantai Spring Security (lihat KeamananConfig), sehingga respons 401 dan
- * 403 juga membawa ID korelasi. Nilai dari klien hanya dipakai bila lolos pola.
+ * <p>Dipasang paling awal di rantai Spring Security (lihat KeamananConfig), sehingga respons 401
+ * dan 403 juga membawa ID korelasi. Nilai dari klien hanya dipakai bila lolos pola.
  */
 public final class FilterKorelasi extends OncePerRequestFilter {
 
@@ -34,9 +34,7 @@ public final class FilterKorelasi extends OncePerRequestFilter {
       throws ServletException, IOException {
     String kiriman = permintaan.getHeader(HEADER);
     String id =
-        kiriman != null && POLA.matcher(kiriman).matches()
-            ? kiriman
-            : UUID.randomUUID().toString();
+        kiriman != null && POLA.matcher(kiriman).matches() ? kiriman : UUID.randomUUID().toString();
     MDC.put(KUNCI_MDC, id);
     respons.setHeader(HEADER, id);
     try {
