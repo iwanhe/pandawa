@@ -18,7 +18,7 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 FRONTMATTER = re.compile(r"^---\s*\n(.*?)\n---\s*(?:\n|$)", re.S)
-NAME = re.compile(r"^name:\s*[\\\"']?([a-zA-Z0-9._-]+)", re.M)
+NAME = re.compile(r"""^name:\s*["']?([a-zA-Z0-9._-]+)""", re.M)
 DESCRIPTION = re.compile(r"^description:\s*(.+)", re.M)
 SAFE_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
